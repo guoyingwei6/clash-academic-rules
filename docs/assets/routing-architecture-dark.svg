@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="1440" height="960" role="img" aria-label="Clash Academic Rules 分流规则与三层出站路由全景图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 845" width="1440" height="845" role="img" aria-label="Clash Academic Rules 分流规则与路由全景图">
 <defs>
 <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#090E1A"/><stop offset="100%" stop-color="#0F172A"/></linearGradient>
 <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#1E293B" opacity="0.45"/></pattern>
-<radialGradient id="glow-a" cx="15%" cy="12%" r="45%"><stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.22"/><stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/></radialGradient>
-<radialGradient id="glow-b" cx="85%" cy="48%" r="45%"><stop offset="0%" stop-color="#7C3AED" stop-opacity="0.22"/><stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow-a" cx="15%" cy="12%" r="45%"><stop offset="0%" stop-color="#0A7A5A" stop-opacity="0.18"/><stop offset="100%" stop-color="#0A7A5A" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow-b" cx="85%" cy="48%" r="45%"><stop offset="0%" stop-color="#7C3AED" stop-opacity="0.18"/><stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
 <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="114%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.35"/></filter>
 <marker id="arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#FB7185"/></marker>
 <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#34D399"/></marker>
@@ -13,27 +13,27 @@
 <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#FBBF24"/></marker>
 <marker id="arrow-spine" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/></marker>
 </defs>
-<rect x="0" y="0" width="1440" height="960" fill="url(#bg-grad)"/>
-<rect x="0" y="0" width="1440" height="960" fill="url(#dot-grid)"/>
-<rect x="0" y="0" width="1440" height="960" fill="url(#glow-a)"/>
-<rect x="0" y="0" width="1440" height="960" fill="url(#glow-b)"/>
-<text x="36" y="47" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.3" fill="#F8FAFC">Clash Academic Rules · 分流规则与三层出站路由全景图</text>
-<text x="36" y="73" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13" fill="#94A3B8">174 条核心规则 × 25 个远端规则集（Loyalsoldier + blackmatrix7）· mode: rule 自上而下首条命中</text>
-<rect x="844" y="35" width="98" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-<circle cx="858" cy="49" r="4" fill="#FB7185"/>
-<text x="868" y="53" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">拦截 REJECT</text>
-<rect x="950" y="35" width="114" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-<circle cx="964" cy="49" r="4" fill="#34D399"/>
-<text x="974" y="53" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">学术 / 国内直连</text>
-<rect x="1072" y="35" width="102" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-<circle cx="1086" cy="49" r="4" fill="#A78BFA"/>
-<text x="1096" y="53" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">AI 专属链路</text>
-<rect x="1182" y="35" width="116" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-<circle cx="1196" cy="49" r="4" fill="#38BDF8"/>
-<text x="1206" y="53" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">专项 / 海外代理</text>
-<rect x="1306" y="35" width="98" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
-<circle cx="1320" cy="49" r="4" fill="#FBBF24"/>
-<text x="1330" y="53" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">测速 / 兜底</text>
+<rect x="0" y="0" width="1440" height="845" fill="url(#bg-grad)"/>
+<rect x="0" y="0" width="1440" height="845" fill="url(#dot-grid)"/>
+<rect x="0" y="0" width="1440" height="845" fill="url(#glow-a)"/>
+<rect x="0" y="0" width="1440" height="845" fill="url(#glow-b)"/>
+<text x="36" y="47" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.3" fill="#F8FAFC">Clash Academic Rules · 分流规则与路由全景图</text>
+<text x="36" y="73" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13" fill="#94A3B8">174 条核心规则 × 25 个规则集 · 零节点命名约束，开启 include-all 自动纳管任意本地订阅与节点</text>
+<rect x="830" y="35" width="98" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+<circle cx="844" cy="49" r="4" fill="#FB7185"/>
+<text x="854" y="53" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">拦截 REJECT</text>
+<rect x="936" y="35" width="114" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+<circle cx="950" cy="49" r="4" fill="#34D399"/>
+<text x="960" y="53" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">学术 / 国内直连</text>
+<rect x="1058" y="35" width="102" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+<circle cx="1072" cy="49" r="4" fill="#A78BFA"/>
+<text x="1082" y="53" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">AI 专属链路</text>
+<rect x="1168" y="35" width="116" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+<circle cx="1182" cy="49" r="4" fill="#38BDF8"/>
+<text x="1192" y="53" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">专项 / 海外代理</text>
+<rect x="1292" y="35" width="112" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+<circle cx="1306" cy="49" r="4" fill="#FBBF24"/>
+<text x="1316" y="53" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">自动测速 / 扩展</text>
 <line x1="36" y1="92" x2="1404" y2="92" stroke="#1E293B" stroke-width="1.2"/>
 <rect x="36" y="103" width="28" height="20" rx="10.0" fill="#0C2438" stroke="#075985" stroke-width="1"/><text x="50.0" y="116.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="600" fill="#38BDF8">01</text>
 <text x="72" y="118" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">入站与解析引擎</text>
@@ -42,7 +42,7 @@
 <rect x="772" y="103" width="28" height="20" rx="10.0" fill="#10203C" stroke="#1E40AF" stroke-width="1"/><text x="786.0" y="116.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="600" fill="#60A5FA">03</text>
 <text x="808" y="118" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">策略组路由调度</text>
 <rect x="1108" y="103" width="28" height="20" rx="10.0" fill="#0B2922" stroke="#065F46" stroke-width="1"/><text x="1122.0" y="116.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="600" fill="#34D399">04</text>
-<text x="1144" y="118" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">终端出口与三层架构</text>
+<text x="1144" y="118" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">终端出口与本地自由扩展</text>
 <line x1="292" y1="182" x2="292" y2="765" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
 <line x1="272" y1="243" x2="292" y2="243" stroke="#475569" stroke-width="2"/>
 <circle cx="292" cy="243" r="3.2" fill="#38BDF8"/>
@@ -60,8 +60,8 @@
 <path d="M 712.0 182.0 C 740.0 182.0, 740.0 182.0, 768.0 182.0" fill="none" stroke="#FB7185" stroke-width="2.4" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-rose)"/>
 <path d="M 712.0 296.0 C 740.0 296.0, 740.0 296.0, 768.0 296.0" fill="none" stroke="#0B111E" stroke-width="6.0" stroke-linecap="round" opacity="0.9"/>
 <path d="M 712.0 296.0 C 740.0 296.0, 740.0 296.0, 768.0 296.0" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-emerald)"/>
-<path d="M 712.0 416.0 C 740.0 416.0, 740.0 416.0, 768.0 416.0" fill="none" stroke="#0B111E" stroke-width="6.2" stroke-linecap="round" opacity="0.9"/>
-<path d="M 712.0 416.0 C 740.0 416.0, 740.0 416.0, 768.0 416.0" fill="none" stroke="#A78BFA" stroke-width="2.6" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-violet)"/>
+<path d="M 712.0 416.0 C 740.0 416.0, 740.0 416.0, 768.0 416.0" fill="none" stroke="#0B111E" stroke-width="6.0" stroke-linecap="round" opacity="0.9"/>
+<path d="M 712.0 416.0 C 740.0 416.0, 740.0 416.0, 768.0 416.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-violet)"/>
 <path d="M 712.0 538.0 C 740.0 538.0, 740.0 538.0, 768.0 538.0" fill="none" stroke="#0B111E" stroke-width="6.0" stroke-linecap="round" opacity="0.9"/>
 <path d="M 712.0 538.0 C 740.0 538.0, 740.0 538.0, 768.0 538.0" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-cyan)"/>
 <path d="M 712.0 653.0 C 740.0 653.0, 740.0 653.0, 768.0 653.0" fill="none" stroke="#0B111E" stroke-width="6.0" stroke-linecap="round" opacity="0.9"/>
@@ -77,23 +77,19 @@
 <path d="M 1048.0 296.0 C 1076.0 296.0, 1076.0 296.0, 1104.0 296.0" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-emerald)"/>
 <path d="M 1048.0 514.0 C 1076.0 514.0, 1076.0 330.0, 1104.0 330.0" fill="none" stroke="#0B111E" stroke-width="5.5" stroke-linecap="round" opacity="0.9"/>
 <path d="M 1048.0 514.0 C 1076.0 514.0, 1076.0 330.0, 1104.0 330.0" fill="none" stroke="#34D399" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="5 3" opacity="0.92" marker-end="url(#arrow-emerald)"/>
-<path d="M 1048.0 404.0 C 1076.0 404.0, 1076.0 426.0, 1104.0 426.0" fill="none" stroke="#0B111E" stroke-width="6.2" stroke-linecap="round" opacity="0.9"/>
-<path d="M 1048.0 404.0 C 1076.0 404.0, 1076.0 426.0, 1104.0 426.0" fill="none" stroke="#A78BFA" stroke-width="2.6" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-violet)"/>
-<path d="M 1048.0 434.0 C 1078.0 434.0, 1078.0 544.0, 1104.0 544.0" fill="none" stroke="#0B111E" stroke-width="5.5" stroke-linecap="round" opacity="0.9"/>
-<path d="M 1048.0 434.0 C 1078.0 434.0, 1078.0 544.0, 1104.0 544.0" fill="none" stroke="#A78BFA" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="5 3" opacity="0.92" marker-end="url(#arrow-violet)"/>
-<path d="M 1048.0 542.0 C 1076.0 542.0, 1076.0 574.0, 1104.0 574.0" fill="none" stroke="#0B111E" stroke-width="5.8" stroke-linecap="round" opacity="0.9"/>
-<path d="M 1048.0 542.0 C 1076.0 542.0, 1076.0 574.0, 1104.0 574.0" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-cyan)"/>
-<path d="M 1048.0 564.0 C 1076.0 564.0, 1076.0 706.0, 1104.0 706.0" fill="none" stroke="#0B111E" stroke-width="5.4" stroke-linecap="round" opacity="0.9"/>
-<path d="M 1048.0 564.0 C 1076.0 564.0, 1076.0 706.0, 1104.0 706.0" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 3" opacity="0.92" marker-end="url(#arrow-cyan)"/>
-<path d="M 1048.0 640.0 C 1076.0 640.0, 1076.0 608.0, 1104.0 608.0" fill="none" stroke="#0B111E" stroke-width="6.0" stroke-linecap="round" opacity="0.9"/>
-<path d="M 1048.0 640.0 C 1076.0 640.0, 1076.0 608.0, 1104.0 608.0" fill="none" stroke="#60A5FA" stroke-width="2.4" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-blue)"/>
-<path d="M 1048.0 668.0 C 1078.0 668.0, 1078.0 734.0, 1104.0 734.0" fill="none" stroke="#0B111E" stroke-width="5.4" stroke-linecap="round" opacity="0.9"/>
-<path d="M 1048.0 668.0 C 1078.0 668.0, 1078.0 734.0, 1104.0 734.0" fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 3" opacity="0.92" marker-end="url(#arrow-blue)"/>
-<path d="M 1048.0 776.0 C 1076.0 776.0, 1076.0 776.0, 1104.0 776.0" fill="none" stroke="#0B111E" stroke-width="6.2" stroke-linecap="round" opacity="0.9"/>
-<path d="M 1048.0 776.0 C 1076.0 776.0, 1076.0 776.0, 1104.0 776.0" fill="none" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-amber)"/>
+<path d="M 1048.0 404.0 C 1076.0 404.0, 1076.0 424.0, 1104.0 424.0" fill="none" stroke="#0B111E" stroke-width="6.0" stroke-linecap="round" opacity="0.9"/>
+<path d="M 1048.0 404.0 C 1076.0 404.0, 1076.0 424.0, 1104.0 424.0" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-violet)"/>
+<path d="M 1048.0 434.0 C 1078.0 434.0, 1078.0 654.0, 1104.0 654.0" fill="none" stroke="#0B111E" stroke-width="5.6" stroke-linecap="round" opacity="0.9"/>
+<path d="M 1048.0 434.0 C 1078.0 434.0, 1078.0 654.0, 1104.0 654.0" fill="none" stroke="#A78BFA" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="5 3" opacity="0.92" marker-end="url(#arrow-violet)"/>
+<path d="M 1048.0 548.0 C 1076.0 548.0, 1076.0 474.0, 1104.0 474.0" fill="none" stroke="#0B111E" stroke-width="5.8" stroke-linecap="round" opacity="0.9"/>
+<path d="M 1048.0 548.0 C 1076.0 548.0, 1076.0 474.0, 1104.0 474.0" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-cyan)"/>
+<path d="M 1048.0 638.0 C 1076.0 638.0, 1076.0 520.0, 1104.0 520.0" fill="none" stroke="#0B111E" stroke-width="6.0" stroke-linecap="round" opacity="0.9"/>
+<path d="M 1048.0 638.0 C 1076.0 638.0, 1076.0 520.0, 1104.0 520.0" fill="none" stroke="#60A5FA" stroke-width="2.4" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-blue)"/>
+<path d="M 1048.0 672.0 C 1076.0 672.0, 1076.0 706.0, 1104.0 706.0" fill="none" stroke="#0B111E" stroke-width="5.5" stroke-linecap="round" opacity="0.9"/>
+<path d="M 1048.0 672.0 C 1076.0 672.0, 1076.0 706.0, 1104.0 706.0" fill="none" stroke="#60A5FA" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="5 3" opacity="0.92" marker-end="url(#arrow-blue)"/>
+<path d="M 1048.0 766.0 C 1086.0 766.0, 1086.0 566.0, 1104.0 566.0" fill="none" stroke="#0B111E" stroke-width="5.9" stroke-linecap="round" opacity="0.9"/>
+<path d="M 1048.0 766.0 C 1086.0 766.0, 1086.0 566.0, 1104.0 566.0" fill="none" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round" opacity="0.92" marker-end="url(#arrow-amber)"/>
 <rect x="1047" y="456" width="56" height="18" rx="9.0" fill="#0B2922" stroke="#065F46" stroke-width="1"/><text x="1075.0" y="468.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.0" font-weight="600" fill="#34D399">微软直连</text>
-<line x1="1256" y1="632" x2="1256" y2="656" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrow-blue)"/>
-<rect x="1266" y="637" width="108" height="18" rx="9.0" fill="#10203C" stroke="#1E40AF" stroke-width="1"/><text x="1320.0" y="649.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.0" font-weight="600" fill="#60A5FA">不可用自动回落</text>
 <clipPath id="clip_36_134"><rect x="36" y="134" width="236" height="218" rx="12"/></clipPath>
 <rect x="36" y="134" width="236" height="218" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="36" y="134" width="4.0" height="218" fill="#38BDF8" clip-path="url(#clip_36_134)"/>
@@ -162,7 +158,7 @@
 <rect x="334" y="620" width="86" height="20" rx="10.0" fill="#10203C" stroke="#1E40AF" stroke-width="1"/><text x="377.0" y="633.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.5" font-weight="600" fill="#60A5FA">P5 海外兜底</text>
 <text x="430" y="635" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">通用海外代理与办公套件</text>
 <text x="334" y="662" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#CBD5E1">Loyalsoldier proxy + gfw + tld-not-cn 三大海外规则集</text>
-<text x="334" y="684" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#94A3B8">含 wpsoffice / wpscloudsvr 桌面进程规则（归入海外策略）</text>
+<text x="334" y="684" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#94A3B8">含 wpsoffice / wpscloudsvr 桌面进程规则（归入节点选择）</text>
 <clipPath id="clip_316_714"><rect x="316" y="714" width="396" height="102" rx="12"/></clipPath>
 <rect x="316" y="714" width="396" height="102" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="316" y="714" width="4.0" height="102" fill="#FBBF24" clip-path="url(#clip_316_714)"/>
@@ -187,31 +183,31 @@
 <clipPath id="clip_772_362"><rect x="772" y="362" width="276" height="108" rx="12"/></clipPath>
 <rect x="772" y="362" width="276" height="108" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="772" y="362" width="4.0" height="108" fill="#A78BFA" clip-path="url(#clip_772_362)"/>
-<text x="788" y="391" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">AI 专属策略组</text>
-<rect x="982" y="376" width="54" height="18" rx="9.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1009.0" y="388.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#94A3B8">select</text>
-<text x="788" y="418" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">三层：🏠 家宽 · 双层：优先自建</text>
-<text x="788" y="440" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.3" fill="#94A3B8">标准版走 节点选择（或地区组）</text>
+<text x="788" y="391" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">AI 策略组</text>
+<rect x="962" y="376" width="74" height="18" rx="9.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="999.0" y="388.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#94A3B8">include-all</text>
+<text x="788" y="418" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">默认走 节点选择 / ⚡️ 自动选择</text>
+<text x="788" y="440" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.3" fill="#94A3B8">同时自动列出全部本地节点供手选</text>
 <clipPath id="clip_772_484"><rect x="772" y="484" width="276" height="108" rx="12"/></clipPath>
 <rect x="772" y="484" width="276" height="108" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="772" y="484" width="4.0" height="108" fill="#38BDF8" clip-path="url(#clip_772_484)"/>
 <text x="788" y="513" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">专项服务分组（8 组）</text>
-<rect x="982" y="498" width="54" height="18" rx="9.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1009.0" y="510.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#94A3B8">select</text>
+<rect x="962" y="498" width="74" height="18" rx="9.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="999.0" y="510.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#94A3B8">include-all</text>
 <text x="788" y="540" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">电报/YT/TikTok/X/谷歌/苹果/邮件</text>
-<text x="788" y="562" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.3" fill="#94A3B8">微软默认直连 · 其余自建/节点</text>
+<text x="788" y="562" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.3" fill="#94A3B8">微软默认直连 · 其余默认节点选择</text>
 <clipPath id="clip_772_606"><rect x="772" y="606" width="276" height="94" rx="12"/></clipPath>
 <rect x="772" y="606" width="276" height="94" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="772" y="606" width="4.0" height="94" fill="#60A5FA" clip-path="url(#clip_772_606)"/>
-<text x="788" y="635" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">优先自建 / 节点选择</text>
-<rect x="982" y="620" width="54" height="18" rx="9.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1009.0" y="632.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#94A3B8">fallback</text>
-<text x="788" y="662" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">双/三层：优先自建 fallback (^🛠)</text>
-<text x="788" y="684" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.3" fill="#94A3B8">标准版安全重映射至 节点选择</text>
+<text x="788" y="635" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">节点选择（主力）</text>
+<rect x="962" y="620" width="74" height="18" rx="9.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="999.0" y="632.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#94A3B8">include-all</text>
+<text x="788" y="662" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">默认 ⚡️ 自动选择与 6 地区组</text>
+<text x="788" y="684" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.3" fill="#94A3B8">同时展示任意命名的本地自定义节点</text>
 <clipPath id="clip_772_714"><rect x="772" y="714" width="276" height="102" rx="12"/></clipPath>
 <rect x="772" y="714" width="276" height="102" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="772" y="714" width="4.0" height="102" fill="#FBBF24" clip-path="url(#clip_772_714)"/>
 <text x="788" y="743" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">漏网之鱼（MATCH）</text>
-<rect x="982" y="728" width="54" height="18" rx="9.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1009.0" y="740.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#94A3B8">select</text>
+<rect x="962" y="728" width="74" height="18" rx="9.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="999.0" y="740.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#94A3B8">include-all</text>
 <text x="788" y="770" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">默认 ⚡️ 自动选择（防止漏连）</text>
-<text x="788" y="792" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.3" fill="#94A3B8">可手动切换任意地区组或直连</text>
+<text x="788" y="792" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.3" fill="#94A3B8">支持手动切地区组、自定义节点或直连</text>
 <clipPath id="clip_1108_134"><rect x="1108" y="134" width="296" height="96" rx="12"/></clipPath>
 <rect x="1108" y="134" width="296" height="96" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="1108" y="134" width="4.0" height="96" fill="#FB7185" clip-path="url(#clip_1108_134)"/>
@@ -219,62 +215,37 @@
 <rect x="1322" y="146" width="68" height="20" rx="10.0" fill="#2A121D" stroke="#881337" stroke-width="1"/><text x="1356.0" y="159.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.5" font-weight="600" fill="#FB7185">零出站</text>
 <text x="1126" y="189" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">拦截广告追踪、防检测与 QUIC UDP/443</text>
 <text x="1126" y="211" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.2" fill="#94A3B8">强制浏览器走 TCP/TLS 确保规则命中</text>
-<clipPath id="clip_1108_246"><rect x="1108" y="246" width="296" height="112" rx="12"/></clipPath>
-<rect x="1108" y="246" width="296" height="112" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
-<rect x="1108" y="246" width="4.0" height="112" fill="#34D399" clip-path="url(#clip_1108_246)"/>
+<clipPath id="clip_1108_246"><rect x="1108" y="246" width="296" height="116" rx="12"/></clipPath>
+<rect x="1108" y="246" width="296" height="116" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
+<rect x="1108" y="246" width="4.0" height="116" fill="#34D399" clip-path="url(#clip_1108_246)"/>
 <text x="1126" y="274" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">DIRECT 本地直连</text>
 <rect x="1312" y="258" width="78" height="20" rx="10.0" fill="#0B2922" stroke="#065F46" stroke-width="1"/><text x="1351.0" y="271.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.5" font-weight="600" fill="#34D399">直通出口</text>
-<text x="1126" y="301" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">直接走本机或校园网出口，零延迟损耗</text>
-<text x="1126" y="323" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.2" fill="#94A3B8">学术下载 · 内网/Tailscale · 国内 · 微软默认</text>
-<rect x="1126" y="333" width="186" height="18" rx="9.0" fill="#0B2922" stroke="#065F46" stroke-width="1"/><text x="1219.0" y="345.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.0" font-weight="600" fill="#34D399">保机构 IP 权限 · 不消耗机场流量</text>
-<clipPath id="clip_1108_372"><rect x="1108" y="372" width="296" height="122" rx="12"/></clipPath>
-<rect x="1108" y="372" width="296" height="122" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
-<rect x="1108" y="372" width="4.0" height="122" fill="#A78BFA" clip-path="url(#clip_1108_372)"/>
-<text x="1126" y="400" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">L1 · 🏠 家宽链式落地</text>
-<rect x="1316" y="384" width="74" height="20" rx="10.0" fill="#1F1638" stroke="#5B21B6" stroke-width="1"/><text x="1353.0" y="397.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#A78BFA">仅 full_isp</text>
-<text x="1126" y="427" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">🏠 家宽 SOCKS5 配 dialer-proxy: "🚇 家宽中转"</text>
-<text x="1126" y="449" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.2" fill="#94A3B8">机场/中转流量作跳板 → 纯净家宽 IP 落地</text>
-<rect x="1126" y="464" width="224" height="20" rx="10.0" fill="#1F1638" stroke="#5B21B6" stroke-width="1"/><text x="1238.0" y="477.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.0" font-weight="600" fill="#A78BFA">AI 降风控核心 · 排除 CF/信息/自建中转</text>
-<clipPath id="clip_1108_510"><rect x="1108" y="510" width="296" height="122" rx="12"/></clipPath>
-<rect x="1108" y="510" width="296" height="122" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
-<rect x="1108" y="510" width="4.0" height="122" fill="#60A5FA" clip-path="url(#clip_1108_510)"/>
-<text x="1126" y="538" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">L2 · 🛠 优先自建 fallback</text>
-<rect x="1320" y="522" width="70" height="20" rx="10.0" fill="#10203C" stroke="#1E40AF" stroke-width="1"/><text x="1355.0" y="535.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.0" font-weight="600" fill="#60A5FA">双 / 三层</text>
-<text x="1126" y="565" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">显式 🛠 自建 VPS 置顶排在 ⚡️ 自动选择前</text>
-<text x="1126" y="587" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.2" fill="#94A3B8">自建离线时自动无缝回落至 L3 机场测速池</text>
-<rect x="1126" y="602" width="224" height="20" rx="10.0" fill="#10203C" stroke="#1E40AF" stroke-width="1"/><text x="1238.0" y="615.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.0" font-weight="600" fill="#60A5FA">已避开 Mihomo proxies + include-all 陷阱</text>
-<clipPath id="clip_1108_660"><rect x="1108" y="660" width="296" height="156" rx="12"/></clipPath>
-<rect x="1108" y="660" width="296" height="156" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
-<rect x="1108" y="660" width="4.0" height="156" fill="#38BDF8" clip-path="url(#clip_1108_660)"/>
-<text x="1126" y="688" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">L3 · ⚡️ 自动选择 + 6 地区池</text>
-<rect x="1326" y="672" width="64" height="20" rx="10.0" fill="#0C2438" stroke="#075985" stroke-width="1"/><text x="1358.0" y="685.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#38BDF8">url-test</text>
-<text x="1126" y="713" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">300s 测速 · 50–80ms 容差自动择优</text>
-<text x="1126" y="733" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.2" fill="#94A3B8">自动过滤官网 / 流量 / 过期 / 0.x 低倍率节点</text>
-<rect x="1126" y="746" width="78" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1165.0" y="761.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.0" font-weight="600" fill="#E2E8F0">HK · 香港</text>
-<rect x="1212" y="746" width="78" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1251.0" y="761.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.0" font-weight="600" fill="#E2E8F0">TW · 台湾</text>
-<rect x="1298" y="746" width="78" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1337.0" y="761.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.0" font-weight="600" fill="#E2E8F0">JP · 日本</text>
-<rect x="1126" y="778" width="78" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1165.0" y="793.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.0" font-weight="600" fill="#E2E8F0">SG · 新加坡</text>
-<rect x="1212" y="778" width="78" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1251.0" y="793.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.0" font-weight="600" fill="#E2E8F0">KR · 韩国</text>
-<rect x="1298" y="778" width="78" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1337.0" y="793.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.0" font-weight="600" fill="#E2E8F0">US · 美国</text>
-<clipPath id="clip_36_838"><rect x="36" y="838" width="444" height="98" rx="12"/></clipPath>
-<rect x="36" y="838" width="444" height="98" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
-<rect x="36" y="838" width="4.0" height="98" fill="#34D399" clip-path="url(#clip_36_838)"/>
-<text x="54" y="866" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">① universal · 通用标准版（默认主推）</text>
-<rect x="410" y="850" width="54" height="20" rx="10.0" fill="#0B2922" stroke="#065F46" stroke-width="1"/><text x="437.0" y="863.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.5" font-weight="600" fill="#34D399">21 组</text>
-<text x="54" y="892" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">仅需机场订阅 · 彻底移除自建与家宽分组，零配置门槛</text>
-<text x="54" y="914" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.2" fill="#94A3B8">优先自建 / 🏠 家宽已安全映射 → 节点选择（防空组静默 DIRECT）</text>
-<clipPath id="clip_498_838"><rect x="498" y="838" width="444" height="98" rx="12"/></clipPath>
-<rect x="498" y="838" width="444" height="98" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
-<rect x="498" y="838" width="4.0" height="98" fill="#60A5FA" clip-path="url(#clip_498_838)"/>
-<text x="516" y="866" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">② selfhosted · 双层进阶版</text>
-<rect x="872" y="850" width="54" height="20" rx="10.0" fill="#10203C" stroke="#1E40AF" stroke-width="1"/><text x="899.0" y="863.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.5" font-weight="600" fill="#60A5FA">22 组</text>
-<text x="516" y="892" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">机场订阅 + 至少 1 个「🛠 」开头自建 VPS 节点</text>
-<text x="516" y="914" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.2" fill="#94A3B8">AI 与代理默认：🛠 优先自建 (fallback) → ⚡️ 自动选择</text>
-<clipPath id="clip_960_838"><rect x="960" y="838" width="444" height="98" rx="12"/></clipPath>
-<rect x="960" y="838" width="444" height="98" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
-<rect x="960" y="838" width="4.0" height="98" fill="#A78BFA" clip-path="url(#clip_960_838)"/>
-<text x="978" y="866" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">③ full_isp · 完整三层链式版</text>
-<rect x="1334" y="850" width="54" height="20" rx="10.0" fill="#1F1638" stroke="#5B21B6" stroke-width="1"/><text x="1361.0" y="863.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.5" font-weight="600" fill="#A78BFA">24 组</text>
-<text x="978" y="892" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">机场订阅 + 🛠 自建 + 🏠 家宽 SOCKS5（含 dialer-proxy）</text>
-<text x="978" y="914" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.2" fill="#94A3B8">AI 默认走 🏠 家宽（经 🚇 中转链式落地）· 其余走 L2 → L3</text>
+<text x="1126" y="302" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">直接走本机或校园网出口，零延迟损耗</text>
+<text x="1126" y="324" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.2" fill="#94A3B8">学术下载 · 内网/Tailscale · 国内 · 微软默认</text>
+<rect x="1126" y="336" width="186" height="18" rx="9.0" fill="#0B2922" stroke="#065F46" stroke-width="1"/><text x="1219.0" y="348.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.0" font-weight="600" fill="#34D399">保机构 IP 权限 · 不消耗节点流量</text>
+<clipPath id="clip_1108_378"><rect x="1108" y="378" width="296" height="222" rx="12"/></clipPath>
+<rect x="1108" y="378" width="296" height="222" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
+<rect x="1108" y="378" width="4.0" height="222" fill="#38BDF8" clip-path="url(#clip_1108_378)"/>
+<text x="1126" y="406" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">⚡️ 自动选择 + 6 地区测速池</text>
+<rect x="1326" y="390" width="64" height="20" rx="10.0" fill="#0C2438" stroke="#075985" stroke-width="1"/><text x="1358.0" y="403.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#38BDF8">url-test</text>
+<text x="1126" y="434" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#CBD5E1">300s 测速 · 50–80ms 容差自动择优</text>
+<text x="1126" y="456" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.2" fill="#94A3B8">自动过滤官网 / 流量 / 过期 / 0.x 低倍率提示</text>
+<rect x="1126" y="474" width="78" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1165.0" y="489.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.0" font-weight="600" fill="#E2E8F0">HK · 香港</text>
+<rect x="1212" y="474" width="78" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1251.0" y="489.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.0" font-weight="600" fill="#E2E8F0">TW · 台湾</text>
+<rect x="1298" y="474" width="78" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1337.0" y="489.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.0" font-weight="600" fill="#E2E8F0">JP · 日本</text>
+<rect x="1126" y="506" width="78" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1165.0" y="521.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.0" font-weight="600" fill="#E2E8F0">SG · 新加坡</text>
+<rect x="1212" y="506" width="78" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1251.0" y="521.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.0" font-weight="600" fill="#E2E8F0">KR · 韩国</text>
+<rect x="1298" y="506" width="78" height="24" rx="12.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="1337.0" y="521.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.0" font-weight="600" fill="#E2E8F0">US · 美国</text>
+<text x="1126" y="556" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.3" fill="#CBD5E1">所有本地订阅与自定义节点自动纳入</text>
+<rect x="1126" y="568" width="224" height="20" rx="10.0" fill="#0C2438" stroke="#075985" stroke-width="1"/><text x="1238.0" y="581.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.0" font-weight="600" fill="#38BDF8">纯订阅开箱即用 · 无空策略组回退风险</text>
+<clipPath id="clip_1108_616"><rect x="1108" y="616" width="296" height="200" rx="12"/></clipPath>
+<rect x="1108" y="616" width="296" height="200" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
+<rect x="1108" y="616" width="4.0" height="200" fill="#A78BFA" clip-path="url(#clip_1108_616)"/>
+<text x="1126" y="644" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">本地自由扩展（零命名约束）</text>
+<rect x="1322" y="628" width="68" height="20" rx="10.0" fill="#1F1638" stroke="#5B21B6" stroke-width="1"/><text x="1356.0" y="641.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.0" font-weight="600" fill="#A78BFA">可选扩展</text>
+<text x="1126" y="676" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.3" fill="#CBD5E1">1. 普通自建：任意名字节点自动现身列表，手选即可</text>
+<text x="1126" y="700" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.3" fill="#CBD5E1">2. 链式出口：本地配 dialer-proxy: &quot;⚡️ 自动选择&quot;</text>
+<text x="1126" y="724" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.3" fill="#CBD5E1">3. 自动故障转移：本地按需加 fallback 组，详见 README</text>
+<text x="1126" y="758" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.1" fill="#94A3B8">或在 Clash.app 将本文件设为「规则方案」搭配节点源</text>
+<rect x="1126" y="778" width="224" height="22" rx="11.0" fill="#1F1638" stroke="#5B21B6" stroke-width="1"/><text x="1238.0" y="792.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.0" font-weight="600" fill="#A78BFA">个人订阅 / VPS / 链式落地均留于本地</text>
 </svg>

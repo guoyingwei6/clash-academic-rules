@@ -1,17 +1,17 @@
 # ============================================================================
-# Clash Academic Rules · 学术与 AI 增强分流规则（双层进阶版 · 机场 + 自建）
+# Clash Academic Rules · 学术直连与 AI 增强分流规则
 # 作者：Yingwei Guo (@guoyingwei6)
 # 更新日期：2026-12-04
 # 仓库：https://github.com/guoyingwei6/clash-academic-rules
 #
-# ⚠️ 使用前必读：
-# 1. 本文件为纯规则与策略骨架，不包含任何机场订阅 URL 或节点秘钥，请勿直接单独运行。
-# 2. Clash.app (Hako) 用户可作为「规则方案」导入并搭配个人节点源；其他客户端请用主页本地生成器或手动合并 proxies / proxy-providers 后使用。
-# 3. 双层版需至少 1 个「🛠 」开头自建节点；三层版需同时具备「🛠 」自建节点与带 dialer-proxy: "🚇 家宽中转" 的「🏠 」家宽节点，否则对应组会回退 DIRECT。
+# 使用说明：
+# 1. 本文件为纯规则与策略组骨架，不包含任何机场订阅 URL 或节点密钥，请勿单独运行。
+# 2. 零节点命名约束：所有主要 select 策略组与「⚡️ 自动选择」均已开启 include-all，无论你的订阅或自定义节点如何命名，导入后都会自动出现在策略组列表中供直接选择。
+# 3. Clash.app (Hako) 用户可直接导入为「规则方案」并绑定个人节点源；其他客户端可使用在线工作台本地合成后导出，或按需在本地添加 dialer-proxy / fallback 扩展。
 #
 # 核心特性：
 # - 学术直连：36 个主流学术数据库/期刊域名 + blackmatrix7 Scholar + Zotero/EndNote 进程直连
-# - AI 全覆盖：23 个 AI 核心域名 + Apple Intelligence/AI 补充 + OpenAI/Claude/Gemini 规则集 + AI 客户端进程分流
+# - AI 全覆盖：58 个 AI 与 Apple Intelligence 域名 + OpenAI/Claude/Gemini 规则集 + 13 条 AI 客户端进程分流
 # - 国内高频防护：农行 msmp 防检测 REJECT、jpush/iCost/WeChat/ChinaMobile/OneDrive/.cn 直连
 # - 全量广告拦截：blackmatrix7 Advertising + Loyalsoldier reject + 代理前 QUIC (UDP/443) 屏蔽
 # - 分层 DNS + TUN 优化：fake-ip、国内/学术 DoH 分流、Tailscale (100.64.0.0/10) 旁路保护
@@ -155,10 +155,11 @@ dns:
 proxy-groups:
 - name: 节点选择
   type: select
+  include-all: true
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/adjust.svg
   hidden: false
   proxies:
-  - 优先自建
   - ⚡️ 自动选择
   - 🇭🇰 香港节点
   - 🇹🇼 台湾节点
@@ -176,29 +177,18 @@ proxy-groups:
   max-failed-times: 3
   include-all: true
   tolerance: 80
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x|^🏠|^🛠
-  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/speed.svg
-  hidden: false
-- name: 优先自建
-  type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 3000
-  lazy: true
-  max-failed-times: 3
-  include-all: true
-  filter: ^🛠
   exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x
-  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/guard.svg
+  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/speed.svg
   hidden: false
 - name: AI
   type: select
+  include-all: true
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/chatgpt.svg
   hidden: false
   proxies:
-  - 优先自建
-  - ⚡️ 自动选择
   - 节点选择
+  - ⚡️ 自动选择
   - 🇺🇸 美国节点
   - 🇯🇵 日本节点
   - 🇸🇬 新加坡节点
@@ -208,12 +198,13 @@ proxy-groups:
   - 全局直连
 - name: 谷歌服务
   type: select
+  include-all: true
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/google.svg
   hidden: false
   proxies:
-  - 优先自建
-  - ⚡️ 自动选择
   - 节点选择
+  - ⚡️ 自动选择
   - 🇭🇰 香港节点
   - 🇹🇼 台湾节点
   - 🇯🇵 日本节点
@@ -223,12 +214,13 @@ proxy-groups:
   - 全局直连
 - name: YouTube
   type: select
+  include-all: true
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/youtube.svg
   hidden: false
   proxies:
-  - 优先自建
-  - ⚡️ 自动选择
   - 节点选择
+  - ⚡️ 自动选择
   - 🇭🇰 香港节点
   - 🇹🇼 台湾节点
   - 🇯🇵 日本节点
@@ -238,12 +230,13 @@ proxy-groups:
   - 全局直连
 - name: 电报消息
   type: select
+  include-all: true
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/telegram.svg
   hidden: false
   proxies:
-  - 优先自建
-  - ⚡️ 自动选择
   - 节点选择
+  - ⚡️ 自动选择
   - 🇭🇰 香港节点
   - 🇹🇼 台湾节点
   - 🇯🇵 日本节点
@@ -253,12 +246,13 @@ proxy-groups:
   - 全局直连
 - name: TikTok
   type: select
+  include-all: true
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x
   icon: https://fastly.jsdelivr.net/gh/xiaolin-007/clash@main/icon/tiktok.svg
   hidden: false
   proxies:
-  - 优先自建
-  - ⚡️ 自动选择
   - 节点选择
+  - ⚡️ 自动选择
   - 🇯🇵 日本节点
   - 🇺🇸 美国节点
   - 🇸🇬 新加坡节点
@@ -268,12 +262,13 @@ proxy-groups:
   - 全局直连
 - name: X(Twitter)
   type: select
+  include-all: true
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/twitter.svg
   hidden: false
   proxies:
-  - 优先自建
-  - ⚡️ 自动选择
   - 节点选择
+  - ⚡️ 自动选择
   - 🇭🇰 香港节点
   - 🇹🇼 台湾节点
   - 🇯🇵 日本节点
@@ -283,13 +278,14 @@ proxy-groups:
   - 全局直连
 - name: 微软服务
   type: select
+  include-all: true
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/microsoft.svg
   hidden: false
   proxies:
   - 全局直连
   - ⚡️ 自动选择
   - 节点选择
-  - 优先自建
   - 🇭🇰 香港节点
   - 🇹🇼 台湾节点
   - 🇯🇵 日本节点
@@ -298,12 +294,13 @@ proxy-groups:
   - 🇺🇸 美国节点
 - name: 苹果服务
   type: select
+  include-all: true
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/apple.svg
   hidden: false
   proxies:
-  - 优先自建
-  - ⚡️ 自动选择
   - 节点选择
+  - ⚡️ 自动选择
   - 🇭🇰 香港节点
   - 🇹🇼 台湾节点
   - 🇯🇵 日本节点
@@ -313,11 +310,12 @@ proxy-groups:
   - 全局直连
 - name: 邮件
   type: select
+  include-all: true
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/embedded.svg
   hidden: false
   proxies:
   - 节点选择
-  - 优先自建
   - ⚡️ 自动选择
   - 🇭🇰 香港节点
   - 🇹🇼 台湾节点
@@ -427,11 +425,12 @@ proxy-groups:
   - DIRECT
 - name: 漏网之鱼
   type: select
+  include-all: true
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/fish.svg
   hidden: false
   proxies:
   - ⚡️ 自动选择
-  - 优先自建
   - 节点选择
   - 🇭🇰 香港节点
   - 🇹🇼 台湾节点
@@ -767,8 +766,8 @@ rules:
 - PROCESS-NAME,zotero,全局直连
 - PROCESS-NAME,EndNote.exe,全局直连
 - PROCESS-NAME,EndNote,全局直连
-- PROCESS-NAME,wpsoffice,优先自建
-- PROCESS-NAME,wpscloudsvr,优先自建
+- PROCESS-NAME,wpsoffice,节点选择
+- PROCESS-NAME,wpscloudsvr,节点选择
 - RULE-SET,applications,DIRECT
 - RULE-SET,private,DIRECT
 - RULE-SET,Telegram,电报消息
@@ -780,9 +779,9 @@ rules:
 - RULE-SET,TikTok,TikTok
 - RULE-SET,Twitter,X(Twitter)
 - RULE-SET,google,谷歌服务
-- RULE-SET,proxy,优先自建
-- RULE-SET,gfw,优先自建
-- RULE-SET,tld-not-cn,优先自建
+- RULE-SET,proxy,节点选择
+- RULE-SET,gfw,节点选择
+- RULE-SET,tld-not-cn,节点选择
 - RULE-SET,direct,全局直连
 - RULE-SET,lancidr,DIRECT,no-resolve
 - RULE-SET,cncidr,全局直连,no-resolve

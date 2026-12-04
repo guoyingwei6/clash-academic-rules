@@ -20,5 +20,5 @@ PROCESS-NAME,zotero.exe,全局直连
 PROCESS-NAME,zotero,全局直连
 PROCESS-NAME,EndNote.exe,全局直连
 PROCESS-NAME,EndNote,全局直连
-PROCESS-NAME,wpsoffice,优先自建
-PROCESS-NAME,wpscloudsvr,优先自建
+PROCESS-NAME,wpsoffice,节点选择
+PROCESS-NAME,wpscloudsvr,节点选择

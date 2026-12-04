@@ -1,5 +1,4 @@
-# 全局规则拼装管道（build.py 按自上而下顺序展开 @include 并编译到各个变体）
-# 在 universal（通用标准版）中，目标为「优先自建」的规则会自动映射为「节点选择」。
+# 全局规则拼装管道（build.py 按自上而下顺序展开 @include 并编译至 dist/clash-academic-rules.yaml）
 
 @include top-direct-reject.txt
 
@@ -35,9 +34,9 @@ RULE-SET,Twitter,X(Twitter)
 RULE-SET,google,谷歌服务
 
 # 5. 通用海外代理与国内直连规则集
-RULE-SET,proxy,优先自建
-RULE-SET,gfw,优先自建
-RULE-SET,tld-not-cn,优先自建
+RULE-SET,proxy,节点选择
+RULE-SET,gfw,节点选择
+RULE-SET,tld-not-cn,节点选择
 RULE-SET,direct,全局直连
 RULE-SET,lancidr,DIRECT,no-resolve
 RULE-SET,cncidr,全局直连,no-resolve

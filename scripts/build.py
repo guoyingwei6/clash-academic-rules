@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile modular configs under custom/ into dist/ release variants and rules-bundle.json."""
+"""Compile modular configs under custom/ into dist/clash-academic-rules.yaml and rules-bundle.json."""
 
 from __future__ import annotations
 
@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CUSTOM_DIR = ROOT / "custom"
 RULES_DIR = CUSTOM_DIR / "rules"
 DIST_DIR = ROOT / "dist"
+OUTPUT_REL = "dist/clash-academic-rules.yaml"
+OUTPUT_PATH = ROOT / OUTPUT_REL
 BUNDLE_PATH = DIST_DIR / "rules-bundle.json"
 
 BUILTIN_POLICIES = {"DIRECT", "REJECT", "REJECT-DROP", "PASS", "COMPATIBLE"}
@@ -78,8 +80,6 @@ GENERIC_SECRET_MARKERS = (
 _IPV4_RE = re.compile(r"(?<![0-9.])\d{1,3}(?:\.\d{1,3}){3}(?![0-9.])")
 _URL_RE = re.compile(r"https?://[^\s'\"\\,;>)]+")
 
-VARIANT_ORDER = ("universal", "selfhosted", "full_isp")
-
 
 def beijing_today() -> str:
     """Return current date string in UTC+8 (Beijing Time)."""
@@ -122,13 +122,9 @@ def load_remove_groups() -> set[str]:
         if not name:
             continue
         if name.upper() in BUILTIN_POLICIES:
-            raise SystemExit(
-                f"[build] remove_groups.conf 不能包含内置策略 {name!r}"
-            )
+            raise SystemExit(f"[build] remove_groups.conf 不能包含内置策略 {name!r}")
         if name in CORE_PROTECTED_GROUPS:
-            raise SystemExit(
-                f"[build] remove_groups.conf 不能移除核心策略组 {name!r}"
-            )
+            raise SystemExit(f"[build] remove_groups.conf 不能移除核心策略组 {name!r}")
         removed.add(name.casefold())
     return removed
 
@@ -198,30 +194,21 @@ def resolve_constant(value: Any, constants: dict[str, Any]) -> Any:
     return value
 
 
-def compile_groups_for_variant(
-    groups_cfg: dict[str, Any],
-    variant_key: str,
-    removed_groups: set[str],
-) -> list[dict[str, Any]]:
-    """Compile ordered proxy-groups list for a specific variant."""
+def compile_groups(groups_cfg: dict[str, Any], removed_groups: set[str]) -> list[dict[str, Any]]:
+    """Compile ordered proxy-groups list."""
     constants = groups_cfg.get("constants", {})
     health_defaults = dict(constants.get("health_check", {}))
     raw_groups = groups_cfg.get("groups", [])
     compiled: list[dict[str, Any]] = []
 
     for spec in raw_groups:
-        only_variants = spec.get("only_variants")
-        if only_variants and variant_key not in only_variants:
-            continue
-
         name = spec["name"]
         if name.casefold() in removed_groups:
             continue
 
-        variant_override = (spec.get("variants") or {}).get(variant_key, {})
         group: dict[str, Any] = {
             "name": name,
-            "type": variant_override.get("type", spec["type"]),
+            "type": spec["type"],
         }
 
         if group["type"] in {"url-test", "fallback", "load-balance"}:
@@ -230,23 +217,17 @@ def compile_groups_for_variant(
                     group[hk] = health_defaults[hk]
 
         for field in ("include-all", "tolerance", "filter", "exclude-filter", "icon"):
-            if field in variant_override:
-                group[field] = resolve_constant(variant_override[field], constants)
-            elif field in spec:
+            if field in spec:
                 group[field] = resolve_constant(spec[field], constants)
 
         if "hidden" in health_defaults:
             group["hidden"] = health_defaults["hidden"]
 
-        proxies = variant_override.get("proxies", spec.get("proxies"))
+        proxies = spec.get("proxies")
         if proxies is not None:
-            filtered = [
-                p for p in proxies if str(p).casefold() not in removed_groups
-            ]
+            filtered = [p for p in proxies if str(p).casefold() not in removed_groups]
             if not filtered and not group.get("include-all"):
-                raise SystemExit(
-                    f"[build] 变体 {variant_key} 的策略组 {name!r} 过滤后没有任何节点或子组"
-                )
+                raise SystemExit(f"[build] 策略组 {name!r} 过滤后没有任何节点或子组")
             group["proxies"] = filtered
 
         for regex_key in ("filter", "exclude-filter"):
@@ -263,13 +244,8 @@ def compile_groups_for_variant(
     return compiled
 
 
-def compile_rules_for_variant(
-    raw_rules: list[str],
-    variant_cfg: dict[str, Any],
-    removed_groups: set[str],
-) -> tuple[list[str], int]:
-    """Remap targets for variant, strip removed groups, and deduplicate rules."""
-    remap: dict[str, str] = variant_cfg.get("rule_target_remap") or {}
+def compile_rules(raw_rules: list[str], removed_groups: set[str]) -> tuple[list[str], int]:
+    """Strip removed group rules and deduplicate rules while checking conflicts."""
     compiled: list[str] = []
     seen_exact: set[str] = set()
     seen_keys: dict[tuple[str, str], str] = {}
@@ -287,24 +263,20 @@ def compile_rules_for_variant(
         if target.casefold() in removed_groups:
             continue
 
-        if target in remap:
-            parts[p_idx] = remap[target]
-
         normalized = ",".join(parts)
         if normalized in seen_exact:
             dedup_dropped += 1
             continue
 
         pattern_key = (rule_type, ",".join(parts[1:p_idx]))
-        new_target = parts[p_idx]
-        if pattern_key in seen_keys and seen_keys[pattern_key] != new_target:
+        if pattern_key in seen_keys and seen_keys[pattern_key] != target:
             raise SystemExit(
                 f"[build] 规则存在冲突重复: {pattern_key!r} 同时指向 "
-                f"{seen_keys[pattern_key]!r} 与 {new_target!r}"
+                f"{seen_keys[pattern_key]!r} 与 {target!r}"
             )
 
         seen_exact.add(normalized)
-        seen_keys[pattern_key] = new_target
+        seen_keys[pattern_key] = target
         compiled.append(normalized)
 
     return compiled, dedup_dropped
@@ -333,22 +305,18 @@ def scan_output_safety(label: str, text: str) -> None:
             )
 
 
-def validate_compiled_config(
-    variant_key: str,
-    config: dict[str, Any],
-    rendered_yaml: str,
-) -> None:
+def validate_compiled_config(config: dict[str, Any], rendered_yaml: str) -> None:
     """Run pre-flight integrity and allowlist leak checks before writing artifacts."""
     for forbidden_root in ("proxies", "proxy-providers"):
         if forbidden_root in config:
             raise SystemExit(
-                f"[build] 安全校验失败: 公共产物 {variant_key} 不得包含 {forbidden_root!r}"
+                f"[build] 安全校验失败: 公共产物不得包含 {forbidden_root!r}"
             )
 
     tun_excludes = set((config.get("tun") or {}).get("route-exclude-address") or [])
     if tun_excludes != ALLOWED_ROUTE_EXCLUDE_CIDRS:
         raise SystemExit(
-            f"[build] 安全校验失败: {variant_key} 的 tun.route-exclude-address "
+            "[build] 安全校验失败: tun.route-exclude-address "
             f"仅允许标准内网/Tailscale CIDR，检测到异常项: {sorted(tun_excludes ^ ALLOWED_ROUTE_EXCLUDE_CIDRS)}"
         )
 
@@ -357,7 +325,7 @@ def validate_compiled_config(
     for grp in groups:
         name = grp["name"]
         if name in group_names:
-            raise SystemExit(f"[build] 变体 {variant_key} 存在重复策略组: {name!r}")
+            raise SystemExit(f"[build] 存在重复策略组: {name!r}")
         group_names.add(name)
 
     valid_targets = group_names | BUILTIN_POLICIES
@@ -365,8 +333,7 @@ def validate_compiled_config(
         for member in grp.get("proxies") or []:
             if member not in valid_targets:
                 raise SystemExit(
-                    f"[build] 变体 {variant_key} 策略组 {grp['name']!r} "
-                    f"引用了不存在的目标组 {member!r}"
+                    f"[build] 策略组 {grp['name']!r} 引用了不存在的目标组 {member!r}"
                 )
 
     providers = set((config.get("rule-providers") or {}).keys())
@@ -377,17 +344,16 @@ def validate_compiled_config(
         target = parts[p_idx]
         if target not in valid_targets:
             raise SystemExit(
-                f"[build] 变体 {variant_key} 规则引用了不存在的目标组 {target!r}: {rule_line}"
+                f"[build] 规则引用了不存在的目标组 {target!r}: {rule_line}"
             )
         if rule_type == "RULE-SET":
             provider_name = parts[1]
             if provider_name not in providers:
                 raise SystemExit(
-                    f"[build] 变体 {variant_key} 规则引用了未定义的 rule-provider "
-                    f"{provider_name!r}: {rule_line}"
+                    f"[build] 规则引用了未定义的 rule-provider {provider_name!r}: {rule_line}"
                 )
 
-    scan_output_safety(variant_key, rendered_yaml)
+    scan_output_safety(OUTPUT_REL, rendered_yaml)
 
 
 def render_yaml_document(header_text: str, config: dict[str, Any]) -> str:
@@ -403,7 +369,7 @@ def render_yaml_document(header_text: str, config: dict[str, Any]) -> str:
 
 
 def build_all() -> None:
-    """Compile all 3 variants and dist/rules-bundle.json."""
+    """Compile dist/clash-academic-rules.yaml and dist/rules-bundle.json."""
     date_str = beijing_today()
     header_tpl = (CUSTOM_DIR / "header.txt").read_text(encoding="utf-8-sig")
     general_cfg = load_yaml_file(CUSTOM_DIR / "general.yaml")
@@ -413,57 +379,41 @@ def build_all() -> None:
 
     removed_groups = load_remove_groups()
     raw_rules = expand_rule_file(RULES_DIR / "rule-order.txt")
+    compiled_groups = compile_groups(groups_cfg, removed_groups)
+    compiled_rules, dedup_count = compile_rules(raw_rules, removed_groups)
 
-    variants_meta = groups_cfg.get("variants") or {}
-    bundle_variants: dict[str, dict[str, str]] = {}
+    config: dict[str, Any] = {}
+    config.update(general_cfg)
+    config.update(dns_cfg)
+    config["proxy-groups"] = compiled_groups
+    config.update(providers_cfg)
+    config["rules"] = compiled_rules
 
-    for key in VARIANT_ORDER:
-        if key not in variants_meta:
-            raise SystemExit(f"[build] groups.yaml 缺少变体定义: {key!r}")
-        meta = variants_meta[key]
-        compiled_groups = compile_groups_for_variant(groups_cfg, key, removed_groups)
-        compiled_rules, dedup_count = compile_rules_for_variant(
-            raw_rules, meta, removed_groups
-        )
+    header = header_tpl.replace("{date}", date_str)
+    rendered = render_yaml_document(header, config)
+    validate_compiled_config(config, rendered)
 
-        config: dict[str, Any] = {}
-        config.update(general_cfg)
-        config.update(dns_cfg)
-        config["proxy-groups"] = compiled_groups
-        config.update(providers_cfg)
-        config["rules"] = compiled_rules
-
-        header = (
-            header_tpl.replace("{date}", date_str).replace(
-                "{variant}", meta.get("header_variant", meta["label"])
-            )
-        )
-        rendered = render_yaml_document(header, config)
-        validate_compiled_config(key, config, rendered)
-
-        rel_file = meta["output"]
-        out_path = ROOT / rel_file
-        atomic_write(out_path, rendered)
-
-        bundle_variants[key] = {
-            "label": meta["label"],
-            "file": rel_file,
-            "yaml": rendered,
-        }
-        print(
-            f"[build] {key}: {rel_file} "
-            f"(groups={len(compiled_groups)}, "
-            f"providers={len(config['rule-providers'])}, "
-            f"rules={len(compiled_rules)}, dedup={dedup_count})"
-        )
+    atomic_write(OUTPUT_PATH, rendered)
 
     bundle = {
         "generatedAt": date_str,
-        "variants": bundle_variants,
+        "file": OUTPUT_REL,
+        "yaml": rendered,
+        "stats": {
+            "groups": len(compiled_groups),
+            "providers": len(config["rule-providers"]),
+            "rules": len(compiled_rules),
+        },
     }
     bundle_json = json.dumps(bundle, ensure_ascii=False, indent=2) + "\n"
     scan_output_safety("rules-bundle.json", bundle_json)
     atomic_write(BUNDLE_PATH, bundle_json)
+
+    print(
+        f"[build] {OUTPUT_REL} (groups={len(compiled_groups)}, "
+        f"providers={len(config['rule-providers'])}, "
+        f"rules={len(compiled_rules)}, dedup={dedup_count})"
+    )
     print(f"[build] bundle: {BUNDLE_PATH.relative_to(ROOT)} (generatedAt={date_str})")
 
 

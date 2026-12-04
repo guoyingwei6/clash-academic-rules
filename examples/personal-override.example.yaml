@@ -1,6 +1,6 @@
 # ============================================================================
-# 个人高级覆写示例（仅供 Clash Verge Rev Script / Mihomo Party / Hako 覆写参考）
-# 复制到 local/personal-override.local.yaml 后按需修改（勿提交个人 DoH 或 VPS IP）
+# 个人高级覆写参考（仅供 Clash.app / Clash Verge Rev / Mihomo Party 本地扩展）
+# 复制到 local/personal-override.local.yaml 后按需修改，切勿提交个人 DoH 或 VPS IP
 # ============================================================================
 
 # 1. 可选：将个人加密 DoH 插到海外解析列表首位
@@ -13,7 +13,7 @@ dns:
     - https://8.8.8.8/dns-query
     - https://8.8.4.4/dns-query
 
-# 2. 可选：若在自建 VPS 上同时运行非代理服务，可将该 VPS /32 加入 TUN 路由旁路
+# 2. 可选：若自建节点服务器上同时跑了非代理服务，可将服务器 /32 加入 TUN 旁路
 tun:
   route-exclude-address:
     - 127.0.0.0/8
@@ -25,6 +25,17 @@ tun:
     - 224.0.0.0/4
     - "REPLACE_WITH_YOUR_VPS_IP/32"
 
-# 3. 可选：前置个人规则示例（合并时插到 rules 最前端）
+# 3. 可选：在本地自定义 fallback 自动故障转移策略组（主力自建离线时自动切到自动测速）
+# 注意将自定义节点名写在 ⚡️ 自动选择 之前，再在「节点选择」或「AI」中选中「我的主力节点」即可
+extra-proxy-groups:
+  - name: 我的主力节点
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    proxies:
+      - "My-Custom-VPS"
+      - ⚡️ 自动选择
+
+# 4. 可选：前置个人规则（合并时插在 rules 列表最前面）
 prepend-rules:
   - "DOMAIN-SUFFIX,REPLACE_WITH_YOUR_INTERNAL_DOMAIN,DIRECT"

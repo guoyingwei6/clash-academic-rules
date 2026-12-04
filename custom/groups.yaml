@@ -1,12 +1,8 @@
-# 策略组模块化定义：统一编译为 universal（通用标准版）、selfhosted（双层进阶版）、full_isp（完整三层版）三个变体
+# 策略组定义（单一通用规则配置：零命名限制，开启 include-all 自动纳管任意本地订阅与节点）
 
 constants:
-  # 过滤机场信息提示、低倍率与非节点条目
+  # 自动过滤机场信息提示、低倍率与非节点条目
   info_exclude_regex: '(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x'
-  # 自建/家宽激活时，自动测速池同时排除 🛠 自建与 🏠 家宽节点
-  airport_only_exclude_regex: '(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x|^🏠|^🛠'
-  # 家宽链式中转专用：排除信息节点、自建/家宽节点与 Cloudflare 反向代理节点
-  transit_exclude_regex: '(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x|BPB|cfnew|Edge|edgetunnel|^🏠|^🛠'
   health_check:
     url: https://www.gstatic.com/generate_204
     interval: 300
@@ -15,471 +11,172 @@ constants:
     max-failed-times: 3
     hidden: false
 
-variants:
-  universal:
-    label: 通用标准版（仅机场）
-    header_variant: 通用标准版 · 仅机场（默认主推）
-    output: dist/clash-rules-universal.yaml
-    rule_target_remap:
-      优先自建: 节点选择
-      "🏠 家宽": 节点选择
-      "🚇 家宽中转": ⚡️ 自动选择
-  selfhosted:
-    label: 双层进阶版（机场 + 自建）
-    header_variant: 双层进阶版 · 机场 + 自建
-    output: dist/clash-rules-selfhosted.yaml
-    rule_target_remap:
-      "🏠 家宽": 优先自建
-      "🚇 家宽中转": ⚡️ 自动选择
-  full_isp:
-    label: 完整三层版（机场 + 自建 + 家宽链式）
-    header_variant: 完整三层版 · 机场 + 自建 + 家宽链式中转
-    output: dist/clash-rules-full-isp.yaml
-    rule_target_remap: {}
-
 groups:
   - name: 节点选择
     type: select
+    include-all: true
+    exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/adjust.svg
-    variants:
-      universal:
-        proxies:
-          - ⚡️ 自动选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      selfhosted:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      full_isp:
-        proxies:
-          - "🏠 家宽"
-          - 优先自建
-          - "🚇 家宽中转"
-          - ⚡️ 自动选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
+    proxies:
+      - ⚡️ 自动选择
+      - 🇭🇰 香港节点
+      - 🇹🇼 台湾节点
+      - 🇯🇵 日本节点
+      - 🇸🇬 新加坡节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
+      - 全局直连
 
   - name: ⚡️ 自动选择
     type: url-test
     include-all: true
     tolerance: 80
-    icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/speed.svg
-    variants:
-      universal:
-        exclude-filter: $info_exclude_regex
-      selfhosted:
-        exclude-filter: $airport_only_exclude_regex
-      full_isp:
-        exclude-filter: $airport_only_exclude_regex
-
-  - name: 优先自建
-    type: fallback
-    include-all: true
-    filter: "^🛠"
     exclude-filter: $info_exclude_regex
-    icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/guard.svg
-    only_variants: [selfhosted, full_isp]
-
-  - name: "🏠 家宽"
-    type: select
-    include-all: true
-    filter: "^🏠"
-    icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/openwrt.svg
-    only_variants: [full_isp]
-
-  - name: "🚇 家宽中转"
-    type: url-test
-    include-all: true
-    tolerance: 100
-    exclude-filter: $transit_exclude_regex
-    icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/ambulance.svg
-    only_variants: [full_isp]
+    icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/speed.svg
 
   - name: AI
     type: select
+    include-all: true
+    exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/chatgpt.svg
-    variants:
-      universal:
-        proxies:
-          - 节点选择
-          - ⚡️ 自动选择
-          - 🇺🇸 美国节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇹🇼 台湾节点
-          - 🇰🇷 韩国节点
-          - 🇭🇰 香港节点
-          - 全局直连
-      selfhosted:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - 🇺🇸 美国节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇹🇼 台湾节点
-          - 🇰🇷 韩国节点
-          - 🇭🇰 香港节点
-          - 全局直连
-      full_isp:
-        proxies:
-          - "🏠 家宽"
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - 🇺🇸 美国节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇹🇼 台湾节点
-          - 🇰🇷 韩国节点
-          - 🇭🇰 香港节点
-          - 全局直连
+    proxies:
+      - 节点选择
+      - ⚡️ 自动选择
+      - 🇺🇸 美国节点
+      - 🇯🇵 日本节点
+      - 🇸🇬 新加坡节点
+      - 🇹🇼 台湾节点
+      - 🇰🇷 韩国节点
+      - 🇭🇰 香港节点
+      - 全局直连
 
   - name: 谷歌服务
     type: select
+    include-all: true
+    exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/google.svg
-    variants:
-      universal:
-        proxies:
-          - 节点选择
-          - ⚡️ 自动选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      selfhosted:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      full_isp:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - "🏠 家宽"
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
+    proxies:
+      - 节点选择
+      - ⚡️ 自动选择
+      - 🇭🇰 香港节点
+      - 🇹🇼 台湾节点
+      - 🇯🇵 日本节点
+      - 🇸🇬 新加坡节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
+      - 全局直连
 
   - name: YouTube
     type: select
+    include-all: true
+    exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/youtube.svg
-    variants:
-      universal:
-        proxies:
-          - 节点选择
-          - ⚡️ 自动选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      selfhosted:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      full_isp:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - "🏠 家宽"
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
+    proxies:
+      - 节点选择
+      - ⚡️ 自动选择
+      - 🇭🇰 香港节点
+      - 🇹🇼 台湾节点
+      - 🇯🇵 日本节点
+      - 🇸🇬 新加坡节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
+      - 全局直连
 
   - name: 电报消息
     type: select
+    include-all: true
+    exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/telegram.svg
-    variants:
-      universal:
-        proxies:
-          - 节点选择
-          - ⚡️ 自动选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      selfhosted:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      full_isp:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - "🏠 家宽"
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
+    proxies:
+      - 节点选择
+      - ⚡️ 自动选择
+      - 🇭🇰 香港节点
+      - 🇹🇼 台湾节点
+      - 🇯🇵 日本节点
+      - 🇸🇬 新加坡节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
+      - 全局直连
 
   - name: TikTok
     type: select
+    include-all: true
+    exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/xiaolin-007/clash@main/icon/tiktok.svg
-    variants:
-      universal:
-        proxies:
-          - 节点选择
-          - ⚡️ 自动选择
-          - 🇯🇵 日本节点
-          - 🇺🇸 美国节点
-          - 🇸🇬 新加坡节点
-          - 🇹🇼 台湾节点
-          - 🇰🇷 韩国节点
-          - 🇭🇰 香港节点
-          - 全局直连
-      selfhosted:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - 🇯🇵 日本节点
-          - 🇺🇸 美国节点
-          - 🇸🇬 新加坡节点
-          - 🇹🇼 台湾节点
-          - 🇰🇷 韩国节点
-          - 🇭🇰 香港节点
-          - 全局直连
-      full_isp:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - "🏠 家宽"
-          - 🇯🇵 日本节点
-          - 🇺🇸 美国节点
-          - 🇸🇬 新加坡节点
-          - 🇹🇼 台湾节点
-          - 🇰🇷 韩国节点
-          - 🇭🇰 香港节点
-          - 全局直连
+    proxies:
+      - 节点选择
+      - ⚡️ 自动选择
+      - 🇯🇵 日本节点
+      - 🇺🇸 美国节点
+      - 🇸🇬 新加坡节点
+      - 🇹🇼 台湾节点
+      - 🇰🇷 韩国节点
+      - 🇭🇰 香港节点
+      - 全局直连
 
   - name: X(Twitter)
     type: select
+    include-all: true
+    exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/twitter.svg
-    variants:
-      universal:
-        proxies:
-          - 节点选择
-          - ⚡️ 自动选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      selfhosted:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      full_isp:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - "🏠 家宽"
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
+    proxies:
+      - 节点选择
+      - ⚡️ 自动选择
+      - 🇭🇰 香港节点
+      - 🇹🇼 台湾节点
+      - 🇯🇵 日本节点
+      - 🇸🇬 新加坡节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
+      - 全局直连
 
   - name: 微软服务
     type: select
+    include-all: true
+    exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/microsoft.svg
-    variants:
-      universal:
-        proxies:
-          - 全局直连
-          - ⚡️ 自动选择
-          - 节点选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-      selfhosted:
-        proxies:
-          - 全局直连
-          - ⚡️ 自动选择
-          - 节点选择
-          - 优先自建
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-      full_isp:
-        proxies:
-          - 全局直连
-          - ⚡️ 自动选择
-          - 节点选择
-          - 优先自建
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
+    proxies:
+      - 全局直连
+      - ⚡️ 自动选择
+      - 节点选择
+      - 🇭🇰 香港节点
+      - 🇹🇼 台湾节点
+      - 🇯🇵 日本节点
+      - 🇸🇬 新加坡节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
 
   - name: 苹果服务
     type: select
+    include-all: true
+    exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/apple.svg
-    variants:
-      universal:
-        proxies:
-          - 节点选择
-          - ⚡️ 自动选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      selfhosted:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      full_isp:
-        proxies:
-          - 优先自建
-          - ⚡️ 自动选择
-          - 节点选择
-          - "🏠 家宽"
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
+    proxies:
+      - 节点选择
+      - ⚡️ 自动选择
+      - 🇭🇰 香港节点
+      - 🇹🇼 台湾节点
+      - 🇯🇵 日本节点
+      - 🇸🇬 新加坡节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
+      - 全局直连
 
   - name: 邮件
     type: select
+    include-all: true
+    exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/embedded.svg
-    variants:
-      universal:
-        proxies:
-          - 节点选择
-          - ⚡️ 自动选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      selfhosted:
-        proxies:
-          - 节点选择
-          - 优先自建
-          - ⚡️ 自动选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-      full_isp:
-        proxies:
-          - 节点选择
-          - 优先自建
-          - ⚡️ 自动选择
-          - "🏠 家宽"
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
+    proxies:
+      - 节点选择
+      - ⚡️ 自动选择
+      - 🇭🇰 香港节点
+      - 🇹🇼 台湾节点
+      - 🇯🇵 日本节点
+      - 🇸🇬 新加坡节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
+      - 全局直连
 
   - name: 🇭🇰 香港节点
     type: url-test
@@ -552,43 +249,17 @@ groups:
 
   - name: 漏网之鱼
     type: select
+    include-all: true
+    exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/fish.svg
-    variants:
-      universal:
-        proxies:
-          - ⚡️ 自动选择
-          - 节点选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-          - DIRECT
-      selfhosted:
-        proxies:
-          - ⚡️ 自动选择
-          - 优先自建
-          - 节点选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-          - DIRECT
-      full_isp:
-        proxies:
-          - ⚡️ 自动选择
-          - "🚇 家宽中转"
-          - 节点选择
-          - 🇭🇰 香港节点
-          - 🇹🇼 台湾节点
-          - 🇯🇵 日本节点
-          - 🇸🇬 新加坡节点
-          - 🇰🇷 韩国节点
-          - 🇺🇸 美国节点
-          - 全局直连
-          - DIRECT
+    proxies:
+      - ⚡️ 自动选择
+      - 节点选择
+      - 🇭🇰 香港节点
+      - 🇹🇼 台湾节点
+      - 🇯🇵 日本节点
+      - 🇸🇬 新加坡节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
+      - 全局直连
+      - DIRECT

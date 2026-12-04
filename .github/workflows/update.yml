@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: pip install --no-cache-dir pyyaml
 
-      - name: Build dist variants and rules-bundle.json
+      - name: Build clash-academic-rules.yaml and rules-bundle.json
         run: python scripts/build.py
 
       - name: Download Mihomo binary for validation
@@ -44,7 +44,7 @@ jobs:
           chmod +x /tmp/mihomo-bin/mihomo
           /tmp/mihomo-bin/mihomo -v
 
-      - name: Validate all 3 variants with mihomo -t and check_config.py
+      - name: Validate with mihomo -t and check_config.py across 3 scenarios
         run: |
           python3 - <<'PY'
           import subprocess
@@ -52,32 +52,39 @@ jobs:
 
           mihomo = "/tmp/mihomo-bin/mihomo"
           workdir = "/tmp/mihomo-workdir"
+          base_yaml = Path("dist/clash-academic-rules.yaml").read_text(encoding="utf-8")
 
-          variants = [
+          scenarios = [
               (
-                  "dist/clash-rules-universal.yaml",
-                  "proxies:\n  - { name: '🇭🇰 HK-01', type: ss, server: 198.51.100.1, port: 443, cipher: aes-128-gcm, password: test }\n  - { name: '🇺🇸 US-01', type: ss, server: 198.51.100.2, port: 443, cipher: aes-128-gcm, password: test }\n",
+                  "airport-only",
+                  "proxies:\n"
+                  "  - { name: '🇭🇰 HK-01', type: ss, server: 198.51.100.1, port: 443, cipher: aes-128-gcm, password: test }\n"
+                  "  - { name: '🇺🇸 US-01', type: ss, server: 198.51.100.2, port: 443, cipher: aes-128-gcm, password: test }\n",
               ),
               (
-                  "dist/clash-rules-selfhosted.yaml",
-                  "proxies:\n  - { name: '🇭🇰 HK-01', type: ss, server: 198.51.100.1, port: 443, cipher: aes-128-gcm, password: test }\n  - { name: '🛠 自建-TUIC', type: ss, server: 198.51.100.3, port: 443, cipher: aes-128-gcm, password: test }\n",
+                  "arbitrary-custom-node",
+                  "proxies:\n"
+                  "  - { name: 'MyCustomVPS', type: ss, server: 198.51.100.3, port: 443, cipher: aes-128-gcm, password: test }\n",
               ),
               (
-                  "dist/clash-rules-full-isp.yaml",
-                  "proxies:\n  - { name: '🇭🇰 HK-01', type: ss, server: 198.51.100.1, port: 443, cipher: aes-128-gcm, password: test }\n  - { name: '🛠 自建-TUIC', type: ss, server: 198.51.100.3, port: 443, cipher: aes-128-gcm, password: test }\n  - { name: '🏠 家宽-ISP', type: socks5, server: 198.51.100.4, port: 443, username: u, password: p, udp: true, dialer-proxy: '🚇 家宽中转' }\n",
+                  "mixed-chained-dialer",
+                  "proxies:\n"
+                  "  - { name: '🇭🇰 HK-01', type: ss, server: 198.51.100.1, port: 443, cipher: aes-128-gcm, password: test }\n"
+                  "  - { name: 'MyCustomVPS', type: ss, server: 198.51.100.3, port: 443, cipher: aes-128-gcm, password: test }\n"
+                  "  - { name: 'MyChainedExit', type: socks5, server: 198.51.100.4, port: 1080, username: u, password: p, udp: true, dialer-proxy: '⚡️ 自动选择' }\n",
               ),
           ]
 
-          for path_str, extra_proxies in variants:
-              merged = extra_proxies + Path(path_str).read_text(encoding="utf-8")
+          for label, extra_proxies in scenarios:
+              merged = extra_proxies + base_yaml
               r1 = subprocess.run([mihomo, "-t", "-d", workdir, "-f", "/dev/stdin"], input=merged, text=True)
               if r1.returncode != 0:
-                  raise SystemExit(f"mihomo -t failed for {path_str}")
+                  raise SystemExit(f"mihomo -t failed for scenario: {label}")
               tmp_cfg = Path("/tmp/mihomo-workdir/test-merged.yaml")
               tmp_cfg.write_text(merged, encoding="utf-8")
               r2 = subprocess.run(["python3", "scripts/check_config.py", str(tmp_cfg)])
               if r2.returncode != 0:
-                  raise SystemExit(f"check_config.py failed for {path_str}")
+                  raise SystemExit(f"check_config.py failed for scenario: {label}")
 
           r3 = subprocess.run(["python3", "scripts/check_config.py", "examples/my-nodes.example.yaml"])
           if r3.returncode == 0:

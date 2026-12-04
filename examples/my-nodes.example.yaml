@@ -1,63 +1,35 @@
 # ============================================================================
-# 个人节点与机场订阅示例模板（完全脱敏，切勿直接提交真实信息到 Git！）
+# 个人订阅与自定义节点示例模板（已完全脱敏，切勿提交真实信息到 Git）
 #
 # 使用方式：
 # 1. 复制本文件为 local/my-nodes.yaml（local/ 目录已被 .gitignore 忽略）
-# 2. 将所有 REPLACE_WITH_YOUR_* 占位符替换为你的真实订阅链接与节点凭据
-# 3. 删掉你不需要的层级（如使用 universal 通用版，仅保留 proxy-providers 即可）
-# 4. 运行 python3 scripts/check_config.py local/my-nodes.yaml 检查无占位符与字段错误
+# 2. 替换 REPLACE_WITH_YOUR_* 占位符，按需删掉不需要的区块
+# 3. 与 dist/clash-academic-rules.yaml 合并后，运行 python3 scripts/check_config.py 校验
+#
+# 提示：本规则仓库无任何节点命名要求，任意命名的节点都会自动出现在主要策略组与「⚡️ 自动选择」中。
 # ============================================================================
 
-# --- 1. 机场订阅源（universal / selfhosted / full_isp 均建议配置） ---
+# --- 1. 订阅源（可填 1 个或多个，也可省略而仅使用下方静态节点） ---
 proxy-providers:
-  airport_a:
+  sub_primary:
     type: http
-    url: "https://REPLACE_WITH_YOUR_AIRPORT_A_SUBSCRIPTION_URL"
-    path: ./proxy_providers/airport_a.yaml
+    url: "https://REPLACE_WITH_YOUR_SUBSCRIPTION_URL"
+    path: ./proxy_providers/sub_primary.yaml
     interval: 3600
     health-check:
       enable: true
       interval: 600
       url: https://www.gstatic.com/generate_204
     override:
-      additional-prefix: "[机场A] "
+      additional-prefix: "[Sub] "
     header:
       User-Agent:
         - clash.meta
 
-  airport_b:
-    type: http
-    url: "https://REPLACE_WITH_YOUR_AIRPORT_B_SUBSCRIPTION_URL"
-    path: ./proxy_providers/airport_b.yaml
-    interval: 3600
-    health-check:
-      enable: true
-      interval: 600
-      url: https://www.gstatic.com/generate_204
-    override:
-      additional-prefix: "[机场B] "
-    header:
-      User-Agent:
-        - clash.meta
-
-# --- 2. 可选：自建与家宽落地节点（仅 selfhosted / full_isp 版本需要） ---
+# --- 2. 可选：任意命名的自建节点与链式出口 ---
 proxies:
-  # 自建节点名称必须以 "🛠 "（锤子 + 1 个半角空格）开头，供「优先自建」匹配
-  - name: "🛠 自建-TUIC"
-    type: tuic
-    server: REPLACE_WITH_YOUR_VPS_IP
-    port: 443
-    uuid: REPLACE_WITH_YOUR_TUIC_UUID
-    password: REPLACE_WITH_YOUR_TUIC_PASSWORD
-    version: 5
-    congestion-controller: bbr
-    udp-relay-mode: native
-    sni: REPLACE_WITH_YOUR_SNI_DOMAIN
-    alpn:
-      - h3
-      - h2
-
-  - name: "🛠 自建-Reality"
+  # 普通自定义节点（无需特殊前缀，导入后会自动出现在「节点选择」「AI」「⚡️ 自动选择」等策略组）
+  - name: "My-Custom-VPS"
     type: vless
     server: REPLACE_WITH_YOUR_VPS_IP
     port: 443
@@ -73,14 +45,13 @@ proxies:
       short-id: REPLACE_WITH_YOUR_REALITY_SHORT_ID
       spider-x: /
 
-  # 家宽落地节点（仅 full_isp 三层链式版需要）：
-  # 1) 名称必须以 "🏠 "（房子 + 1 个半角空格）开头
-  # 2) 必须配置 dialer-proxy: "🚇 家宽中转"，让机场节点中转连接家宽 SOCKS5
-  - name: "🏠 家宽-ISP"
+  # 可选：链式代理落地节点（通过前置中转分组或地区组中转后再出口）
+  # 可在 AI 策略组里手动选中该节点实现双跳出站
+  - name: "My-Chained-Exit"
     type: socks5
-    server: REPLACE_WITH_YOUR_ISP_IP
-    port: 443
-    username: REPLACE_WITH_YOUR_ISP_USERNAME
-    password: REPLACE_WITH_YOUR_ISP_PASSWORD
+    server: REPLACE_WITH_YOUR_EXIT_HOST
+    port: 1080
+    username: REPLACE_WITH_YOUR_EXIT_USERNAME
+    password: REPLACE_WITH_YOUR_EXIT_PASSWORD
     udp: true
-    dialer-proxy: "🚇 家宽中转"
+    dialer-proxy: "⚡️ 自动选择"
