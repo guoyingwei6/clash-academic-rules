@@ -7,6 +7,29 @@
 
 ---
 
+## 分流规则与路由全景图
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/routing-architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/routing-architecture-light.svg">
+  <img alt="Clash Academic Rules 分流规则与三层出站路由全景图" src="docs/assets/routing-architecture-dark.svg" width="100%">
+</picture>
+
+### 六大类规则与三档默认分流速查
+
+规则按 `mode: rule` 自上而下顺序匹配（首条命中即停止），六大类核心规则及三档版本默认出口如下：
+
+| 优先级与类别 | 核心覆盖范围 | 命中策略组 | 通用标准版 (`universal`) 默认出口 | 双层进阶版 (`selfhosted`) 默认出口 | 完整三层版 (`full_isp`) 默认出口 |
+|---|---|---|---|---|---|
+| **P1 广告拦截与防检测** | 农行 `msmp` 防检测、`Advertising` + `reject`、代理前 `QUIC (UDP 443)` | `REJECT` / `广告过滤` | `REJECT`（阻断） | `REJECT`（阻断） | `REJECT`（阻断） |
+| **P2 学术直连与文献工具** | 36 个学术域名（Nature/IEEE/Elsevier/arXiv/CNKI）、`Scholar`、`Zotero`/`EndNote` | `DIRECT` / `全局直连` | `DIRECT`（直连保权限） | `DIRECT`（直连保权限） | `DIRECT`（直连保权限） |
+| **P3 AI 全域路由** | 58 个 AI 与 Apple AI 域名、`OpenAI`/`Claude`/`Gemini` 规则集、13 条桌面 AI 进程 | `AI` | `节点选择`（机场测速） | `🛠 优先自建`（fallback 机场） | `🏠 家宽`（经 `🚇 家宽中转`） |
+| **P4 海外专项与常见服务** | `Telegram`(含 CIDR)、`GitHub`、`YouTube`、`TikTok`、`X`、`google`、`apple`、`Microsoft`、`Gmail` | 对应 8 个专项组 + `节点选择` | `微软服务` 直连；其余走 `节点选择` | `微软服务` 直连；其余走 `优先自建` | `微软服务` 直连；其余走 `优先自建`（可切 `🏠 家宽`） |
+| **P5 通用海外代理与办公** | `proxy` + `gfw` + `tld-not-cn` 规则集、`wpsoffice`/`wpscloudsvr` 进程 | `优先自建` / `节点选择` | 自动重映射 → `节点选择` | `🛠 优先自建`（fallback 机场） | `🛠 优先自建`（fallback 机场） |
+| **P6 国内刚需与最终兜底** | 内网/Tailscale、`.cn`、`WeChat`、`ChinaMobile`、`jpush`、`DeepSeek`/`Kimi`、`direct`/Geo-CN；末尾 `MATCH` | 国内 → `DIRECT` / `全局直连`<br>`MATCH` → `漏网之鱼` | 国内 `DIRECT`；`MATCH` 走 `⚡️ 自动选择` | 国内 `DIRECT`；`MATCH` 走 `⚡️ 自动选择` | 国内 `DIRECT`；`MATCH` 走 `⚡️ 自动选择` |
+
+---
+
 ## 核心特性
 
 1. **学术直连增强** — 内置 36 个主流出版商与文献数据库域名直连规则，并叠加 blackmatrix7 `Scholar` 规则集，覆盖 Nature、IEEE、Springer、Elsevier/ScienceDirect、Wiley、arXiv、Web of Science、Scopus、Zotero、EndNote 等平台，保障校园网与机构 IP 访问权限不被误代理。

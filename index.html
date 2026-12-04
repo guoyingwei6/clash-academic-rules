@@ -4,8 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D4ED8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L3 7v10l9 5 9-5V7l-9-5z'/%3E%3Cpath d='M12 22V12'/%3E%3Cpath d='M21 7l-9 5-9-5'/%3E%3C/svg%3E">
-  <title>Clash Academic Rules · 学术与 AI 增强分流规则工作台</title>
+  <title>Clash Academic Rules · 学术直连与 AI 增强分流工作台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A7A5A' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L3 7v10l9 5 9-5V7l-9-5z'/%3E%3Cpath d='M12 22V12'/%3E%3Cpath d='M21 7l-9 5-9-5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     (function () {
       try {
@@ -21,82 +24,87 @@
   </script>
   <style>
     :root {
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
-      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      --text-heading: 1.25rem;
+      /* Strict 3-size body scale below hero/brand */
+      --text-h2: 1.5rem;
       --text-body: 0.9375rem;
       --text-sm: 0.8125rem;
 
-      --bg: #F5F7FB;
-      --surface: #FFFFFF;
-      --surface-subtle: #EEF2F8;
-      --surface-code: #F1F5F9;
-      --border: #DCE3EE;
-      --border-strong: #B6C2D4;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-      --text: #0F172A;
-      --text-muted: #475569;
+    :root,
+    [data-theme="light"] {
+      --bg: #FAFBF9;
+      --surface-subtle: #F1F4F2;
+      --surface-hover: #E7ECE9;
+      --header-bg: rgba(250, 251, 249, 0.84);
+      --border: rgba(11, 19, 21, 0.11);
+      --border-strong: rgba(11, 19, 21, 0.24);
 
-      --accent: #1D4ED8;
-      --accent-hover: #1E40AF;
+      --text: #0B1315;
+      --text-secondary: #324043;
+      --text-muted: #526165;
+
+      --accent: #0A7A5A;
+      --accent-hover: #086147;
       --accent-ink: #FFFFFF;
-      --accent-soft: rgba(29, 78, 216, 0.08);
+      --accent-soft: rgba(10, 122, 90, 0.08);
+      --accent-border: rgba(10, 122, 90, 0.36);
 
-      --ok: #047857;
-      --ok-bg: rgba(4, 120, 87, 0.09);
-      --ok-border: rgba(4, 120, 87, 0.28);
-
+      --ok: #0A7A5A;
+      --ok-soft: rgba(10, 122, 90, 0.08);
       --warn: #B45309;
-      --warn-bg: rgba(180, 83, 9, 0.09);
-      --warn-border: rgba(180, 83, 9, 0.30);
-
+      --warn-soft: rgba(180, 83, 9, 0.08);
+      --warn-border: rgba(180, 83, 9, 0.32);
       --err: #BE123C;
-      --err-bg: rgba(190, 18, 60, 0.08);
-      --err-border: rgba(190, 18, 60, 0.28);
+      --err-soft: rgba(190, 18, 60, 0.08);
 
-      --header-bg: rgba(245, 247, 251, 0.88);
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 6px 24px rgba(15, 23, 42, 0.06);
-      --radius: 12px;
-      --radius-sm: 8px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --code-bg: #111817;
+      --code-border: rgba(11, 19, 21, 0.14);
+      --code-text: #E6EFEA;
+      --code-muted: #8FA39B;
     }
 
-    html[data-theme="dark"] {
-      --bg: #080D18;
-      --surface: #101829;
-      --surface-subtle: #162136;
-      --surface-code: #0A101D;
-      --border: rgba(148, 163, 184, 0.18);
-      --border-strong: rgba(148, 163, 184, 0.34);
+    [data-theme="dark"] {
+      --bg: #0A0F0E;
+      --surface-subtle: #111917;
+      --surface-hover: #182320;
+      --header-bg: rgba(10, 15, 14, 0.84);
+      --border: rgba(236, 244, 241, 0.11);
+      --border-strong: rgba(236, 244, 241, 0.24);
 
-      --text: #F1F5F9;
-      --text-muted: #94A3B8;
+      --text: #F2F6F4;
+      --text-secondary: #CBD6D2;
+      --text-muted: #8E9E99;
 
-      --accent: #60A5FA;
-      --accent-hover: #93C5FD;
-      --accent-ink: #081226;
-      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent: #2DD4A0;
+      --accent-hover: #4BE2B3;
+      --accent-ink: #052219;
+      --accent-soft: rgba(45, 212, 160, 0.10);
+      --accent-border: rgba(45, 212, 160, 0.38);
 
-      --ok: #34D399;
-      --ok-bg: rgba(52, 211, 153, 0.12);
-      --ok-border: rgba(52, 211, 153, 0.32);
-
+      --ok: #2DD4A0;
+      --ok-soft: rgba(45, 212, 160, 0.10);
       --warn: #FBBF24;
-      --warn-bg: rgba(251, 191, 36, 0.12);
+      --warn-soft: rgba(251, 191, 36, 0.10);
       --warn-border: rgba(251, 191, 36, 0.32);
-
       --err: #FB7185;
-      --err-bg: rgba(251, 113, 133, 0.12);
-      --err-border: rgba(251, 113, 133, 0.32);
+      --err-soft: rgba(251, 113, 133, 0.10);
 
-      --header-bg: rgba(8, 13, 24, 0.86);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.36);
+      --code-bg: #060908;
+      --code-border: rgba(236, 244, 241, 0.12);
+      --code-text: #DDEAE4;
+      --code-muted: #7B8E87;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -107,219 +115,217 @@
 
     body {
       margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
       font-family: var(--font-sans);
       font-size: var(--text-body);
       line-height: 1.6;
-      color: var(--text);
-      background-color: var(--bg);
-      transition: background-color 200ms var(--ease), color 200ms var(--ease);
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
     }
 
     a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: var(--text-body);
       color: inherit;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
     }
 
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding-inline: clamp(20px, 4vw, 48px);
     }
 
-    /* Top Bar */
+    /* Sticky single-line borderless header with clean scroll separation */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: var(--header-bg);
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      height: 60px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      text-decoration: none;
       font-size: 1.0625rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text);
       white-space: nowrap;
-      text-decoration: none;
+      flex-shrink: 0;
     }
 
-    .brand:hover {
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 7px;
-      background-color: var(--accent);
-      color: var(--accent-ink);
+    .brand svg {
+      color: var(--accent);
       flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
-      white-space: nowrap;
+      gap: 24px;
     }
 
     .nav-links a {
+      text-decoration: none;
       font-size: var(--text-sm);
       font-weight: 500;
       color: var(--text-muted);
-      transition: color 160ms var(--ease);
+      white-space: nowrap;
+      transition: color 160ms var(--ease-out);
     }
 
     .nav-links a:hover {
       color: var(--text);
-      text-decoration: none;
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
     }
 
-    .icon-btn {
+    .mobile-gh-link {
+      display: none;
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .theme-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 36px;
+      gap: 7px;
+      height: 34px;
       padding: 0 12px;
-      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background-color: var(--surface);
+      border-radius: 999px;
+      background: transparent;
       color: var(--text);
       font-size: var(--text-sm);
       font-weight: 500;
       cursor: pointer;
-      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+      white-space: nowrap;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
     }
 
-    .icon-btn:hover {
+    .theme-btn:hover {
+      background: var(--surface-subtle);
       border-color: var(--border-strong);
-      background-color: var(--surface-subtle);
-      text-decoration: none;
     }
 
-    /* Main Workspace Layout */
-    main.container {
-      padding-top: 36px;
-      padding-bottom: 72px;
-    }
-
+    /* Editorial Masthead opening straight into workspace */
     .masthead {
-      padding-bottom: 28px;
+      padding-top: clamp(32px, 5vw, 56px);
+      padding-bottom: 32px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 32px;
     }
 
     .masthead h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.875rem, 3.4vw, 2.5rem);
-      font-weight: 750;
-      line-height: 1.18;
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.1vw, 3.125rem);
+      font-weight: 700;
+      line-height: 1.14;
       letter-spacing: -0.03em;
-      color: var(--text);
+      max-width: 24ch;
     }
 
     .masthead p {
       margin: 0;
-      max-width: 65ch;
-      color: var(--text-muted);
       font-size: var(--text-body);
+      color: var(--text-secondary);
+      max-width: 62ch;
     }
 
+    /* Shared Section Structure */
     .section {
-      margin-bottom: 40px;
-      scroll-margin-top: 78px;
+      padding-block: clamp(36px, 5vw, 56px);
+      border-bottom: 1px solid var(--border);
     }
 
     .section-head {
       display: flex;
-      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-bottom: 28px;
     }
 
     .section-head h2 {
       margin: 0;
-      font-size: var(--text-heading);
+      font-size: var(--text-h2);
       font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
     }
 
     .section-meta {
       font-size: var(--text-sm);
       color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
     }
 
-    .panel {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
+    /* Section 1: Asymmetric Import Workspace */
+    .import-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(28px, 4vw, 52px);
+      align-items: start;
     }
 
-    .panel + .panel {
-      margin-top: 20px;
+    .import-left,
+    .import-right {
+      min-width: 0;
     }
 
-    /* Segmented Controls */
+    .control-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Connected Segmented Control (non-button selector) */
     .segmented {
       display: inline-flex;
       flex-wrap: wrap;
-      padding: 4px;
-      border-radius: 10px;
-      background-color: var(--surface-subtle);
+      max-width: 100%;
+      padding: 3px;
+      border-radius: var(--radius);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
-      gap: 4px;
+      gap: 2px;
     }
 
     .segmented label {
       position: relative;
-      display: inline-flex;
-      align-items: center;
       cursor: pointer;
-      margin: 0;
     }
 
-    .segmented input[type="radio"] {
+    .segmented input {
       position: absolute;
       opacity: 0;
       width: 1px;
@@ -328,229 +334,237 @@
     }
 
     .segmented span {
-      display: inline-flex;
-      align-items: center;
+      display: inline-block;
       padding: 7px 14px;
       border-radius: 7px;
       font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: background-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease);
-    }
-
-    .segmented input[type="radio"]:checked + span {
-      background-color: var(--surface);
-      color: var(--text);
       font-weight: 600;
-      box-shadow: var(--shadow-sm);
+      color: var(--text-muted);
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
     }
 
-    .segmented input[type="radio"]:focus-visible + span {
+    .segmented input:checked + span {
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .segmented input:focus-visible + span {
       outline: 2px solid var(--accent);
       outline-offset: 1px;
     }
 
-    /* Import Card Controls */
-    .import-controls {
+    .variant-summary {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .variant-title {
+      display: block;
+      margin-bottom: 6px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .variant-desc {
+      margin: 0 0 8px;
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+      max-width: 58ch;
+    }
+
+    .variant-req {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    /* Single Primary CTA + Inline Links (Zero Button Wall) */
+    .cta-row {
+      margin-top: 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
+      gap: 16px 22px;
     }
 
-    .variant-brief {
-      margin: 0 0 18px;
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      background-color: var(--surface-subtle);
-      border-left: 3px solid var(--accent);
-      font-size: var(--text-body);
-      color: var(--text);
-    }
-
-    .variant-brief strong {
-      font-weight: 600;
-    }
-
-    .variant-brief .req-line {
-      display: block;
-      margin-top: 4px;
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-    }
-
-    .url-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .url-row {
-      display: grid;
-      grid-template-columns: 140px minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background-color: var(--surface-subtle);
-    }
-
-    .url-label {
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .url-value {
-      font-family: var(--font-mono);
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      white-space: normal;
-      word-break: break-all;
-      line-height: 1.45;
-    }
-
-    /* Buttons */
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      height: 40px;
-      padding: 0 18px;
-      border: 1px solid transparent;
+      min-height: 42px;
+      padding: 0 20px;
+      border: none;
       border-radius: var(--radius-sm);
-      background-color: var(--accent);
+      background: var(--accent);
       color: var(--accent-ink);
       font-size: var(--text-body);
       font-weight: 600;
-      cursor: pointer;
       text-decoration: none;
-      transition: background-color 160ms var(--ease), transform 140ms var(--ease);
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-hover);
-      text-decoration: none;
+      background: var(--accent-hover);
     }
 
     .btn-primary:active {
       transform: translateY(1px);
     }
 
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      height: 40px;
-      padding: 0 16px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background-color: var(--surface);
-      color: var(--text);
-      font-size: var(--text-body);
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
     }
 
-    .btn-secondary:hover {
-      background-color: var(--surface-subtle);
-      text-decoration: none;
-    }
-
-    .btn-sm {
+    .link-inline {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 32px;
-      padding: 0 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      background-color: var(--surface);
+      gap: 4px;
+      padding: 4px 0;
+      border: none;
+      border-bottom: 1px solid var(--border-strong);
+      background: transparent;
       color: var(--text);
       font-size: var(--text-sm);
-      font-weight: 500;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .link-inline:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Right Import Surface */
+    .surface-box {
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .surface-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .url-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .url-item {
+      padding-block: 14px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 14px;
+      align-items: center;
+    }
+
+    .url-item-meta {
+      min-width: 0;
+    }
+
+    .url-label {
+      display: block;
+      margin-bottom: 3px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .url-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--text);
+      overflow-wrap: anywhere;
+      word-break: break-all;
+      line-height: 1.45;
+    }
+
+    .btn-quiet {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--text-sm);
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+      transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
     }
 
-    .btn-sm:hover {
-      background-color: var(--surface-subtle);
-    }
-
-    .btn-danger-ghost {
-      color: var(--err);
-      border-color: var(--err-border);
+    .btn-quiet:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
     }
 
     .btn-danger-ghost:hover {
-      background-color: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
     }
 
-    .action-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
+    /* Callouts (clean left border, no heavy enclosure) */
     .callout {
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background-color: var(--accent-soft);
-      color: var(--text);
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
       font-size: var(--text-sm);
-      line-height: 1.6;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     }
 
     .callout-warn {
-      background-color: var(--warn-bg);
-      border-color: var(--warn-border);
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+      color: var(--text);
     }
 
-    .callout-err {
-      background-color: var(--err-bg);
-      border-color: var(--err-border);
+    /* Section 2: Split-Pane Local Browser Config Generator */
+    .generator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(28px, 4vw, 52px);
+      align-items: start;
     }
 
-    .callout-ok {
-      background-color: var(--ok-bg);
-      border-color: var(--ok-border);
+    .generator-form,
+    .generator-output {
+      min-width: 0;
     }
 
-    .callout code {
-      font-family: var(--font-mono);
-      font-size: var(--text-sm);
-      padding: 1px 6px;
-      border-radius: 4px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
+    .generator-output {
+      position: sticky;
+      top: 84px;
     }
 
-    /* Generator Steps */
     .step-block {
-      padding: 24px 0;
+      padding-block: 24px;
       border-top: 1px solid var(--border);
     }
 
     .step-block:first-child {
       padding-top: 0;
       border-top: none;
-    }
-
-    .step-block:last-child {
-      padding-bottom: 0;
     }
 
     .step-title {
@@ -561,17 +575,17 @@
     }
 
     .step-desc {
-      margin: 0 0 16px;
+      margin: 0 0 18px;
       font-size: var(--text-sm);
       color: var(--text-muted);
-      max-width: 65ch;
+      max-width: 60ch;
     }
 
-    /* Tier Radio Grid */
+    /* Tier Options (single clean interactive border layer) */
     .tier-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
     .tier-option {
@@ -579,40 +593,41 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding: 16px;
+      padding: 14px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background-color: var(--surface);
+      border-radius: var(--radius);
+      background: var(--bg);
       cursor: pointer;
-      transition: border-color 160ms var(--ease), background-color 160ms var(--ease), box-shadow 160ms var(--ease);
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
     }
 
     .tier-option:hover {
       border-color: var(--border-strong);
-    }
-
-    .tier-option input[type="radio"] {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
+      background: var(--surface-subtle);
     }
 
     .tier-option.is-selected {
       border-color: var(--accent);
-      background-color: var(--accent-soft);
-      box-shadow: 0 0 0 1px var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .tier-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
     }
 
     .tier-name {
-      font-size: var(--text-body);
-      font-weight: 600;
+      font-size: var(--text-sm);
+      font-weight: 700;
       color: var(--text);
     }
 
     .tier-desc {
       font-size: var(--text-sm);
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     /* Form Controls */
@@ -626,23 +641,17 @@
 
     .group-header {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 10px;
     }
 
     .group-label {
-      font-size: var(--text-body);
+      font-size: var(--text-sm);
       font-weight: 600;
       color: var(--text);
-    }
-
-    .field-hint {
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      margin: 6px 0 0;
     }
 
     .provider-list {
@@ -653,94 +662,108 @@
 
     .provider-row {
       display: grid;
-      grid-template-columns: 150px minmax(0, 1.4fr) 190px auto;
-      gap: 10px;
-      align-items: center;
+      grid-template-columns: 108px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: start;
       padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .provider-row > * {
+      min-width: 0;
+    }
+
+    .provider-ua-wrap {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      min-width: 0;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      background-color: var(--surface-subtle);
-    }
-
-    .input, .select, .textarea {
-      width: 100%;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background-color: var(--surface);
+      background: var(--bg);
       color: var(--text);
       font-size: var(--text-sm);
-      padding: 8px 10px;
-      transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+      transition: border-color 160ms var(--ease-out);
     }
 
-    .input, .select {
-      height: 38px;
+    .input,
+    .select {
+      height: 36px;
+      padding: 0 10px;
     }
 
     .textarea {
-      min-height: 150px;
-      resize: vertical;
-      font-family: var(--font-mono);
-      line-height: 1.55;
+      min-height: 136px;
       padding: 12px;
+      font-family: var(--font-mono);
+      line-height: 1.5;
+      resize: vertical;
     }
 
-    .input:focus, .select:focus, .textarea:focus {
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .field-hint {
+      margin: 8px 0 0;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     .isp-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background-color: var(--surface-subtle);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .field-col {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
+      min-width: 0;
     }
 
     .field-col label {
       font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
     .pw-wrap {
-      position: relative;
       display: flex;
-      align-items: center;
-    }
-
-    .pw-wrap .input {
-      padding-right: 46px;
+      gap: 6px;
     }
 
     .pw-toggle {
-      position: absolute;
-      right: 6px;
-      height: 26px;
-      padding: 0 8px;
-      border: none;
-      border-radius: 5px;
-      background-color: var(--surface-subtle);
-      color: var(--text-muted);
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
       font-size: var(--text-sm);
+      font-weight: 600;
       cursor: pointer;
     }
 
     .prefs-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 16px;
-      align-items: start;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .toggle-row {
@@ -748,23 +771,23 @@
       align-items: flex-start;
       gap: 10px;
       padding: 12px 14px;
-      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      background-color: var(--surface-subtle);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
       cursor: pointer;
     }
 
-    .toggle-row input[type="checkbox"] {
+    .toggle-row input {
       margin-top: 3px;
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       accent-color: var(--accent);
       flex-shrink: 0;
     }
 
     .toggle-title {
       display: block;
-      font-size: var(--text-body);
+      font-size: var(--text-sm);
       font-weight: 600;
       color: var(--text);
     }
@@ -773,81 +796,86 @@
       display: block;
       font-size: var(--text-sm);
       color: var(--text-muted);
+      line-height: 1.45;
     }
 
-    /* Validation List */
+    /* Live Output Console (Sticky Right Pane) */
+    .output-shell {
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
     .checks-list {
       list-style: none;
       margin: 0 0 16px;
       padding: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .check-item {
       display: flex;
-      align-items: flex-start;
+      align-items: baseline;
       gap: 8px;
-      padding: 8px 10px;
-      border-radius: 6px;
       font-size: var(--text-sm);
-      border: 1px solid var(--border);
-      background-color: var(--surface-subtle);
-    }
-
-    .check-item.is-ok {
-      border-color: var(--ok-border);
-      background-color: var(--ok-bg);
-      color: var(--text);
-    }
-
-    .check-item.is-warn {
-      border-color: var(--warn-border);
-      background-color: var(--warn-bg);
-      color: var(--text);
-    }
-
-    .check-item.is-err {
-      border-color: var(--err-border);
-      background-color: var(--err-bg);
-      color: var(--text);
+      line-height: 1.45;
+      color: var(--text-secondary);
     }
 
     .check-dot {
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
+      font-weight: 700;
+      font-size: var(--text-sm);
     }
 
     .check-item.is-ok .check-dot { color: var(--ok); }
     .check-item.is-warn .check-dot { color: var(--warn); }
     .check-item.is-err .check-dot { color: var(--err); }
+    .check-item.is-err { color: var(--err); font-weight: 600; }
 
-    /* YAML Preview */
     .preview-toolbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
       margin-bottom: 12px;
+      border-top: 1px solid var(--border);
     }
 
     .preview-stats {
       font-size: var(--text-sm);
       color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .yaml-pre {
       margin: 0;
-      max-height: 360px;
+      width: 100%;
+      max-width: 100%;
+      height: 440px;
+      max-height: 62vh;
       overflow: auto;
       padding: 16px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background-color: var(--surface-code);
-      color: var(--text);
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      color: var(--code-text);
       font-family: var(--font-mono);
       font-size: var(--text-sm);
       line-height: 1.55;
@@ -855,140 +883,145 @@
       tab-size: 2;
     }
 
-    /* Verification & Architecture */
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .step-card {
-      padding: 18px;
+    /* Section 3: Panorama Diagram + Editorial Verification List */
+    .diagram-frame {
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      background-color: var(--surface);
+      overflow: hidden;
+      background: var(--surface-subtle);
     }
 
-    .step-num {
-      display: inline-block;
+    .diagram-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    [data-theme="dark"] .arch-img-light { display: none; }
+    [data-theme="light"] .arch-img-dark { display: none; }
+
+    .diagram-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
       font-size: var(--text-sm);
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
-      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
     }
 
-    .step-card h3 {
-      margin: 0 0 6px;
+    .checklist-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 32px;
+    }
+
+    .verify-col {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-strong);
+      min-width: 0;
+    }
+
+    .verify-col h3 {
+      margin: 0 0 8px;
       font-size: var(--text-body);
       font-weight: 700;
       color: var(--text);
     }
 
-    .step-card p {
+    .verify-col p {
       margin: 0;
       font-size: var(--text-sm);
       color: var(--text-muted);
-    }
-
-    .diagram-wrap {
-      overflow-x: auto;
-      padding: 18px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background-color: var(--surface);
-    }
-
-    .diagram-wrap svg {
-      display: block;
-      width: 100%;
-      min-width: 740px;
-      height: auto;
+      line-height: 1.6;
     }
 
     .footer {
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
+      padding-block: 28px 40px;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 12px 24px;
       font-size: var(--text-sm);
       color: var(--text-muted);
     }
 
+    .footer a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .file-input-hidden,
     .hidden {
       display: none !important;
     }
 
     .inline-actions {
+      margin-top: 8px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 8px 12px;
     }
 
-    .file-input-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
+    /* Responsive Rules */
+    @media (max-width: 980px) {
+      .import-grid,
+      .generator-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
 
-    @media (max-width: 900px) {
+      .generator-output {
+        position: static;
+      }
+
       .tier-grid,
-      .checklist-grid,
-      .prefs-grid,
-      .checks-list {
-        grid-template-columns: 1fr;
-      }
-
-      .provider-row {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .provider-row .provider-url-col {
-        grid-column: 1 / -1;
-      }
-
-      .isp-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .checklist-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
-    @media (max-width: 640px) {
-      .container {
-        padding: 0 16px;
-      }
-
+    @media (max-width: 760px) {
       .nav-links {
         display: none;
       }
 
-      .panel {
-        padding: 18px;
-      }
-
-      .url-row {
-        grid-template-columns: 1fr;
-        gap: 6px;
+      .mobile-gh-link {
+        display: inline-block;
       }
 
       .provider-row,
       .isp-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .segmented {
+        display: flex;
+        width: 100%;
+      }
+
+      .segmented label {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .segmented span {
+        display: block;
+        text-align: center;
+        padding: 7px 8px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -997,25 +1030,24 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"></path>
-            <path d="M12 22V12"></path>
-            <path d="M21 7l-9 5-9-5"></path>
-          </svg>
-        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"></path>
+          <path d="M12 22V12"></path>
+          <path d="M21 7l-9 5-9-5"></path>
+        </svg>
         <span>Clash Academic Rules</span>
       </a>
 
       <nav class="nav-links" aria-label="页面导航">
         <a href="#import">一键导入</a>
-        <a href="#generator">本地配置生成器</a>
-        <a href="#verify">验收与架构</a>
+        <a href="#generator">配置生成器</a>
+        <a href="#verify">分流架构</a>
         <a href="https://github.com/guoyingwei6/clash-academic-rules" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
 
       <div class="topbar-actions">
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换浅色或深色主题">
+        <a class="mobile-gh-link" href="https://github.com/guoyingwei6/clash-academic-rules" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换浅色或深色主题">
           <span id="theme-toggle-text">深色模式</span>
         </button>
       </div>
@@ -1024,305 +1056,269 @@
 
   <main id="top" class="container">
     <section class="masthead">
-      <h1>科研与 AI 增强的 Clash / Mihomo 分流规则工作台</h1>
-      <p>覆盖 36 个学术平台与 Scholar 直连、四层 AI 流量路由、国内刚需直连与防泄漏 DNS，支持一键导入纯规则或本地合并节点导出。</p>
+      <h1>学术直连与 AI 增强的 Clash 规则工作台</h1>
+      <p>保留校园网与科研文献数据库直连权限，分层调度 AI 与海外常见服务，支持一键导入纯规则方案或在浏览器本地合并个人节点导出。</p>
     </section>
 
-    <!-- Section 1: One-Click Import & Subscription Cards -->
+    <!-- Section 1: Opening Import Workspace -->
     <section id="import" class="section">
       <div class="section-head">
         <h2>一键导入与订阅地址</h2>
         <span class="section-meta" id="bundle-date-meta">规则构建日期：读取中...</span>
       </div>
 
-      <div class="panel">
-        <div class="import-controls">
+      <div class="import-grid">
+        <div class="import-left">
+          <span class="control-label">选择规则架构版本</span>
           <div class="segmented" role="radiogroup" aria-label="选择规则版本">
             <label>
               <input type="radio" name="import-variant" value="universal" checked>
-              <span>通用标准版（默认推荐）</span>
+              <span>通用标准版</span>
             </label>
             <label>
               <input type="radio" name="import-variant" value="selfhosted">
-              <span>双层进阶版（机场 + 自建）</span>
+              <span>双层进阶版</span>
             </label>
             <label>
               <input type="radio" name="import-variant" value="full_isp">
-              <span>完整三层版（含家宽链式）</span>
+              <span>完整三层版</span>
             </label>
           </div>
 
-          <div class="segmented" role="radiogroup" aria-label="选择导入链来源">
-            <label>
-              <input type="radio" name="import-source" value="pages" checked>
-              <span>导入用 GitHub Pages 源</span>
-            </label>
-            <label>
-              <input type="radio" name="import-source" value="raw">
-              <span>导入用 GitHub Raw 源</span>
-            </label>
+          <div class="variant-summary" id="import-variant-brief">
+            <strong class="variant-title" id="import-variant-title">通用标准版（仅机场）</strong>
+            <p class="variant-desc" id="import-variant-desc">默认主推。不含自建与家宽分组，所有代理流量安全走机场自动测速与 6 大地区分组。</p>
+            <span class="variant-req" id="import-variant-req">需要准备：仅需 1 个及以上机场订阅，无空策略组直连风险。</span>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn-primary" id="clash-deeplink" href="#">一键导入 Clash</a>
+            <a class="link-inline" id="hako-deeplink" href="#">Clash.app / Hako 导入 (hako://)</a>
+            <button type="button" class="link-inline" id="sync-to-generator">用此版本在下方生成完整 YAML</button>
+          </div>
+
+          <div class="callout">
+            <strong>客户端适配说明：</strong>一键导入的是纯规则方案。Clash.app（Hako）用户选为「规则方案」搭配自己的节点源即可自动同步更新；Clash Verge Rev、Mihomo Party 或 FlClash 用户建议直接在下方合成完整 YAML 后导入。
           </div>
         </div>
 
-        <div class="variant-brief" id="import-variant-brief">
-          <strong id="import-variant-title">通用标准版（仅机场）</strong>：<span id="import-variant-desc">默认主推。不含自建与家宽分组，所有代理流量安全走机场自动测速与 6 大地区分组。</span>
-          <span class="req-line" id="import-variant-req">需要准备：仅需 1 个及以上机场订阅，无空策略组直连风险。</span>
-        </div>
+        <div class="import-right">
+          <div class="surface-box">
+            <div class="surface-head">
+              <span class="control-label" style="margin:0;">直链拉取源</span>
+              <div class="segmented" role="radiogroup" aria-label="选择导入链来源">
+                <label>
+                  <input type="radio" name="import-source" value="pages" checked>
+                  <span>GitHub Pages</span>
+                </label>
+                <label>
+                  <input type="radio" name="import-source" value="raw">
+                  <span>GitHub Raw</span>
+                </label>
+              </div>
+            </div>
 
-        <div class="url-rows">
-          <div class="url-row">
-            <span class="url-label">GitHub Pages</span>
-            <span class="url-value" id="pages-url-text"></span>
-            <button type="button" class="btn-sm" data-copy-target="pages-url-text">复制链接</button>
+            <div class="url-list">
+              <div class="url-item">
+                <div class="url-item-meta">
+                  <span class="url-label">GitHub Pages（推荐）</span>
+                  <span class="url-value" id="pages-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="pages-url-text">复制</button>
+              </div>
+              <div class="url-item" style="border-bottom:none;padding-bottom:2px;">
+                <div class="url-item-meta">
+                  <span class="url-label">GitHub Raw</span>
+                  <span class="url-value" id="raw-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="raw-url-text">复制</button>
+              </div>
+            </div>
           </div>
-          <div class="url-row">
-            <span class="url-label">GitHub Raw</span>
-            <span class="url-value" id="raw-url-text"></span>
-            <button type="button" class="btn-sm" data-copy-target="raw-url-text">复制链接</button>
-          </div>
-        </div>
-
-        <div class="action-bar">
-          <a class="btn-primary" id="clash-deeplink" href="#">一键导入客户端 (clash://)</a>
-          <a class="btn-secondary" id="hako-deeplink" href="#">Clash.app / Hako 导入 (hako://)</a>
-          <button type="button" class="btn-secondary" id="sync-to-generator">用此版本在下方生成完整配置</button>
-        </div>
-
-        <div class="callout">
-          <strong>使用提示：</strong>一键导入的是纯规则方案，在 Clash.app（Hako）里选为「规则方案」搭配自己的节点源即可自动同步更新；其他客户端（如 Clash Verge Rev、Mihomo Party、FlClash）可直接用下方本地配置生成器合并导出完整 YAML。
         </div>
       </div>
     </section>
 
-    <!-- Section 2: 100% Local Browser Config Generator -->
+    <!-- Section 2: Split-Pane Local Browser Config Generator -->
     <section id="generator" class="section">
       <div class="section-head">
-        <h2>本地浏览器配置生成器（不上传任何数据）</h2>
-        <span class="section-meta">纯前端本地读取 ./dist/rules-bundle.json 并在浏览器内存完成合并</span>
+        <h2>本地浏览器配置生成器</h2>
+        <span class="section-meta">所有订阅链接与节点密钥仅在浏览器内存中合成，不上传任何服务器</span>
       </div>
 
-      <div id="bundle-error-banner" class="callout callout-warn hidden" style="margin-top:0;margin-bottom:18px;">
-        <strong>未能自动加载 ./dist/rules-bundle.json：</strong><span id="bundle-error-detail">如果你通过本地 file:// 协议直接双击打开 index.html，浏览器会阻止跨文件读取 JSON。</span>
+      <div id="bundle-error-banner" class="callout callout-warn hidden" style="margin-top:0;margin-bottom:22px;">
+        <strong>未能自动加载 ./dist/rules-bundle.json：</strong><span id="bundle-error-detail">如果通过 file:// 协议直接打开页面，浏览器会阻止跨文件读取 JSON。</span>
         <div class="inline-actions">
-          <span>请在仓库根目录运行 <code>python3 -m http.server 8765</code> 后访问 <code>http://localhost:8765/</code>，或者：</span>
-          <label class="btn-sm" for="manual-bundle-input" style="cursor:pointer;">手动选择本地 dist/rules-bundle.json</label>
+          <span>请在仓库根目录运行 <code>python3 -m http.server 8765</code> 后访问，或者：</span>
+          <label class="btn-quiet" for="manual-bundle-input" style="cursor:pointer;">手动加载 dist/rules-bundle.json</label>
           <input type="file" id="manual-bundle-input" class="file-input-hidden" accept=".json,application/json">
         </div>
       </div>
 
-      <div class="panel">
-        <!-- Step 1 -->
-        <div class="step-block">
-          <h3 class="step-title">步骤 1：选择规则架构档位</h3>
-          <p class="step-desc">根据你手头实际拥有的节点类型选择对应模板，避免策略组空匹配导致 Mihomo 静默回退 DIRECT 直连。</p>
+      <div class="generator-grid">
+        <!-- Left Form Pane -->
+        <div class="generator-form">
+          <div class="step-block">
+            <h3 class="step-title">1. 选择规则架构档位</h3>
+            <p class="step-desc">根据手中实际节点选择对应模板，避免策略组为空时 Mihomo 静默回退 DIRECT 直连。</p>
 
-          <div class="tier-grid" id="tier-grid">
-            <label class="tier-option is-selected" data-tier="universal">
-              <input type="radio" name="gen-tier" value="universal" checked>
-              <span class="tier-name">仅机场通用版（默认）</span>
-              <span class="tier-desc">移除自建与家宽分组，仅需机场订阅即可开箱使用。</span>
-            </label>
-            <label class="tier-option" data-tier="selfhosted">
-              <input type="radio" name="gen-tier" value="selfhosted">
-              <span class="tier-name">机场 + 自建双层版</span>
-              <span class="tier-desc">启用「优先自建」fallback 组，自建为主、机场自动测速兜底。</span>
-            </label>
-            <label class="tier-option" data-tier="full_isp">
-              <input type="radio" name="gen-tier" value="full_isp">
-              <span class="tier-name">完整三层 + 家宽链式版</span>
-              <span class="tier-desc">AI 默认走「🏠 家宽」经「🚇 家宽中转」链式出口，需自建与家宽节点。</span>
-            </label>
+            <div class="tier-grid" id="tier-grid">
+              <label class="tier-option is-selected" data-tier="universal">
+                <input type="radio" name="gen-tier" value="universal" checked>
+                <span class="tier-name">仅机场通用版</span>
+                <span class="tier-desc">移除自建与家宽分组，仅机场订阅即可开箱使用。</span>
+              </label>
+              <label class="tier-option" data-tier="selfhosted">
+                <input type="radio" name="gen-tier" value="selfhosted">
+                <span class="tier-name">机场 + 自建双层版</span>
+                <span class="tier-desc">启用「优先自建」fallback 组，自建为主、机场兜底。</span>
+              </label>
+              <label class="tier-option" data-tier="full_isp">
+                <input type="radio" name="gen-tier" value="full_isp">
+                <span class="tier-name">完整三层家宽版</span>
+                <span class="tier-desc">AI 默认走「🏠 家宽」经「🚇 家宽中转」链式出口。</span>
+              </label>
+            </div>
+
+            <div id="tier-warning-banner" class="callout"></div>
           </div>
 
-          <div id="tier-warning-banner" class="callout" style="margin-top:14px;"></div>
-        </div>
+          <div class="step-block">
+            <h3 class="step-title">2. 填写机场订阅与节点</h3>
+            <p class="step-desc">生成器会自动处理 YAML 引号转义、节点前缀隔离以及「优先自建」顺序调整。</p>
 
-        <!-- Step 2 -->
-        <div class="step-block">
-          <h3 class="step-title">步骤 2：填写机场订阅与节点信息</h3>
-          <p class="step-desc">直接填写表单字段，生成器会自动处理 YAML 转义、缩进与策略组排序，无需手动调整格式。</p>
-
-          <!-- Dynamic Airport Providers -->
-          <div class="form-group">
-            <div class="group-header">
-              <span class="group-label">机场订阅来源（生成 proxy-providers）</span>
-              <button type="button" class="btn-sm" id="add-provider-btn">+ 添加机场订阅</button>
+            <div class="form-group">
+              <div class="group-header">
+                <span class="group-label">机场订阅来源（proxy-providers）</span>
+                <button type="button" class="btn-quiet" id="add-provider-btn">+ 添加机场订阅</button>
+              </div>
+              <div class="provider-list" id="provider-list"></div>
+              <p class="field-hint">自动配置 additional-prefix 节点前缀隔离与 gstatic generate_204 健康检查。</p>
             </div>
-            <div class="provider-list" id="provider-list"></div>
-            <p class="field-hint">自动为每个订阅配置 additional-prefix 节点前缀隔离与 gstatic 204 健康检查。</p>
-          </div>
 
-          <!-- Optional Self-Built Nodes (Tier 2 & 3) -->
-          <div class="form-group hidden" id="selfbuilt-section">
-            <div class="group-header">
-              <label class="group-label" for="selfbuilt-textarea">自建节点（粘贴 Clash proxies 片段）</label>
-              <button type="button" class="btn-sm hidden" id="fix-prefix-btn">自动补全「🛠 」前缀</button>
+            <div class="form-group hidden" id="selfbuilt-section">
+              <div class="group-header">
+                <label class="group-label" for="selfbuilt-textarea">自建节点（Clash proxies 片段）</label>
+                <button type="button" class="btn-quiet hidden" id="fix-prefix-btn">自动补全「🛠 」前缀</button>
+              </div>
+              <textarea
+                id="selfbuilt-textarea"
+                class="textarea"
+                spellcheck="false"
+                placeholder="- name: 🛠 自建-TUIC&#10;  type: tuic&#10;  server: vps.example.com&#10;  port: 443&#10;  uuid: your-uuid&#10;  password: your-password"></textarea>
+              <p class="field-hint" id="selfbuilt-status">支持多行 YAML 列表或单行 { name: ... } 写法；生成时会将显式自建节点名置顶放入「优先自建」，末尾保留「⚡️ 自动选择」兜底。</p>
             </div>
-            <textarea
-              id="selfbuilt-textarea"
-              class="textarea"
-              spellcheck="false"
-              placeholder="- name: 🛠 自建-TUIC&#10;  type: tuic&#10;  server: vps.example.com&#10;  port: 443&#10;  uuid: your-uuid&#10;  password: your-password"></textarea>
-            <p class="field-hint" id="selfbuilt-status">支持多行 YAML 列表或单行 { name: ... } 写法；生成时会将你填写的自建节点名置顶放入「优先自建」，末尾保留「⚡️ 自动选择」兜底，避开 Mihomo proxies 与 include-all 顺序陷阱。</p>
-          </div>
 
-          <!-- Optional Residential ISP SOCKS5 (Tier 3) -->
-          <div class="form-group hidden" id="isp-section">
-            <div class="group-header">
-              <span class="group-label">家宽 SOCKS5 落地节点（自动注入 dialer-proxy: "🚇 家宽中转"）</span>
+            <div class="form-group hidden" id="isp-section">
+              <div class="group-header">
+                <span class="group-label">家宽 SOCKS5 落地（自动注入 dialer-proxy: "🚇 家宽中转"）</span>
+              </div>
+              <div class="isp-grid">
+                <div class="field-col">
+                  <label for="isp-name">节点名称（需以 🏠 开头）</label>
+                  <input type="text" id="isp-name" class="input" value="🏠 家宽-ISP">
+                </div>
+                <div class="field-col">
+                  <label for="isp-server">服务器地址 (server)</label>
+                  <input type="text" id="isp-server" class="input" placeholder="isp.example.com">
+                </div>
+                <div class="field-col">
+                  <label for="isp-port">端口 (port)</label>
+                  <input type="number" id="isp-port" class="input" value="1080" min="1" max="65535">
+                </div>
+                <div class="field-col">
+                  <label for="isp-user">用户名 (username)</label>
+                  <input type="text" id="isp-user" class="input" autocomplete="off">
+                </div>
+                <div class="field-col" style="grid-column: 1 / -1;">
+                  <label for="isp-pass">密码 (password)</label>
+                  <div class="pw-wrap">
+                    <input type="password" id="isp-pass" class="input" autocomplete="off">
+                    <button type="button" class="pw-toggle" id="isp-pass-toggle">显示</button>
+                  </div>
+                </div>
+              </div>
+              <p class="field-hint">所有敏感凭据仅保留在当前浏览器标签页内存中，关闭页面即销毁。</p>
             </div>
-            <div class="isp-grid">
-              <div class="field-col">
-                <label for="isp-name">节点名称（需以 🏠 开头）</label>
-                <input type="text" id="isp-name" class="input" value="🏠 家宽-ISP">
+
+            <div class="form-group">
+              <div class="group-header">
+                <span class="group-label">可选规则与 DNS 偏好</span>
               </div>
-              <div class="field-col">
-                <label for="isp-server">服务器地址 (server)</label>
-                <input type="text" id="isp-server" class="input" placeholder="isp.example.com">
-              </div>
-              <div class="field-col">
-                <label for="isp-port">端口 (port)</label>
-                <input type="number" id="isp-port" class="input" value="1080" min="1" max="65535">
-              </div>
-              <div class="field-col">
-                <label for="isp-user">用户名 (username)</label>
-                <input type="text" id="isp-user" class="input" autocomplete="off">
-              </div>
-              <div class="field-col">
-                <label for="isp-pass">密码 (password)</label>
-                <div class="pw-wrap">
-                  <input type="password" id="isp-pass" class="input" autocomplete="off">
-                  <button type="button" class="pw-toggle" id="isp-pass-toggle">显示</button>
+              <div class="prefs-grid">
+                <label class="toggle-row" for="toggle-abchina">
+                  <input type="checkbox" id="toggle-abchina" checked>
+                  <span>
+                    <span class="toggle-title">启用农行防代理检测拦截</span>
+                    <span class="toggle-sub">保留 msmp.abchina.com.cn 到 REJECT，避免掌上银行触发代理环境提示</span>
+                  </span>
+                </label>
+
+                <div class="field-col">
+                  <label for="custom-doh-input">自定义加密 DoH 地址（可选）</label>
+                  <input type="url" id="custom-doh-input" class="input" placeholder="留空使用内置公共 DoH，例如 https://dns.example.com/dns-query">
+                  <span class="field-hint">填写合法 https:// 地址后，将优先插入代理 DNS nameserver 列表首位。</span>
                 </div>
               </div>
             </div>
-            <p class="field-hint">所有敏感信息仅保留在当前浏览器标签页内存中，关闭页面即销毁。</p>
-          </div>
-
-          <!-- Optional Preferences -->
-          <div class="form-group">
-            <div class="group-header">
-              <span class="group-label">可选规则与 DNS 偏好</span>
-            </div>
-            <div class="prefs-grid">
-              <label class="toggle-row" for="toggle-abchina">
-                <input type="checkbox" id="toggle-abchina" checked>
-                <span>
-                  <span class="toggle-title">启用农行防代理检测拦截</span>
-                  <span class="toggle-sub">保留 msmp.abchina.com.cn -> REJECT，避免打开掌上银行弹出代理风险提示</span>
-                </span>
-              </label>
-
-              <div class="field-col">
-                <label for="custom-doh-input">自定义个人加密 DoH 地址（可选）</label>
-                <input type="url" id="custom-doh-input" class="input" placeholder="留空使用内置公共 DoH，例如 https://dns.example.com/dns-query">
-                <span class="field-hint">填写合法 https:// 地址后，将优先插入代理 DNS nameserver 列表首位。</span>
-              </div>
-            </div>
           </div>
         </div>
 
-        <!-- Step 3 -->
-        <div class="step-block">
-          <h3 class="step-title">步骤 3：实时校验与导出 YAML</h3>
-          <p class="step-desc">导出前自动核对必填订阅、节点前缀规范与家宽链式出口设置。</p>
+        <!-- Right Sticky Preview & Validation Pane -->
+        <div class="generator-output">
+          <div class="output-shell">
+            <h3 class="step-title" style="margin-bottom:14px;">3. 实时校验与导出 YAML</h3>
+            <ul class="checks-list" id="validation-checks"></ul>
 
-          <ul class="checks-list" id="validation-checks"></ul>
-
-          <div class="preview-toolbar">
-            <span class="preview-stats" id="preview-stats">尚未生成配置预览</span>
-            <div class="action-bar">
-              <button type="button" class="btn-secondary" id="copy-yaml-btn">复制完整 YAML</button>
-              <button type="button" class="btn-primary" id="download-yaml-btn">下载 clash-custom.yaml</button>
+            <div class="preview-toolbar">
+              <span class="preview-stats" id="preview-stats">尚未生成配置预览</span>
+              <div class="preview-actions">
+                <button type="button" class="btn-quiet" id="copy-yaml-btn">复制 YAML</button>
+                <button type="button" class="btn-primary" id="download-yaml-btn" style="min-height:36px;padding:0 16px;font-size:var(--text-sm);">下载 clash-custom.yaml</button>
+              </div>
             </div>
-          </div>
 
-          <pre class="yaml-pre" id="yaml-preview">正在加载 ./dist/rules-bundle.json ...</pre>
+            <pre class="yaml-pre" id="yaml-preview">正在加载 ./dist/rules-bundle.json ...</pre>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: 3-Step Verification Checklist & Architecture SVG -->
-    <section id="verify" class="section">
+    <!-- Section 3: Panorama Routing Architecture & 3-Step Verification -->
+    <section id="verify" class="section" style="border-bottom:none;">
       <div class="section-head">
-        <h2>导入后 3 步验收与架构简图</h2>
-        <span class="section-meta">适用于 Clash.app (Hako)、Clash Verge Rev、Mihomo Party</span>
+        <h2>分流全景与导入验收</h2>
+        <span class="section-meta">六大类规则优先级、策略调度与三层出口一览</span>
       </div>
+
+      <figure class="diagram-frame" style="margin:0;">
+        <img class="arch-img-dark" src="./docs/assets/routing-architecture-dark.svg" alt="Clash Academic Rules 分流规则与三层出站路由全景图（深色主题）" loading="lazy">
+        <img class="arch-img-light" src="./docs/assets/routing-architecture-light.svg" alt="Clash Academic Rules 分流规则与三层出站路由全景图（浅色主题）" loading="lazy">
+        <figcaption class="diagram-caption">
+          <span>随主题自动切换 · mode: rule 按从上到下顺序首条命中</span>
+          <a class="link-inline" id="diagram-open-link" href="./docs/assets/routing-architecture-dark.svg" target="_blank" rel="noopener noreferrer" style="border-bottom:none;">在新标签页查看高清原图</a>
+        </figcaption>
+      </figure>
 
       <div class="checklist-grid">
-        <div class="step-card">
-          <span class="step-num">第 1 步</span>
-          <h3>测速检查地区与机场节点</h3>
-          <p>打开策略组面板，确认「⚡️ 自动选择」与香港/台湾/日本/新加坡/韩国/美国 6 个地区组已加载节点且信息节点已被过滤。</p>
+        <div class="verify-col">
+          <h3>检查测速与地区节点</h3>
+          <p>打开客户端策略组，确认「⚡️ 自动选择」与香港、台湾、日本、新加坡、韩国、美国 6 个地区组均已加载节点并剔除信息提示节点。</p>
         </div>
-        <div class="step-card">
-          <span class="step-num">第 2 步</span>
-          <h3>核对学术直连与 AI 分流</h3>
-          <p>访问 .cn 网站、微信与 Nature/IEEE 确认日志命中 DIRECT / Scholar；访问 Claude / Gemini / OpenAI 确认命中 AI 策略组。</p>
+        <div class="verify-col">
+          <h3>核对学术直连与 AI 路由</h3>
+          <p>访问 .cn 域名、微信与 Nature 或 IEEE 确认命中 DIRECT / Scholar；访问 Claude、Gemini 或 ChatGPT 确认命中 AI 策略组。</p>
         </div>
-        <div class="step-card">
-          <span class="step-num">第 3 步</span>
-          <h3>验证自建与家宽链式出站</h3>
-          <p>如使用双层或三层版，检查「优先自建」中 🛠 节点位于 ⚡️ 自动选择之前；完整版需确认「🏠 家宽」出口 IP 为家宽落地 IP。</p>
+        <div class="verify-col">
+          <h3>验证自建与家宽链式出口</h3>
+          <p>使用双层或三层版时，检查「优先自建」中 🛠 节点位于 ⚡️ 自动选择之前；完整版需确认「🏠 家宽」出口 IP 为家宽落地地址。</p>
         </div>
-      </div>
-
-      <div class="diagram-wrap" aria-label="分流规则三层调度架构简图">
-        <svg viewBox="0 0 920 228" role="img" aria-labelledby="arch-svg-title">
-          <title id="arch-svg-title">Clash Academic Rules 流量分发与三层出站架构图</title>
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)"></path>
-            </marker>
-          </defs>
-
-          <!-- Stage 1 -->
-          <rect x="12" y="64" width="164" height="98" rx="10" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-          <text x="94" y="96" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">1. 入站与嗅探</text>
-          <text x="94" y="120" text-anchor="middle" fill="var(--text-muted)" font-size="13">TUN + Sniffer</text>
-          <text x="94" y="142" text-anchor="middle" fill="var(--text-muted)" font-size="13">Fake-IP 198.18/16</text>
-
-          <line x1="176" y1="113" x2="220" y2="113" stroke="var(--border-strong)" stroke-width="1.5" marker-end="url(#arrow)"></line>
-
-          <!-- Stage 2 -->
-          <rect x="224" y="24" width="212" height="178" rx="10" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-          <text x="330" y="54" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">2. 前置优先规则</text>
-          <rect x="240" y="70" width="180" height="32" rx="6" fill="var(--err-bg)" stroke="var(--err-border)" stroke-width="1"></rect>
-          <text x="330" y="91" text-anchor="middle" fill="var(--text)" font-size="13">广告拦截 + 农行防检测</text>
-          <rect x="240" y="112" width="180" height="32" rx="6" fill="var(--ok-bg)" stroke="var(--ok-border)" stroke-width="1"></rect>
-          <text x="330" y="133" text-anchor="middle" fill="var(--text)" font-size="13">36 学术 + Scholar 直连</text>
-          <rect x="240" y="154" width="180" height="32" rx="6" fill="var(--ok-bg)" stroke="var(--ok-border)" stroke-width="1"></rect>
-          <text x="330" y="175" text-anchor="middle" fill="var(--text)" font-size="13">.cn / 微信 / 移动 / LAN</text>
-
-          <line x1="436" y1="113" x2="480" y2="113" stroke="var(--border-strong)" stroke-width="1.5" marker-end="url(#arrow)"></line>
-
-          <!-- Stage 3 -->
-          <rect x="484" y="42" width="196" height="142" rx="10" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1.2"></rect>
-          <text x="582" y="74" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">3. AI 与海外路由</text>
-          <text x="582" y="100" text-anchor="middle" fill="var(--text-muted)" font-size="13">58 AI 域名 + 3 规则集</text>
-          <text x="582" y="122" text-anchor="middle" fill="var(--text-muted)" font-size="13">23 桌面进程 PROCESS</text>
-          <text x="582" y="144" text-anchor="middle" fill="var(--text-muted)" font-size="13">TG / GitHub / Google</text>
-          <text x="582" y="166" text-anchor="middle" fill="var(--text-muted)" font-size="13">屏蔽代理 QUIC UDP 443</text>
-
-          <line x1="680" y1="113" x2="724" y2="113" stroke="var(--border-strong)" stroke-width="1.5" marker-end="url(#arrow)"></line>
-
-          <!-- Stage 4 -->
-          <rect x="728" y="16" width="180" height="196" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"></rect>
-          <text x="818" y="46" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">4. 三档出站层级</text>
-          <rect x="742" y="62" width="152" height="36" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"></rect>
-          <text x="818" y="85" text-anchor="middle" fill="var(--text)" font-size="13">🏠 家宽 (经 🚇 中转)</text>
-          <rect x="742" y="108" width="152" height="36" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"></rect>
-          <text x="818" y="131" text-anchor="middle" fill="var(--text)" font-size="13">🛠 优先自建 fallback</text>
-          <rect x="742" y="154" width="152" height="42" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1"></rect>
-          <text x="818" y="173" text-anchor="middle" fill="var(--text)" font-size="13">⚡️ 自动测速 / 6 地区</text>
-          <text x="818" y="190" text-anchor="middle" fill="var(--text-muted)" font-size="13">与 🌍 漏网之鱼兜底</text>
-        </svg>
       </div>
     </section>
 
     <footer class="footer">
       <span>MIT License · Copyright 2026 Yingwei Guo (@guoyingwei6)</span>
-      <span><a href="https://github.com/guoyingwei6/clash-academic-rules" target="_blank" rel="noopener noreferrer">guoyingwei6/clash-academic-rules</a> · 所有节点与订阅均仅在浏览器本地处理</span>
+      <span><a href="https://github.com/guoyingwei6/clash-academic-rules" target="_blank" rel="noopener noreferrer">guoyingwei6/clash-academic-rules</a> · 纯静态前端页面</span>
     </footer>
   </main>
 
@@ -1424,6 +1420,12 @@
       function syncThemeButton() {
         var current = document.documentElement.getAttribute('data-theme') || 'light';
         els.themeToggleText.textContent = current === 'dark' ? '浅色模式' : '深色模式';
+        var openRaw = document.getElementById('diagram-open-link');
+        if (openRaw) {
+          openRaw.href = current === 'dark'
+            ? './docs/assets/routing-architecture-dark.svg'
+            : './docs/assets/routing-architecture-light.svg';
+        }
       }
 
       els.themeToggle.addEventListener('click', function () {
@@ -1590,7 +1592,7 @@
 
           var urlInput = document.createElement('input');
           urlInput.type = 'url';
-          urlInput.className = 'input provider-url-col';
+          urlInput.className = 'input';
           urlInput.placeholder = '订阅链接 (https://...)';
           urlInput.value = prov.url;
           urlInput.setAttribute('aria-label', '订阅链接 ' + (idx + 1));
@@ -1600,9 +1602,7 @@
           });
 
           var uaWrap = document.createElement('div');
-          uaWrap.style.display = 'flex';
-          uaWrap.style.flexDirection = 'column';
-          uaWrap.style.gap = '6px';
+          uaWrap.className = 'provider-ua-wrap';
 
           var uaSelect = document.createElement('select');
           uaSelect.className = 'select';
@@ -1643,7 +1643,7 @@
 
           var removeBtn = document.createElement('button');
           removeBtn.type = 'button';
-          removeBtn.className = 'btn-sm btn-danger-ghost';
+          removeBtn.className = 'btn-quiet btn-danger-ghost';
           removeBtn.textContent = '移除';
           removeBtn.addEventListener('click', function () {
             state.providers = state.providers.filter(function (p) { return p.id !== prov.id; });
@@ -1653,8 +1653,8 @@
 
           row.appendChild(nameInput);
           row.appendChild(urlInput);
-          row.appendChild(uaWrap);
           row.appendChild(removeBtn);
+          row.appendChild(uaWrap);
           els.providerList.appendChild(row);
         });
       }
@@ -1702,7 +1702,6 @@
         }
 
         var lines = trimmed.replace(/\r\n/g, '\n').split('\n');
-        // Drop optional leading "proxies:" header
         if (/^\s*proxies\s*:\s*(?:#.*)?$/.test(lines[0])) {
           lines = lines.slice(1);
         }
@@ -1744,12 +1743,11 @@
 
           var firstLine = cleaned[0];
           var firstIndent = firstLine.match(/^(\s*)/)[1].length;
-          var normalizedLines = cleaned.map(function (l, idx) {
+          var normalizedLines = cleaned.map(function (l) {
             var stripped = l.length >= firstIndent ? l.slice(firstIndent) : l.trimStart();
             return '  ' + stripped;
           });
 
-          // Extract node name from either inline "- { name: ... }" or "- name: ..." or subsequent "name: ..."
           var blockJoined = normalizedLines.join('\n');
           var nameVal = null;
           var flowMatch = blockJoined.match(/-\s*\{[^}]*\bname\s*:\s*("([^"\\]|\\.)*"|'([^'\\]|\\.)*'|[^,}]+)/);
@@ -1781,7 +1779,6 @@
         if (parsed.missingPrefix.length === 0) return rawText;
         var out = String(rawText || '').replace(/\r\n/g, '\n');
 
-        // Replace name fields that do not yet start with 🛠
         out = out.replace(/^(\s*(?:-\s+)?name\s*:\s*)(.+)$/gm, function (full, prefix, valPart) {
           var clean = valPart.replace(/\s+#.*$/, '').trim();
           var comment = valPart.slice(clean.length);
@@ -1793,7 +1790,6 @@
           return prefix + yamlQuote(fixedName) + comment;
         });
 
-        // Also handle flow objects: { name: Foo, ... }
         out = out.replace(/(\bname\s*:\s*)("([^"\\]|\\.)*"|'([^'\\]|\\.)*'|[^,}]+)/g, function (full, prefix, valPart) {
           var rawName = stripQuotes(valPart);
           if (!rawName || hasHammerPrefix(rawName)) {
@@ -1818,7 +1814,6 @@
         generateAndRender();
       });
 
-      // ISP inputs
       els.ispName.addEventListener('input', function () { state.isp.name = this.value; generateAndRender(); });
       els.ispServer.addEventListener('input', function () { state.isp.server = this.value; generateAndRender(); });
       els.ispPort.addEventListener('input', function () { state.isp.port = this.value; generateAndRender(); });
@@ -1841,7 +1836,6 @@
         generateAndRender();
       });
 
-      // YAML Section Manipulation Helpers
       function findTopSection(lines, key) {
         var keyRe = new RegExp('^' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*:(?:\\s|$)');
         var anyTopRe = /^[A-Za-z0-9_-]+\s*:(?:\s|$)/;
@@ -1942,7 +1936,6 @@
           preserved.push(ln);
         }
 
-        // Trim trailing empty lines inside group block
         while (preserved.length > 0 && preserved[preserved.length - 1].trim() === '') {
           preserved.pop();
         }
@@ -1952,7 +1945,6 @@
           proxyLines.push(keyIndent + '  - ' + yamlQuote(name));
         });
 
-        // Insert proxies right after name/type lines for crisp readability
         var insertAt = Math.min(2, preserved.length);
         var updatedItem = preserved.slice(0, insertAt).concat(proxyLines, preserved.slice(insertAt));
         var resultLines = lines.slice(0, itemStart).concat(updatedItem, lines.slice(itemEnd));
@@ -2017,7 +2009,6 @@
 
         var yamlText = state.bundle.variants[state.genTier].yaml;
 
-        // 1. Validate & build proxy-providers
         var validProviders = [];
         var providerErrors = [];
         var seenProvNames = {};
@@ -2052,7 +2043,6 @@
           });
         });
 
-        // 2. Parse Self-Built Nodes
         var needSelf = state.genTier === 'selfhosted' || state.genTier === 'full_isp';
         var parsedSelf = needSelf ? parseSelfBuiltNodes(state.selfBuiltRaw) : { items: [], missingPrefix: [] };
 
@@ -2067,7 +2057,6 @@
           }
         }
 
-        // 3. Validate ISP SOCKS5
         var needIsp = state.genTier === 'full_isp';
         var ispReady = false;
         var ispName = (state.isp.name || '').trim() || '🏠 家宽-ISP';
@@ -2117,7 +2106,6 @@
           }
         }
 
-        // 4. Optional DoH validation
         var customDoh = state.customDoh;
         if (customDoh) {
           if (!customDoh.startsWith('https://') || !isValidHttpUrl(customDoh) || isPlaceholderText(customDoh)) {
@@ -2128,7 +2116,6 @@
           }
         }
 
-        // Build proxy-providers YAML block
         if (validProviders.length > 0) {
           var provLines = ['proxy-providers:'];
           var usedProvKeys = {};
@@ -2158,7 +2145,6 @@
           yamlText = upsertTopSection(yamlText, 'proxy-providers', provLines, ['proxy-groups', 'rule-providers', 'rules']);
         }
 
-        // Build proxies YAML block (Self-Built + ISP)
         var proxyLines = [];
         if (parsedSelf.items.length > 0 || ispReady) {
           proxyLines.push('proxies:');
@@ -2184,24 +2170,20 @@
           yamlText = upsertTopSection(yamlText, 'proxies', proxyLines, ['proxy-providers', 'proxy-groups', 'rule-providers', 'rules']);
         }
 
-        // Update 优先自建 explicit ordering (explicit self-built nodes FIRST, ⚡️ 自动选择 fallback last)
         if (needSelf && parsedSelf.items.length > 0) {
           var selfNames = parsedSelf.items.map(function (it) { return it.name; });
           selfNames.push('⚡️ 自动选择');
           yamlText = updateGroupProxies(yamlText, '优先自建', selfNames, { dropIncludeAll: true });
         }
 
-        // Update 🏠 家宽 to point explicitly at the generated ISP node
         if (needIsp && ispReady) {
           yamlText = updateGroupProxies(yamlText, '🏠 家宽', [ispName], { dropIncludeAll: true });
         }
 
-        // Toggle 农行防检测 rule
         if (!state.enableAbchina) {
           yamlText = removeRuleLine(yamlText, /^-\s*DOMAIN,msmp\.abchina\.com\.cn,REJECT$/);
         }
 
-        // Custom DoH injection
         if (customDoh && customDoh.startsWith('https://') && isValidHttpUrl(customDoh) && !isPlaceholderText(customDoh)) {
           yamlText = prependDnsNameserver(yamlText, customDoh);
         }
@@ -2237,8 +2219,6 @@
         });
 
         els.downloadYamlBtn.disabled = !result.canExport;
-        els.downloadYamlBtn.style.opacity = result.canExport ? '1' : '0.55';
-        els.downloadYamlBtn.style.cursor = result.canExport ? 'pointer' : 'not-allowed';
       }
 
       els.copyYamlBtn.addEventListener('click', function () {
@@ -2310,7 +2290,6 @@
           });
       }
 
-      // Initialize UI
       syncThemeButton();
       renderImportSection();
       updateTierVisibility();
