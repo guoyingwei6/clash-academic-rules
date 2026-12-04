@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Clash Academic Rules · 学术直连与 AI 增强分流工作台</title>
+  <title>Clash Academic Rules · 科研直连与 AI 分流工作台</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A7A5A' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L3 7v10l9 5 9-5V7l-9-5z'/%3E%3Cpath d='M12 22V12'/%3E%3Cpath d='M21 7l-9 5-9-5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,13 +27,13 @@
       --font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      /* Strict 3-size body scale below hero/brand */
-      --text-h2: 1.5rem;
+      /* 3-size body scale below hero/brand */
+      --text-h2: 1.375rem;
       --text-body: 0.9375rem;
       --text-sm: 0.8125rem;
 
-      --radius: 10px;
-      --radius-sm: 7px;
+      --radius: 12px;
+      --radius-sm: 8px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -42,41 +42,38 @@
       --bg: #FAFBF9;
       --surface-subtle: #F1F4F2;
       --surface-hover: #E7ECE9;
-      --header-bg: rgba(250, 251, 249, 0.84);
+      --header-bg: rgba(250, 251, 249, 0.86);
+      --hero-wash: radial-gradient(70% 100% at 50% 0%, rgba(10, 122, 90, 0.06) 0%, rgba(10, 122, 90, 0) 100%);
       --border: rgba(11, 19, 21, 0.11);
-      --border-strong: rgba(11, 19, 21, 0.24);
+      --border-strong: rgba(11, 19, 21, 0.22);
 
       --text: #0B1315;
-      --text-secondary: #324043;
-      --text-muted: #526165;
+      --text-secondary: #344245;
+      --text-muted: #556468;
 
       --accent: #0A7A5A;
       --accent-hover: #086147;
       --accent-ink: #FFFFFF;
       --accent-soft: rgba(10, 122, 90, 0.08);
-      --accent-border: rgba(10, 122, 90, 0.36);
 
       --ok: #0A7A5A;
-      --ok-soft: rgba(10, 122, 90, 0.08);
       --warn: #B45309;
       --warn-soft: rgba(180, 83, 9, 0.08);
-      --warn-border: rgba(180, 83, 9, 0.32);
       --err: #BE123C;
-      --err-soft: rgba(190, 18, 60, 0.08);
 
       --code-bg: #111817;
       --code-border: rgba(11, 19, 21, 0.14);
       --code-text: #E6EFEA;
-      --code-muted: #8FA39B;
     }
 
     [data-theme="dark"] {
       --bg: #0A0F0E;
       --surface-subtle: #111917;
       --surface-hover: #182320;
-      --header-bg: rgba(10, 15, 14, 0.84);
-      --border: rgba(236, 244, 241, 0.11);
-      --border-strong: rgba(236, 244, 241, 0.24);
+      --header-bg: rgba(10, 15, 14, 0.86);
+      --hero-wash: radial-gradient(70% 100% at 50% 0%, rgba(45, 212, 160, 0.07) 0%, rgba(45, 212, 160, 0) 100%);
+      --border: rgba(236, 244, 241, 0.10);
+      --border-strong: rgba(236, 244, 241, 0.22);
 
       --text: #F2F6F4;
       --text-secondary: #CBD6D2;
@@ -86,20 +83,15 @@
       --accent-hover: #4BE2B3;
       --accent-ink: #052219;
       --accent-soft: rgba(45, 212, 160, 0.10);
-      --accent-border: rgba(45, 212, 160, 0.38);
 
       --ok: #2DD4A0;
-      --ok-soft: rgba(45, 212, 160, 0.10);
       --warn: #FBBF24;
       --warn-soft: rgba(251, 191, 36, 0.10);
-      --warn-border: rgba(251, 191, 36, 0.32);
       --err: #FB7185;
-      --err-soft: rgba(251, 113, 133, 0.10);
 
       --code-bg: #060908;
       --code-border: rgba(236, 244, 241, 0.12);
       --code-text: #DDEAE4;
-      --code-muted: #7B8E87;
     }
 
     *,
@@ -116,6 +108,9 @@
     body {
       margin: 0;
       background-color: var(--bg);
+      background-image: var(--hero-wash);
+      background-repeat: no-repeat;
+      background-size: 100% 420px;
       color: var(--text);
       font-family: var(--font-sans);
       font-size: var(--text-body);
@@ -136,14 +131,21 @@
       font-family: inherit;
     }
 
-    .container {
+    .wrap-narrow {
       width: 100%;
-      max-width: 1200px;
+      max-width: 760px;
       margin: 0 auto;
-      padding-inline: clamp(20px, 4vw, 48px);
+      padding-inline: clamp(20px, 4vw, 32px);
     }
 
-    /* Sticky single-line borderless header with clean scroll separation */
+    .wrap-wide {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-inline: clamp(20px, 4vw, 40px);
+    }
+
+    /* Sticky Borderless Header */
     .topbar {
       position: sticky;
       top: 0;
@@ -159,18 +161,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       font-size: 1.0625rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--text);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -180,13 +181,20 @@
       flex-shrink: 0;
     }
 
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
     }
 
-    .nav-links a {
+    .nav-links a,
+    .mobile-gh-link {
       text-decoration: none;
       font-size: var(--text-sm);
       font-weight: 500;
@@ -195,30 +203,19 @@
       transition: color 160ms var(--ease-out);
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .mobile-gh-link:hover {
       color: var(--text);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
     }
 
     .mobile-gh-link {
       display: none;
-      text-decoration: none;
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--text-muted);
     }
 
     .theme-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      height: 34px;
+      height: 32px;
       padding: 0 12px;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -236,166 +233,154 @@
       border-color: var(--border-strong);
     }
 
-    /* Editorial Masthead opening straight into workspace */
+    /* Calm Centered Masthead */
     .masthead {
-      padding-top: clamp(32px, 5vw, 56px);
+      text-align: center;
+      padding-top: clamp(36px, 6vw, 60px);
       padding-bottom: 32px;
-      border-bottom: 1px solid var(--border);
     }
 
     .masthead h1 {
       margin: 0 0 14px;
-      font-size: clamp(2rem, 4.1vw, 3.125rem);
+      font-size: clamp(1.95rem, 4.2vw, 2.85rem);
       font-weight: 700;
-      line-height: 1.14;
+      line-height: 1.15;
       letter-spacing: -0.03em;
-      max-width: 24ch;
     }
 
     .masthead p {
-      margin: 0;
+      margin: 0 auto;
+      max-width: 46ch;
       font-size: var(--text-body);
       color: var(--text-secondary);
-      max-width: 62ch;
     }
 
-    /* Shared Section Structure */
-    .section {
-      padding-block: clamp(36px, 5vw, 56px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-head {
+    /* Unified 2-Tab Switcher */
+    .mode-switch-wrap {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px 24px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: var(--radius);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .mode-tab {
+      min-height: 38px;
+      padding: 0 22px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .mode-tab[aria-selected="true"] {
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+    }
+
+    .mode-tab:hover:not([aria-selected="true"]) {
+      color: var(--text);
+    }
+
+    /* Workspace Panels */
+    .workspace {
+      padding-bottom: clamp(48px, 6vw, 72px);
+    }
+
+    .field-block {
       margin-bottom: 28px;
     }
 
-    .section-head h2 {
-      margin: 0;
-      font-size: var(--text-h2);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-
-    .section-meta {
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-    }
-
-    /* Section 1: Asymmetric Import Workspace */
-    .import-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: clamp(28px, 4vw, 52px);
-      align-items: start;
-    }
-
-    .import-left,
-    .import-right {
-      min-width: 0;
-    }
-
-    .control-label {
+    .block-title {
       display: block;
-      margin-bottom: 8px;
+      margin: 0 0 10px;
       font-size: var(--text-sm);
       font-weight: 600;
       color: var(--text-muted);
     }
 
-    /* Connected Segmented Control (non-button selector) */
-    .segmented {
-      display: inline-flex;
-      flex-wrap: wrap;
-      max-width: 100%;
-      padding: 3px;
-      border-radius: var(--radius);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      gap: 2px;
+    /* 3 Spacious Tier Radio Cards */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .segmented label {
+    .tier-card {
       position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
       cursor: pointer;
+      min-width: 0;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
     }
 
-    .segmented input {
+    .tier-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .tier-card.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .tier-card input {
       position: absolute;
       opacity: 0;
       width: 1px;
       height: 1px;
-      pointer-events: none;
     }
 
-    .segmented span {
-      display: inline-block;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
-    }
-
-    .segmented input:checked + span {
-      background: var(--bg);
-      color: var(--text);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    .segmented input:focus-visible + span {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
-    }
-
-    .variant-summary {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    .variant-title {
-      display: block;
-      margin-bottom: 6px;
+    .tier-name {
       font-size: var(--text-body);
       font-weight: 700;
       color: var(--text);
     }
 
-    .variant-desc {
-      margin: 0 0 8px;
-      font-size: var(--text-body);
-      color: var(--text-secondary);
-      max-width: 58ch;
-    }
-
-    .variant-req {
-      display: block;
+    .tier-desc {
       font-size: var(--text-sm);
       color: var(--text-muted);
+      line-height: 1.45;
     }
 
-    /* Single Primary CTA + Inline Links (Zero Button Wall) */
-    .cta-row {
-      margin-top: 24px;
+    /* Primary Import Action Bar */
+    .import-action-panel {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 16px 22px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 42px;
-      padding: 0 20px;
+      min-height: 44px;
+      padding: 0 24px;
       border: none;
       border-radius: var(--radius-sm);
       background: var(--accent);
@@ -404,6 +389,7 @@
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
+      white-space: nowrap;
       transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
     }
 
@@ -416,90 +402,36 @@
     }
 
     .btn-primary:disabled {
-      opacity: 0.5;
+      opacity: 0.48;
       cursor: not-allowed;
       transform: none;
     }
 
-    .link-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 0;
-      border: none;
-      border-bottom: 1px solid var(--border-strong);
-      background: transparent;
-      color: var(--text);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
-    }
-
-    .link-inline:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Right Import Surface */
-    .surface-box {
-      padding: 22px;
-      border-radius: var(--radius);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-    }
-
-    .surface-head {
+    .copy-strip {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .url-list {
-      border-top: 1px solid var(--border);
-    }
-
-    .url-item {
-      padding-block: 14px;
-      border-bottom: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 6px 14px;
-      align-items: center;
-    }
-
-    .url-item-meta {
+      gap: 10px;
       min-width: 0;
+      flex: 1 1 260px;
+      justify-content: flex-end;
     }
 
-    .url-label {
-      display: block;
-      margin-bottom: 3px;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .url-value {
-      display: block;
+    .url-chip-text {
       font-family: var(--font-mono);
       font-size: var(--text-sm);
-      color: var(--text);
-      overflow-wrap: anywhere;
-      word-break: break-all;
-      line-height: 1.45;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
     }
 
     .btn-quiet {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 32px;
-      padding: 0 12px;
+      height: 36px;
+      padding: 0 14px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       background: var(--bg);
@@ -521,12 +453,161 @@
       color: var(--err);
     }
 
-    /* Callouts (clean left border, no heavy enclosure) */
+    .link-inline {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 0;
+      border: none;
+      border-bottom: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .link-inline:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .plain-note {
+      margin: 14px 0 0;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Native Progressive Disclosure (<details>) */
+    .disclosure {
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .disclosure summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 2px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .disclosure summary::after {
+      content: '+';
+      font-size: 1.125rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .disclosure[open] summary::after {
+      content: '−';
+    }
+
+    .disclosure summary:hover {
+      color: var(--text);
+    }
+
+    .disclosure-body {
+      padding: 4px 2px 20px;
+    }
+
+    /* Source Segmented & Full URL List inside Disclosure */
+    .disclosure-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .segmented-sm {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .segmented-sm label {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .segmented-sm input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .segmented-sm span {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .segmented-sm input:checked + span {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .url-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .url-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 14px;
+      align-items: center;
+    }
+
+    .url-item-meta {
+      min-width: 0;
+    }
+
+    .url-label {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .url-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--text);
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+
+    /* Tab 2: Generator Form */
     .callout {
-      margin-top: 16px;
+      margin-top: 14px;
       padding: 10px 14px;
-      border-left: 3px solid var(--accent);
-      background: var(--accent-soft);
+      border-left: 3px solid var(--border-strong);
+      background: var(--surface-subtle);
       font-size: var(--text-sm);
       color: var(--text-secondary);
       line-height: 1.55;
@@ -539,118 +620,25 @@
       color: var(--text);
     }
 
-    /* Section 2: Split-Pane Local Browser Config Generator */
-    .generator-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: clamp(28px, 4vw, 52px);
-      align-items: start;
-    }
-
-    .generator-form,
-    .generator-output {
-      min-width: 0;
-    }
-
-    .generator-output {
-      position: sticky;
-      top: 84px;
-    }
-
-    .step-block {
-      padding-block: 24px;
+    .form-section {
+      padding-top: 24px;
+      margin-top: 24px;
       border-top: 1px solid var(--border);
     }
 
-    .step-block:first-child {
-      padding-top: 0;
-      border-top: none;
-    }
-
-    .step-title {
-      margin: 0 0 6px;
-      font-size: var(--text-body);
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .step-desc {
-      margin: 0 0 18px;
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      max-width: 60ch;
-    }
-
-    /* Tier Options (single clean interactive border layer) */
-    .tier-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .tier-option {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg);
-      cursor: pointer;
-      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
-    }
-
-    .tier-option:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-subtle);
-    }
-
-    .tier-option.is-selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .tier-option input {
-      position: absolute;
-      opacity: 0;
-      width: 1px;
-      height: 1px;
-    }
-
-    .tier-name {
-      font-size: var(--text-sm);
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .tier-desc {
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    /* Form Controls */
-    .form-group {
-      margin-bottom: 22px;
-    }
-
-    .form-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .group-header {
+    .section-row-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .group-label {
-      font-size: var(--text-sm);
-      font-weight: 600;
+    .section-row-title {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 700;
       color: var(--text);
     }
 
@@ -662,7 +650,7 @@
 
     .provider-row {
       display: grid;
-      grid-template-columns: 108px minmax(0, 1fr) auto;
+      grid-template-columns: 112px minmax(0, 1fr) auto;
       gap: 8px;
       align-items: start;
       padding: 12px;
@@ -677,8 +665,8 @@
 
     .provider-ua-wrap {
       grid-column: 1 / -1;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 6px;
     }
 
@@ -697,12 +685,12 @@
 
     .input,
     .select {
-      height: 36px;
-      padding: 0 10px;
+      height: 38px;
+      padding: 0 11px;
     }
 
     .textarea {
-      min-height: 136px;
+      min-height: 132px;
       padding: 12px;
       font-family: var(--font-mono);
       line-height: 1.5;
@@ -714,13 +702,6 @@
     .textarea:focus {
       outline: none;
       border-color: var(--accent);
-    }
-
-    .field-hint {
-      margin: 8px 0 0;
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-      line-height: 1.5;
     }
 
     .isp-grid {
@@ -749,21 +730,15 @@
 
     .pw-toggle {
       flex-shrink: 0;
-      height: 36px;
-      padding: 0 10px;
+      height: 38px;
+      padding: 0 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
+      background: var(--bg);
       color: var(--text-secondary);
       font-size: var(--text-sm);
       font-weight: 600;
       cursor: pointer;
-    }
-
-    .prefs-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
     }
 
     .toggle-row {
@@ -775,6 +750,7 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       cursor: pointer;
+      margin-bottom: 14px;
     }
 
     .toggle-row input {
@@ -796,11 +772,11 @@
       display: block;
       font-size: var(--text-sm);
       color: var(--text-muted);
-      line-height: 1.45;
     }
 
-    /* Live Output Console (Sticky Right Pane) */
-    .output-shell {
+    /* Calm Export Bar */
+    .export-box {
+      margin-top: 24px;
       padding: 20px;
       border-radius: var(--radius);
       background: var(--surface-subtle);
@@ -813,7 +789,7 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .check-item {
@@ -821,35 +797,38 @@
       align-items: baseline;
       gap: 8px;
       font-size: var(--text-sm);
-      line-height: 1.45;
       color: var(--text-secondary);
     }
 
     .check-dot {
       display: inline-flex;
-      align-items: center;
+      width: 14px;
       justify-content: center;
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
       font-weight: 700;
-      font-size: var(--text-sm);
+      flex-shrink: 0;
     }
 
+    .check-item.is-idle { color: var(--text-muted); }
     .check-item.is-ok .check-dot { color: var(--ok); }
     .check-item.is-warn .check-dot { color: var(--warn); }
-    .check-item.is-err .check-dot { color: var(--err); }
     .check-item.is-err { color: var(--err); font-weight: 600; }
+    .check-item.is-err .check-dot { color: var(--err); }
 
-    .preview-toolbar {
+    .export-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px 16px;
       padding-top: 14px;
-      margin-bottom: 12px;
       border-top: 1px solid var(--border);
+    }
+
+    .export-buttons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .preview-stats {
@@ -857,19 +836,11 @@
       color: var(--text-muted);
     }
 
-    .preview-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     .yaml-pre {
       margin: 0;
       width: 100%;
       max-width: 100%;
-      height: 440px;
-      max-height: 62vh;
+      height: 360px;
       overflow: auto;
       padding: 16px;
       border-radius: var(--radius-sm);
@@ -883,8 +854,35 @@
       tab-size: 2;
     }
 
-    /* Section 3: Panorama Diagram + Editorial Verification List */
+    /* Section 2: Panorama Routing Diagram & 3-Step Verification */
+    .arch-section {
+      padding-block: clamp(44px, 6vw, 72px);
+      border-top: 1px solid var(--border);
+    }
+
+    .arch-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin-bottom: 24px;
+    }
+
+    .arch-head h2 {
+      margin: 0;
+      font-size: var(--text-h2);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .arch-sub {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
     .diagram-frame {
+      margin: 0;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
@@ -912,7 +910,7 @@
       color: var(--text-muted);
     }
 
-    .checklist-grid {
+    .verify-grid {
       margin-top: 32px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -920,16 +918,15 @@
     }
 
     .verify-col {
-      padding-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--border-strong);
       min-width: 0;
     }
 
     .verify-col h3 {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-size: var(--text-body);
       font-weight: 700;
-      color: var(--text);
     }
 
     .verify-col p {
@@ -940,6 +937,7 @@
     }
 
     .footer {
+      border-top: 1px solid var(--border);
       padding-block: 28px 40px;
       display: flex;
       align-items: center;
@@ -968,24 +966,7 @@
       gap: 8px 12px;
     }
 
-    /* Responsive Rules */
-    @media (max-width: 980px) {
-      .import-grid,
-      .generator-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .generator-output {
-        position: static;
-      }
-
-      .tier-grid,
-      .checklist-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    @media (max-width: 760px) {
+    @media (max-width: 720px) {
       .nav-links {
         display: none;
       }
@@ -994,25 +975,27 @@
         display: inline-block;
       }
 
-      .provider-row,
-      .isp-grid {
+      .tier-grid,
+      .isp-grid,
+      .verify-grid,
+      .provider-row {
         grid-template-columns: minmax(0, 1fr);
       }
 
-      .segmented {
-        display: flex;
+      .import-action-panel {
+        align-items: stretch;
+      }
+
+      .btn-primary {
         width: 100%;
       }
 
-      .segmented label {
-        flex: 1 1 auto;
-        min-width: 0;
+      .copy-strip {
+        justify-content: space-between;
       }
 
-      .segmented span {
-        display: block;
-        text-align: center;
-        padding: 7px 8px;
+      .export-buttons {
+        width: 100%;
       }
     }
 
@@ -1028,7 +1011,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="container topbar-inner">
+    <div class="wrap-wide topbar-inner">
       <a class="brand" href="#top">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"></path>
@@ -1038,14 +1021,12 @@
         <span>Clash Academic Rules</span>
       </a>
 
-      <nav class="nav-links" aria-label="页面导航">
-        <a href="#import">一键导入</a>
-        <a href="#generator">配置生成器</a>
-        <a href="#verify">分流架构</a>
-        <a href="https://github.com/guoyingwei6/clash-academic-rules" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
-
-      <div class="topbar-actions">
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="页面导航">
+          <a href="#workspace">使用规则</a>
+          <a href="#architecture">分流全景</a>
+          <a href="https://github.com/guoyingwei6/clash-academic-rules" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
         <a class="mobile-gh-link" href="https://github.com/guoyingwei6/clash-academic-rules" target="_blank" rel="noopener noreferrer">GitHub</a>
         <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换浅色或深色主题">
           <span id="theme-toggle-text">深色模式</span>
@@ -1054,59 +1035,60 @@
     </div>
   </header>
 
-  <main id="top" class="container">
-    <section class="masthead">
-      <h1>学术直连与 AI 增强的 Clash 规则工作台</h1>
-      <p>保留校园网与科研文献数据库直连权限，分层调度 AI 与海外常见服务，支持一键导入纯规则方案或在浏览器本地合并个人节点导出。</p>
+  <main id="top">
+    <section class="wrap-narrow masthead">
+      <h1>科研直连，AI 分流的 Clash 规则</h1>
+      <p>学术期刊走校园网直连，AI 与海外服务自动分流，所有配置只在本地浏览器处理。</p>
     </section>
 
-    <!-- Section 1: Opening Import Workspace -->
-    <section id="import" class="section">
-      <div class="section-head">
-        <h2>一键导入与订阅地址</h2>
-        <span class="section-meta" id="bundle-date-meta">规则构建日期：读取中...</span>
+    <section id="workspace" class="wrap-narrow workspace">
+      <div class="mode-switch-wrap">
+        <div class="mode-tabs" role="tablist" aria-label="使用方式">
+          <button type="button" class="mode-tab" id="tab-import" role="tab" aria-selected="true" aria-controls="panel-import">直接导入规则</button>
+          <button type="button" class="mode-tab" id="tab-generate" role="tab" aria-selected="false" aria-controls="panel-generate">合成完整配置</button>
+        </div>
       </div>
 
-      <div class="import-grid">
-        <div class="import-left">
-          <span class="control-label">选择规则架构版本</span>
-          <div class="segmented" role="radiogroup" aria-label="选择规则版本">
-            <label>
-              <input type="radio" name="import-variant" value="universal" checked>
-              <span>通用标准版</span>
-            </label>
-            <label>
-              <input type="radio" name="import-variant" value="selfhosted">
-              <span>双层进阶版</span>
-            </label>
-            <label>
-              <input type="radio" name="import-variant" value="full_isp">
-              <span>完整三层版</span>
-            </label>
-          </div>
+      <!-- Shared Tier Picker -->
+      <div class="field-block">
+        <span class="block-title">选你的节点情况（两个模式通用）</span>
+        <div class="tier-grid" id="tier-grid" role="radiogroup" aria-label="选择规则档位">
+          <label class="tier-card is-selected" data-tier="universal">
+            <input type="radio" name="rule-tier" value="universal" checked>
+            <span class="tier-name">仅有机场</span>
+            <span class="tier-desc">只用机场订阅，开箱即用</span>
+          </label>
+          <label class="tier-card" data-tier="selfhosted">
+            <input type="radio" name="rule-tier" value="selfhosted">
+            <span class="tier-name">机场 + 自建</span>
+            <span class="tier-desc">优先走自建 VPS，不可用切机场</span>
+          </label>
+          <label class="tier-card" data-tier="full_isp">
+            <input type="radio" name="rule-tier" value="full_isp">
+            <span class="tier-name">机场 + 自建 + 家宽</span>
+            <span class="tier-desc">AI 专走家宽落地，降低风控</span>
+          </label>
+        </div>
+      </div>
 
-          <div class="variant-summary" id="import-variant-brief">
-            <strong class="variant-title" id="import-variant-title">通用标准版（仅机场）</strong>
-            <p class="variant-desc" id="import-variant-desc">默认主推。不含自建与家宽分组，所有代理流量安全走机场自动测速与 6 大地区分组。</p>
-            <span class="variant-req" id="import-variant-req">需要准备：仅需 1 个及以上机场订阅，无空策略组直连风险。</span>
-          </div>
-
-          <div class="cta-row">
-            <a class="btn-primary" id="clash-deeplink" href="#">一键导入 Clash</a>
-            <a class="link-inline" id="hako-deeplink" href="#">Clash.app / Hako 导入 (hako://)</a>
-            <button type="button" class="link-inline" id="sync-to-generator">用此版本在下方生成完整 YAML</button>
-          </div>
-
-          <div class="callout">
-            <strong>客户端适配说明：</strong>一键导入的是纯规则方案。Clash.app（Hako）用户选为「规则方案」搭配自己的节点源即可自动同步更新；Clash Verge Rev、Mihomo Party 或 FlClash 用户建议直接在下方合成完整 YAML 后导入。
+      <!-- Panel 1: Direct Import Rules -->
+      <div id="panel-import" role="tabpanel" aria-labelledby="tab-import">
+        <div class="import-action-panel">
+          <a class="btn-primary" id="clash-deeplink" href="#">一键导入 Clash</a>
+          <div class="copy-strip">
+            <span class="url-chip-text" id="primary-file-name">dist/clash-rules-universal.yaml</span>
+            <button type="button" class="btn-quiet" id="copy-primary-url-btn">复制规则链接</button>
           </div>
         </div>
 
-        <div class="import-right">
-          <div class="surface-box">
-            <div class="surface-head">
-              <span class="control-label" style="margin:0;">直链拉取源</span>
-              <div class="segmented" role="radiogroup" aria-label="选择导入链来源">
+        <p class="plain-note">导入的是纯规则（不含节点）；Clash.app 搭配节点源即可自动更新，Clash Verge 等其他客户端请切到上方「合成完整配置」。</p>
+
+        <details class="disclosure">
+          <summary>更多导入选项：Clash.app (hako://) 与完整直链地址</summary>
+          <div class="disclosure-body">
+            <div class="disclosure-row">
+              <a class="link-inline" id="hako-deeplink" href="#">使用 Clash.app / Hako 专用协议导入 (hako://)</a>
+              <div class="segmented-sm" role="radiogroup" aria-label="选择拉取源">
                 <label>
                   <input type="radio" name="import-source" value="pages" checked>
                   <span>GitHub Pages</span>
@@ -1126,7 +1108,7 @@
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="pages-url-text">复制</button>
               </div>
-              <div class="url-item" style="border-bottom:none;padding-bottom:2px;">
+              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
                 <div class="url-item-meta">
                   <span class="url-label">GitHub Raw</span>
                   <span class="url-value" id="raw-url-text"></span>
@@ -1134,191 +1116,158 @@
                 <button type="button" class="btn-quiet" data-copy-target="raw-url-text">复制</button>
               </div>
             </div>
+
+            <p class="plain-note" id="bundle-date-meta">规则构建日期：读取中...</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Split-Pane Local Browser Config Generator -->
-    <section id="generator" class="section">
-      <div class="section-head">
-        <h2>本地浏览器配置生成器</h2>
-        <span class="section-meta">所有订阅链接与节点密钥仅在浏览器内存中合成，不上传任何服务器</span>
+        </details>
       </div>
 
-      <div id="bundle-error-banner" class="callout callout-warn hidden" style="margin-top:0;margin-bottom:22px;">
-        <strong>未能自动加载 ./dist/rules-bundle.json：</strong><span id="bundle-error-detail">如果通过 file:// 协议直接打开页面，浏览器会阻止跨文件读取 JSON。</span>
-        <div class="inline-actions">
-          <span>请在仓库根目录运行 <code>python3 -m http.server 8765</code> 后访问，或者：</span>
-          <label class="btn-quiet" for="manual-bundle-input" style="cursor:pointer;">手动加载 dist/rules-bundle.json</label>
-          <input type="file" id="manual-bundle-input" class="file-input-hidden" accept=".json,application/json">
-        </div>
-      </div>
-
-      <div class="generator-grid">
-        <!-- Left Form Pane -->
-        <div class="generator-form">
-          <div class="step-block">
-            <h3 class="step-title">1. 选择规则架构档位</h3>
-            <p class="step-desc">根据手中实际节点选择对应模板，避免策略组为空时 Mihomo 静默回退 DIRECT 直连。</p>
-
-            <div class="tier-grid" id="tier-grid">
-              <label class="tier-option is-selected" data-tier="universal">
-                <input type="radio" name="gen-tier" value="universal" checked>
-                <span class="tier-name">仅机场通用版</span>
-                <span class="tier-desc">移除自建与家宽分组，仅机场订阅即可开箱使用。</span>
-              </label>
-              <label class="tier-option" data-tier="selfhosted">
-                <input type="radio" name="gen-tier" value="selfhosted">
-                <span class="tier-name">机场 + 自建双层版</span>
-                <span class="tier-desc">启用「优先自建」fallback 组，自建为主、机场兜底。</span>
-              </label>
-              <label class="tier-option" data-tier="full_isp">
-                <input type="radio" name="gen-tier" value="full_isp">
-                <span class="tier-name">完整三层家宽版</span>
-                <span class="tier-desc">AI 默认走「🏠 家宽」经「🚇 家宽中转」链式出口。</span>
-              </label>
-            </div>
-
-            <div id="tier-warning-banner" class="callout"></div>
-          </div>
-
-          <div class="step-block">
-            <h3 class="step-title">2. 填写机场订阅与节点</h3>
-            <p class="step-desc">生成器会自动处理 YAML 引号转义、节点前缀隔离以及「优先自建」顺序调整。</p>
-
-            <div class="form-group">
-              <div class="group-header">
-                <span class="group-label">机场订阅来源（proxy-providers）</span>
-                <button type="button" class="btn-quiet" id="add-provider-btn">+ 添加机场订阅</button>
-              </div>
-              <div class="provider-list" id="provider-list"></div>
-              <p class="field-hint">自动配置 additional-prefix 节点前缀隔离与 gstatic generate_204 健康检查。</p>
-            </div>
-
-            <div class="form-group hidden" id="selfbuilt-section">
-              <div class="group-header">
-                <label class="group-label" for="selfbuilt-textarea">自建节点（Clash proxies 片段）</label>
-                <button type="button" class="btn-quiet hidden" id="fix-prefix-btn">自动补全「🛠 」前缀</button>
-              </div>
-              <textarea
-                id="selfbuilt-textarea"
-                class="textarea"
-                spellcheck="false"
-                placeholder="- name: 🛠 自建-TUIC&#10;  type: tuic&#10;  server: vps.example.com&#10;  port: 443&#10;  uuid: your-uuid&#10;  password: your-password"></textarea>
-              <p class="field-hint" id="selfbuilt-status">支持多行 YAML 列表或单行 { name: ... } 写法；生成时会将显式自建节点名置顶放入「优先自建」，末尾保留「⚡️ 自动选择」兜底。</p>
-            </div>
-
-            <div class="form-group hidden" id="isp-section">
-              <div class="group-header">
-                <span class="group-label">家宽 SOCKS5 落地（自动注入 dialer-proxy: "🚇 家宽中转"）</span>
-              </div>
-              <div class="isp-grid">
-                <div class="field-col">
-                  <label for="isp-name">节点名称（需以 🏠 开头）</label>
-                  <input type="text" id="isp-name" class="input" value="🏠 家宽-ISP">
-                </div>
-                <div class="field-col">
-                  <label for="isp-server">服务器地址 (server)</label>
-                  <input type="text" id="isp-server" class="input" placeholder="isp.example.com">
-                </div>
-                <div class="field-col">
-                  <label for="isp-port">端口 (port)</label>
-                  <input type="number" id="isp-port" class="input" value="1080" min="1" max="65535">
-                </div>
-                <div class="field-col">
-                  <label for="isp-user">用户名 (username)</label>
-                  <input type="text" id="isp-user" class="input" autocomplete="off">
-                </div>
-                <div class="field-col" style="grid-column: 1 / -1;">
-                  <label for="isp-pass">密码 (password)</label>
-                  <div class="pw-wrap">
-                    <input type="password" id="isp-pass" class="input" autocomplete="off">
-                    <button type="button" class="pw-toggle" id="isp-pass-toggle">显示</button>
-                  </div>
-                </div>
-              </div>
-              <p class="field-hint">所有敏感凭据仅保留在当前浏览器标签页内存中，关闭页面即销毁。</p>
-            </div>
-
-            <div class="form-group">
-              <div class="group-header">
-                <span class="group-label">可选规则与 DNS 偏好</span>
-              </div>
-              <div class="prefs-grid">
-                <label class="toggle-row" for="toggle-abchina">
-                  <input type="checkbox" id="toggle-abchina" checked>
-                  <span>
-                    <span class="toggle-title">启用农行防代理检测拦截</span>
-                    <span class="toggle-sub">保留 msmp.abchina.com.cn 到 REJECT，避免掌上银行触发代理环境提示</span>
-                  </span>
-                </label>
-
-                <div class="field-col">
-                  <label for="custom-doh-input">自定义加密 DoH 地址（可选）</label>
-                  <input type="url" id="custom-doh-input" class="input" placeholder="留空使用内置公共 DoH，例如 https://dns.example.com/dns-query">
-                  <span class="field-hint">填写合法 https:// 地址后，将优先插入代理 DNS nameserver 列表首位。</span>
-                </div>
-              </div>
-            </div>
+      <!-- Panel 2: Local Complete YAML Generator -->
+      <div id="panel-generate" role="tabpanel" aria-labelledby="tab-generate" class="hidden">
+        <div id="bundle-error-banner" class="callout callout-warn hidden" style="margin-top:0;margin-bottom:20px;">
+          <strong>未能自动加载 ./dist/rules-bundle.json：</strong><span id="bundle-error-detail">如果直接双击本地 HTML 文件打开，浏览器会拦截本地文件读取。</span>
+          <div class="inline-actions">
+            <span>请在仓库目录运行 <code>python3 -m http.server 8765</code> 后访问，或者：</span>
+            <label class="btn-quiet" for="manual-bundle-input" style="cursor:pointer;">手动加载 dist/rules-bundle.json</label>
+            <input type="file" id="manual-bundle-input" class="file-input-hidden" accept=".json,application/json">
           </div>
         </div>
 
-        <!-- Right Sticky Preview & Validation Pane -->
-        <div class="generator-output">
-          <div class="output-shell">
-            <h3 class="step-title" style="margin-bottom:14px;">3. 实时校验与导出 YAML</h3>
-            <ul class="checks-list" id="validation-checks"></ul>
+        <div id="tier-warning-banner" class="callout" style="margin-top:0;"></div>
 
-            <div class="preview-toolbar">
-              <span class="preview-stats" id="preview-stats">尚未生成配置预览</span>
-              <div class="preview-actions">
-                <button type="button" class="btn-quiet" id="copy-yaml-btn">复制 YAML</button>
-                <button type="button" class="btn-primary" id="download-yaml-btn" style="min-height:36px;padding:0 16px;font-size:var(--text-sm);">下载 clash-custom.yaml</button>
+        <!-- Airport Subscriptions -->
+        <div class="form-section">
+          <div class="section-row-head">
+            <h3 class="section-row-title">填写机场订阅链接</h3>
+            <button type="button" class="btn-quiet" id="add-provider-btn">+ 添加订阅</button>
+          </div>
+          <div class="provider-list" id="provider-list"></div>
+          <p class="plain-note">所有链接和节点只在本机浏览器内存中合并，不会上传任何服务器。</p>
+        </div>
+
+        <!-- Optional Self-Built Nodes (Tier 2 & 3) -->
+        <div class="form-section hidden" id="selfbuilt-section">
+          <div class="section-row-head">
+            <label class="section-row-title" for="selfbuilt-textarea">粘贴自建节点（YAML 片段）</label>
+            <button type="button" class="btn-quiet hidden" id="fix-prefix-btn">自动补全「🛠 」前缀</button>
+          </div>
+          <textarea
+            id="selfbuilt-textarea"
+            class="textarea"
+            spellcheck="false"
+            placeholder="- name: 🛠 自建-TUIC&#10;  type: tuic&#10;  server: vps.example.com&#10;  port: 443&#10;  uuid: your-uuid&#10;  password: your-password"></textarea>
+          <p class="plain-note" id="selfbuilt-status">自建节点名称需以「🛠 」开头，生成器会自动把你的自建节点排在「⚡️ 自动选择」之前。</p>
+        </div>
+
+        <!-- Optional Residential ISP SOCKS5 (Tier 3) -->
+        <div class="form-section hidden" id="isp-section">
+          <div class="section-row-head">
+            <h3 class="section-row-title">填写家宽 SOCKS5 落地节点</h3>
+          </div>
+          <div class="isp-grid">
+            <div class="field-col">
+              <label for="isp-name">节点名称（需以 🏠 开头）</label>
+              <input type="text" id="isp-name" class="input" value="🏠 家宽-ISP">
+            </div>
+            <div class="field-col">
+              <label for="isp-server">服务器地址</label>
+              <input type="text" id="isp-server" class="input" placeholder="isp.example.com">
+            </div>
+            <div class="field-col">
+              <label for="isp-port">端口</label>
+              <input type="number" id="isp-port" class="input" value="1080" min="1" max="65535">
+            </div>
+            <div class="field-col">
+              <label for="isp-user">用户名</label>
+              <input type="text" id="isp-user" class="input" autocomplete="off">
+            </div>
+            <div class="field-col" style="grid-column: 1 / -1;">
+              <label for="isp-pass">密码</label>
+              <div class="pw-wrap">
+                <input type="password" id="isp-pass" class="input" autocomplete="off">
+                <button type="button" class="pw-toggle" id="isp-pass-toggle">显示</button>
               </div>
             </div>
+          </div>
+          <p class="plain-note">导出时会自动注入 dialer-proxy: "🚇 家宽中转" 形成链式出站。</p>
+        </div>
 
+        <!-- Collapsible Advanced Options -->
+        <details class="disclosure">
+          <summary>高级选项：农行防检测与自定义 DoH</summary>
+          <div class="disclosure-body">
+            <label class="toggle-row" for="toggle-abchina">
+              <input type="checkbox" id="toggle-abchina" checked>
+              <span>
+                <span class="toggle-title">启用农行防代理检测拦截</span>
+                <span class="toggle-sub">保留 msmp.abchina.com.cn 到 REJECT，避免掌上银行触发代理提示</span>
+              </span>
+            </label>
+
+            <div class="field-col">
+              <label for="custom-doh-input">自定义加密 DoH 地址（可选）</label>
+              <input type="url" id="custom-doh-input" class="input" placeholder="留空使用内置公共 DoH，例如 https://dns.example.com/dns-query">
+            </div>
+          </div>
+        </details>
+
+        <!-- Calm Status & Export -->
+        <div class="export-box">
+          <ul class="checks-list" id="validation-checks"></ul>
+
+          <div class="export-actions">
+            <div class="export-buttons">
+              <button type="button" class="btn-primary" id="download-yaml-btn">下载 clash-custom.yaml</button>
+              <button type="button" class="btn-quiet" id="copy-yaml-btn">复制完整 YAML</button>
+            </div>
+            <span class="preview-stats" id="preview-stats">未就绪</span>
+          </div>
+        </div>
+
+        <details class="disclosure">
+          <summary>预览生成的 YAML 内容</summary>
+          <div class="disclosure-body">
             <pre class="yaml-pre" id="yaml-preview">正在加载 ./dist/rules-bundle.json ...</pre>
           </div>
-        </div>
+        </details>
       </div>
     </section>
 
-    <!-- Section 3: Panorama Routing Architecture & 3-Step Verification -->
-    <section id="verify" class="section" style="border-bottom:none;">
-      <div class="section-head">
-        <h2>分流全景与导入验收</h2>
-        <span class="section-meta">六大类规则优先级、策略调度与三层出口一览</span>
+    <!-- Visual Routing Overview & Verification -->
+    <section id="architecture" class="wrap-wide arch-section">
+      <div class="arch-head">
+        <h2>流量怎么分流？</h2>
+        <span class="arch-sub">自上而下首条命中：广告拦截与学术直连最优先，随后调度 AI 与海外常见服务</span>
       </div>
 
-      <figure class="diagram-frame" style="margin:0;">
+      <figure class="diagram-frame">
         <img class="arch-img-dark" src="./docs/assets/routing-architecture-dark.svg" alt="Clash Academic Rules 分流规则与三层出站路由全景图（深色主题）" loading="lazy">
         <img class="arch-img-light" src="./docs/assets/routing-architecture-light.svg" alt="Clash Academic Rules 分流规则与三层出站路由全景图（浅色主题）" loading="lazy">
         <figcaption class="diagram-caption">
-          <span>随主题自动切换 · mode: rule 按从上到下顺序首条命中</span>
-          <a class="link-inline" id="diagram-open-link" href="./docs/assets/routing-architecture-dark.svg" target="_blank" rel="noopener noreferrer" style="border-bottom:none;">在新标签页查看高清原图</a>
+          <span>随主题自动切换</span>
+          <a class="link-inline" id="diagram-open-link" href="./docs/assets/routing-architecture-dark.svg" target="_blank" rel="noopener noreferrer" style="border-bottom:none;">在新标签页放大查看</a>
         </figcaption>
       </figure>
 
-      <div class="checklist-grid">
+      <div class="verify-grid">
         <div class="verify-col">
-          <h3>检查测速与地区节点</h3>
-          <p>打开客户端策略组，确认「⚡️ 自动选择」与香港、台湾、日本、新加坡、韩国、美国 6 个地区组均已加载节点并剔除信息提示节点。</p>
+          <h3>检查节点测速</h3>
+          <p>导入后确认「⚡️ 自动选择」与 6 大地区组有正常延迟，且官网与剩余流量提示已过滤。</p>
         </div>
         <div class="verify-col">
-          <h3>核对学术直连与 AI 路由</h3>
-          <p>访问 .cn 域名、微信与 Nature 或 IEEE 确认命中 DIRECT / Scholar；访问 Claude、Gemini 或 ChatGPT 确认命中 AI 策略组。</p>
+          <h3>核对学术与 AI 分流</h3>
+          <p>访问 .cn 站点、微信或 Nature / IEEE 应命中直连；访问 Claude / ChatGPT / Gemini 应命中 AI 组。</p>
         </div>
         <div class="verify-col">
-          <h3>验证自建与家宽链式出口</h3>
-          <p>使用双层或三层版时，检查「优先自建」中 🛠 节点位于 ⚡️ 自动选择之前；完整版需确认「🏠 家宽」出口 IP 为家宽落地地址。</p>
+          <h3>检查自建与家宽出口</h3>
+          <p>如启用自建或家宽版，确认「优先自建」中 🛠 节点在最前，「🏠 家宽」出口为家宽 IP。</p>
         </div>
       </div>
     </section>
 
-    <footer class="footer">
-      <span>MIT License · Copyright 2026 Yingwei Guo (@guoyingwei6)</span>
-      <span><a href="https://github.com/guoyingwei6/clash-academic-rules" target="_blank" rel="noopener noreferrer">guoyingwei6/clash-academic-rules</a> · 纯静态前端页面</span>
+    <footer class="wrap-wide footer">
+      <span>MIT License · Copyright 2026 @guoyingwei6 · 纯本地配置生成</span>
+      <a href="https://github.com/guoyingwei6/clash-academic-rules" target="_blank" rel="noopener noreferrer">guoyingwei6/clash-academic-rules</a>
     </footer>
   </main>
 
@@ -1331,36 +1280,30 @@
 
       var VARIANTS = {
         universal: {
-          label: '通用标准版（仅机场）',
+          label: '仅有机场（通用标准版）',
           file: 'dist/clash-rules-universal.yaml',
-          desc: '默认主推。不含自建与家宽分组，所有代理流量安全走机场自动测速与 6 大地区分组。',
-          req: '需要准备：仅需 1 个及以上机场订阅，无空策略组直连风险。',
-          banner: '当前档位仅依赖机场订阅，已移除自建与家宽分组，不会触发 Mihomo 空策略组静默直连。',
+          banner: '已移除自建与家宽分组，仅填写机场订阅即可安全使用。',
           bannerLevel: 'info'
         },
         selfhosted: {
-          label: '双层进阶版（机场 + 自建）',
+          label: '机场 + 自建（双层进阶版）',
           file: 'dist/clash-rules-selfhosted.yaml',
-          desc: '启用「优先自建」fallback 分组，优先走你的 🛠 自建节点，不可用时自动切回机场测速组。',
-          req: '需要准备：机场订阅 + 至少 1 个以「🛠 」（锤子+空格）开头的自建节点。',
-          banner: '重要提示：自建节点名称必须以「🛠 」（锤子 + 空格）开头。若你没有自建服务器，请切回「仅机场通用版」，否则「优先自建」会命中空策略组陷阱。',
+          banner: '注意：自建节点名称必须以「🛠 」（锤子 + 空格）开头，否则无法自动识别。',
           bannerLevel: 'warn'
         },
         full_isp: {
-          label: '完整三层版（机场 + 自建 + 家宽链式）',
+          label: '机场 + 自建 + 家宽（完整三层版）',
           file: 'dist/clash-rules-full-isp.yaml',
-          desc: '完整三层架构：AI 默认优先「🏠 家宽」经「🚇 家宽中转」链式出站，兼具自建与机场分层兜底。',
-          req: '需要准备：机场订阅 + 🛠 自建节点 + 🏠 家宽 SOCKS5 节点（含 dialer-proxy: "🚇 家宽中转"）。',
-          banner: '重要提示：必须同时填写 🛠 自建节点与下方家宽 SOCKS5 节点，否则「🏠 家宽」或「优先自建」为空时会静默回落内置 COMPATIBLE（等价 DIRECT 直连）。',
+          banner: '注意：需同时填写 🛠 自建节点与 🏠 家宽 SOCKS5 节点，否则对应分组会回退直连。',
           bannerLevel: 'warn'
         }
       };
 
       var state = {
-        bundle: null,
-        importVariant: 'universal',
+        activeTab: 'import',
+        tier: 'universal',
         importSource: 'pages',
-        genTier: 'universal',
+        bundle: null,
         providers: [
           { id: 1, name: '机场A', url: '', uaPreset: 'clash.meta', uaCustom: '' }
         ],
@@ -1381,19 +1324,20 @@
       var els = {
         themeToggle: document.getElementById('theme-toggle'),
         themeToggleText: document.getElementById('theme-toggle-text'),
+        tabImport: document.getElementById('tab-import'),
+        tabGenerate: document.getElementById('tab-generate'),
+        panelImport: document.getElementById('panel-import'),
+        panelGenerate: document.getElementById('panel-generate'),
         bundleDateMeta: document.getElementById('bundle-date-meta'),
-        importVariantTitle: document.getElementById('import-variant-title'),
-        importVariantDesc: document.getElementById('import-variant-desc'),
-        importVariantReq: document.getElementById('import-variant-req'),
+        primaryFileName: document.getElementById('primary-file-name'),
+        copyPrimaryUrlBtn: document.getElementById('copy-primary-url-btn'),
         pagesUrlText: document.getElementById('pages-url-text'),
         rawUrlText: document.getElementById('raw-url-text'),
         clashDeeplink: document.getElementById('clash-deeplink'),
         hakoDeeplink: document.getElementById('hako-deeplink'),
-        syncToGenerator: document.getElementById('sync-to-generator'),
         bundleErrorBanner: document.getElementById('bundle-error-banner'),
         bundleErrorDetail: document.getElementById('bundle-error-detail'),
         manualBundleInput: document.getElementById('manual-bundle-input'),
-        tierGrid: document.getElementById('tier-grid'),
         tierWarningBanner: document.getElementById('tier-warning-banner'),
         providerList: document.getElementById('provider-list'),
         addProviderBtn: document.getElementById('add-provider-btn'),
@@ -1435,10 +1379,22 @@
         try {
           localStorage.setItem('car-theme', next);
         } catch (e) {
-          // Ignore storage failure in restricted environments
+          // Ignore storage error
         }
         syncThemeButton();
       });
+
+      function setActiveTab(tabKey) {
+        state.activeTab = tabKey;
+        var isImport = tabKey === 'import';
+        els.tabImport.setAttribute('aria-selected', isImport ? 'true' : 'false');
+        els.tabGenerate.setAttribute('aria-selected', isImport ? 'false' : 'true');
+        els.panelImport.classList.toggle('hidden', !isImport);
+        els.panelGenerate.classList.toggle('hidden', isImport);
+      }
+
+      els.tabImport.addEventListener('click', function () { setActiveTab('import'); });
+      els.tabGenerate.addEventListener('click', function () { setActiveTab('generate'); });
 
       function copyText(text, triggerBtn) {
         if (!text) return;
@@ -1477,28 +1433,43 @@
         document.body.removeChild(ta);
       }
 
+      function getCurrentTargetUrl() {
+        var info = VARIANTS[state.tier] || VARIANTS.universal;
+        return state.importSource === 'raw' ? (RAW_BASE + '/' + info.file) : (PAGES_BASE + '/' + info.file);
+      }
+
       function renderImportSection() {
-        var info = VARIANTS[state.importVariant] || VARIANTS.universal;
+        var info = VARIANTS[state.tier] || VARIANTS.universal;
         var pagesUrl = PAGES_BASE + '/' + info.file;
         var rawUrl = RAW_BASE + '/' + info.file;
-        var targetUrl = state.importSource === 'raw' ? rawUrl : pagesUrl;
-        var encoded = encodeURIComponent(targetUrl);
+        var encoded = encodeURIComponent(getCurrentTargetUrl());
 
-        els.importVariantTitle.textContent = info.label;
-        els.importVariantDesc.textContent = info.desc;
-        els.importVariantReq.textContent = info.req;
+        els.primaryFileName.textContent = info.file.replace(/^dist\//, '');
         els.pagesUrlText.textContent = pagesUrl;
         els.rawUrlText.textContent = rawUrl;
-
         els.clashDeeplink.href = 'clash://install-config?url=' + encoded + '&name=Clash-Academic-Rules';
         els.hakoDeeplink.href = 'hako://install-config?url=' + encoded + '&name=Clash-Academic-Rules';
       }
 
-      document.querySelectorAll('input[name="import-variant"]').forEach(function (radio) {
+      function setTier(tierKey) {
+        if (!VARIANTS[tierKey]) return;
+        state.tier = tierKey;
+        document.querySelectorAll('input[name="rule-tier"]').forEach(function (r) {
+          r.checked = r.value === tierKey;
+          var card = r.closest('.tier-card');
+          if (card) {
+            card.classList.toggle('is-selected', r.checked);
+          }
+        });
+        renderImportSection();
+        updateTierVisibility();
+        generateAndRender();
+      }
+
+      document.querySelectorAll('input[name="rule-tier"]').forEach(function (radio) {
         radio.addEventListener('change', function () {
           if (this.checked) {
-            state.importVariant = this.value;
-            renderImportSection();
+            setTier(this.value);
           }
         });
       });
@@ -1512,6 +1483,10 @@
         });
       });
 
+      els.copyPrimaryUrlBtn.addEventListener('click', function () {
+        copyText(getCurrentTargetUrl(), this);
+      });
+
       document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var targetId = this.getAttribute('data-copy-target');
@@ -1522,55 +1497,24 @@
         });
       });
 
-      els.syncToGenerator.addEventListener('click', function () {
-        setGeneratorTier(state.importVariant);
-        var genEl = document.getElementById('generator');
-        if (genEl && genEl.scrollIntoView) {
-          genEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-
-      function setGeneratorTier(tierKey) {
-        if (!VARIANTS[tierKey]) return;
-        state.genTier = tierKey;
-        document.querySelectorAll('input[name="gen-tier"]').forEach(function (r) {
-          r.checked = r.value === tierKey;
-          var parent = r.closest('.tier-option');
-          if (parent) {
-            parent.classList.toggle('is-selected', r.checked);
-          }
-        });
-        updateTierVisibility();
-        generateAndRender();
-      }
-
       function updateTierVisibility() {
-        var info = VARIANTS[state.genTier] || VARIANTS.universal;
+        var info = VARIANTS[state.tier] || VARIANTS.universal;
         els.tierWarningBanner.textContent = info.banner;
         els.tierWarningBanner.className = 'callout ' + (info.bannerLevel === 'warn' ? 'callout-warn' : '');
 
-        var needSelf = state.genTier === 'selfhosted' || state.genTier === 'full_isp';
-        var needIsp = state.genTier === 'full_isp';
+        var needSelf = state.tier === 'selfhosted' || state.tier === 'full_isp';
+        var needIsp = state.tier === 'full_isp';
         els.selfbuiltSection.classList.toggle('hidden', !needSelf);
         els.ispSection.classList.toggle('hidden', !needIsp);
       }
 
-      document.querySelectorAll('input[name="gen-tier"]').forEach(function (radio) {
-        radio.addEventListener('change', function () {
-          if (this.checked) {
-            setGeneratorTier(this.value);
-          }
-        });
-      });
-
-      // Dynamic Airport Providers
       function renderProviders() {
         els.providerList.innerHTML = '';
         if (state.providers.length === 0) {
           var emptyHint = document.createElement('div');
-          emptyHint.className = 'callout callout-warn';
+          emptyHint.className = 'callout';
           emptyHint.style.marginTop = '0';
-          emptyHint.textContent = '当前未添加机场订阅。请点击上方「+ 添加机场订阅」填入至少一个订阅链接。';
+          emptyHint.textContent = '当前没有机场订阅行，请点击右上角「+ 添加订阅」。';
           els.providerList.appendChild(emptyHint);
           return;
         }
@@ -1593,11 +1537,21 @@
           var urlInput = document.createElement('input');
           urlInput.type = 'url';
           urlInput.className = 'input';
-          urlInput.placeholder = '订阅链接 (https://...)';
+          urlInput.placeholder = '粘贴机场订阅链接 (https://...)';
           urlInput.value = prov.url;
           urlInput.setAttribute('aria-label', '订阅链接 ' + (idx + 1));
           urlInput.addEventListener('input', function () {
             prov.url = this.value;
+            generateAndRender();
+          });
+
+          var removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'btn-quiet btn-danger-ghost';
+          removeBtn.textContent = '移除';
+          removeBtn.addEventListener('click', function () {
+            state.providers = state.providers.filter(function (p) { return p.id !== prov.id; });
+            renderProviders();
             generateAndRender();
           });
 
@@ -1608,11 +1562,11 @@
           uaSelect.className = 'select';
           uaSelect.setAttribute('aria-label', 'User-Agent 预设 ' + (idx + 1));
           var presets = [
-            { val: 'clash.meta', text: 'UA: clash.meta' },
+            { val: 'clash.meta', text: 'UA: clash.meta（默认推荐）' },
             { val: 'ClashVerge/1.7.7', text: 'UA: ClashVerge' },
             { val: 'ClashforWindows/0.20.39', text: 'UA: ClashForWindows' },
             { val: 'Shadowrocket/2100', text: 'UA: Shadowrocket' },
-            { val: '__custom__', text: '自定义 UA...' }
+            { val: '__custom__', text: '自定义 User-Agent...' }
           ];
           presets.forEach(function (p) {
             var opt = document.createElement('option');
@@ -1641,16 +1595,6 @@
           uaWrap.appendChild(uaSelect);
           uaWrap.appendChild(customUaInput);
 
-          var removeBtn = document.createElement('button');
-          removeBtn.type = 'button';
-          removeBtn.className = 'btn-quiet btn-danger-ghost';
-          removeBtn.textContent = '移除';
-          removeBtn.addEventListener('click', function () {
-            state.providers = state.providers.filter(function (p) { return p.id !== prov.id; });
-            renderProviders();
-            generateAndRender();
-          });
-
           row.appendChild(nameInput);
           row.appendChild(urlInput);
           row.appendChild(removeBtn);
@@ -1672,7 +1616,6 @@
         generateAndRender();
       });
 
-      // YAML Escaping & Parsing Helpers
       function yamlQuote(str) {
         var s = String(str == null ? '' : str);
         return '"' + s
@@ -1996,27 +1939,29 @@
         var checks = [];
         var hasCriticalError = false;
 
-        if (!state.bundle || !state.bundle.variants || !state.bundle.variants[state.genTier]) {
+        if (!state.bundle || !state.bundle.variants || !state.bundle.variants[state.tier]) {
           return {
             yaml: '# 等待加载 ./dist/rules-bundle.json ...',
-            checks: [{ level: 'err', text: '尚未加载规则包 dist/rules-bundle.json' }],
+            checks: [{ level: 'idle', text: '正在加载内置规则包...' }],
             stats: '未就绪',
             canExport: false
           };
         }
 
-        checks.push({ level: 'ok', text: '已加载模板：' + (state.bundle.variants[state.genTier].label || state.genTier) });
-
-        var yamlText = state.bundle.variants[state.genTier].yaml;
+        var yamlText = state.bundle.variants[state.tier].yaml;
 
         var validProviders = [];
         var providerErrors = [];
         var seenProvNames = {};
+        var anyTypedUrl = false;
 
         state.providers.forEach(function (p, idx) {
           var name = (p.name || '').trim();
           var url = (p.url || '').trim();
-          if (!name && !url) return;
+          if (url) anyTypedUrl = true;
+          if (!url) {
+            return;
+          }
           if (!name) {
             providerErrors.push('第 ' + (idx + 1) + ' 行订阅缺少名称');
             return;
@@ -2043,21 +1988,21 @@
           });
         });
 
-        var needSelf = state.genTier === 'selfhosted' || state.genTier === 'full_isp';
+        var needSelf = state.tier === 'selfhosted' || state.tier === 'full_isp';
         var parsedSelf = needSelf ? parseSelfBuiltNodes(state.selfBuiltRaw) : { items: [], missingPrefix: [] };
 
         if (needSelf) {
           els.fixPrefixBtn.classList.toggle('hidden', parsedSelf.missingPrefix.length === 0);
           if (parsedSelf.items.length === 0) {
-            els.selfbuiltStatus.textContent = '尚未检测到自建节点。请粘贴包含 name / type / server 的 Clash YAML 节点片段。';
+            els.selfbuiltStatus.textContent = '自建节点名称需以「🛠 」开头，生成器会自动把你的自建节点排在「⚡️ 自动选择」之前。';
           } else if (parsedSelf.missingPrefix.length > 0) {
-            els.selfbuiltStatus.textContent = '已识别 ' + parsedSelf.items.length + ' 个节点，其中 ' + parsedSelf.missingPrefix.join('、') + ' 缺少「🛠 」前缀，请点击右上角按钮自动补全。';
+            els.selfbuiltStatus.textContent = '已识别 ' + parsedSelf.items.length + ' 个节点，其中 ' + parsedSelf.missingPrefix.join('、') + ' 缺少「🛠 」前缀，请点击右上角自动补全。';
           } else {
-            els.selfbuiltStatus.textContent = '已识别 ' + parsedSelf.items.length + ' 个规范自建节点，生成时将置顶写入「优先自建」并在末尾保留「⚡️ 自动选择」兜底。';
+            els.selfbuiltStatus.textContent = '已识别 ' + parsedSelf.items.length + ' 个规范自建节点，将自动置顶写入「优先自建」。';
           }
         }
 
-        var needIsp = state.genTier === 'full_isp';
+        var needIsp = state.tier === 'full_isp';
         var ispReady = false;
         var ispName = (state.isp.name || '').trim() || '🏠 家宽-ISP';
         var ispServer = (state.isp.server || '').trim();
@@ -2071,11 +2016,11 @@
             hasCriticalError = true;
           }
           if (!ispServer || isPlaceholderText(ispServer) || !ispPort || ispPort < 1 || ispPort > 65535) {
-            checks.push({ level: 'err', text: '完整三层版需要填写有效的家宽服务器地址与端口 (1-65535)' });
+            checks.push({ level: 'err', text: '请填写有效的家宽服务器地址与端口 (1-65535)' });
             hasCriticalError = true;
           } else {
             ispReady = true;
-            checks.push({ level: 'ok', text: '家宽节点「' + ispName + '」已自动配置 dialer-proxy: "🚇 家宽中转"' });
+            checks.push({ level: 'ok', text: '家宽节点「' + ispName + '」已自动注入链式出口' });
           }
         }
 
@@ -2087,8 +2032,12 @@
         }
 
         if (validProviders.length === 0 && parsedSelf.items.length === 0) {
-          checks.push({ level: 'err', text: '请至少填写 1 个有效的机场订阅链接' });
           hasCriticalError = true;
+          if (!anyTypedUrl && !needSelf && !needIsp && providerErrors.length === 0) {
+            checks.push({ level: 'idle', text: '粘贴 1 个机场订阅链接后即可导出 clash-custom.yaml' });
+          } else if (providerErrors.length === 0) {
+            checks.push({ level: 'err', text: '请至少填写 1 个有效的机场订阅链接' });
+          }
         } else if (validProviders.length > 0) {
           checks.push({ level: 'ok', text: '已配置 ' + validProviders.length + ' 个机场订阅来源' });
         } else if (validProviders.length === 0 && needSelf) {
@@ -2097,12 +2046,12 @@
 
         if (needSelf) {
           if (parsedSelf.items.length === 0) {
-            checks.push({ level: 'err', text: '当前档位需要至少 1 个「🛠 」自建节点，否则「优先自建」组会触发静默直连风险' });
+            checks.push({ level: 'err', text: '当前档位需要至少 1 个「🛠 」自建节点' });
             hasCriticalError = true;
           } else if (parsedSelf.missingPrefix.length > 0) {
             checks.push({ level: 'warn', text: '部分自建节点缺少「🛠 」前缀：' + parsedSelf.missingPrefix.join('、') });
           } else {
-            checks.push({ level: 'ok', text: '已置顶 ' + parsedSelf.items.length + ' 个 🛠 自建节点到「优先自建」（⚡️ 自动选择兜底）' });
+            checks.push({ level: 'ok', text: '已置顶 ' + parsedSelf.items.length + ' 个 🛠 自建节点到「优先自建」' });
           }
         }
 
@@ -2193,7 +2142,7 @@
         return {
           yaml: yamlText,
           checks: checks,
-          stats: '总行数 ' + lineCount + ' · 机场订阅 ' + validProviders.length + ' 个 · 自定义节点 ' + nodeCount + ' 个',
+          stats: lineCount + ' 行 · ' + validProviders.length + ' 个订阅 · ' + nodeCount + ' 个自建/家宽',
           canExport: !hasCriticalError
         };
       }
@@ -2210,7 +2159,7 @@
           li.className = 'check-item is-' + chk.level;
           var dot = document.createElement('span');
           dot.className = 'check-dot';
-          dot.textContent = chk.level === 'ok' ? '✓' : (chk.level === 'warn' ? '!' : '×');
+          dot.textContent = chk.level === 'ok' ? '✓' : (chk.level === 'warn' ? '!' : (chk.level === 'idle' ? '·' : '×'));
           var txt = document.createElement('span');
           txt.textContent = chk.text;
           li.appendChild(dot);
