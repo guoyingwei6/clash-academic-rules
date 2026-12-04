@@ -1,0 +1,124 @@
+name: Build Clash Rules & Deploy Pages
+
+on:
+  schedule:
+    # 每日 UTC 10:30（北京时间 18:30）定时重建并同步最新日期与产物
+    - cron: '30 10 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: update-clash-academic-rules
+  cancel-in-progress: false
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install --no-cache-dir pyyaml
+
+      - name: Build dist variants and rules-bundle.json
+        run: python scripts/build.py
+
+      - name: Download Mihomo binary for validation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/mihomo-bin /tmp/mihomo-workdir
+          ASSET_URL=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" \
+            https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
+            | python3 -c 'import sys, json; assets = json.load(sys.stdin).get("assets", []); print(next(a["browser_download_url"] for a in assets if a["name"].startswith("mihomo-linux-amd64-compatible-") and a["name"].endswith(".gz")))')
+          curl -fsSL "$ASSET_URL" -o /tmp/mihomo-bin/mihomo.gz
+          gzip -d /tmp/mihomo-bin/mihomo.gz
+          chmod +x /tmp/mihomo-bin/mihomo
+          /tmp/mihomo-bin/mihomo -v
+
+      - name: Validate all 3 variants with mihomo -t and check_config.py
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+
+          mihomo = "/tmp/mihomo-bin/mihomo"
+          workdir = "/tmp/mihomo-workdir"
+
+          variants = [
+              (
+                  "dist/clash-rules-universal.yaml",
+                  "proxies:\n  - { name: '🇭🇰 HK-01', type: ss, server: 198.51.100.1, port: 443, cipher: aes-128-gcm, password: test }\n  - { name: '🇺🇸 US-01', type: ss, server: 198.51.100.2, port: 443, cipher: aes-128-gcm, password: test }\n",
+              ),
+              (
+                  "dist/clash-rules-selfhosted.yaml",
+                  "proxies:\n  - { name: '🇭🇰 HK-01', type: ss, server: 198.51.100.1, port: 443, cipher: aes-128-gcm, password: test }\n  - { name: '🛠 自建-TUIC', type: ss, server: 198.51.100.3, port: 443, cipher: aes-128-gcm, password: test }\n",
+              ),
+              (
+                  "dist/clash-rules-full-isp.yaml",
+                  "proxies:\n  - { name: '🇭🇰 HK-01', type: ss, server: 198.51.100.1, port: 443, cipher: aes-128-gcm, password: test }\n  - { name: '🛠 自建-TUIC', type: ss, server: 198.51.100.3, port: 443, cipher: aes-128-gcm, password: test }\n  - { name: '🏠 家宽-ISP', type: socks5, server: 198.51.100.4, port: 443, username: u, password: p, udp: true, dialer-proxy: '🚇 家宽中转' }\n",
+              ),
+          ]
+
+          for path_str, extra_proxies in variants:
+              merged = extra_proxies + Path(path_str).read_text(encoding="utf-8")
+              r1 = subprocess.run([mihomo, "-t", "-d", workdir, "-f", "/dev/stdin"], input=merged, text=True)
+              if r1.returncode != 0:
+                  raise SystemExit(f"mihomo -t failed for {path_str}")
+              tmp_cfg = Path("/tmp/mihomo-workdir/test-merged.yaml")
+              tmp_cfg.write_text(merged, encoding="utf-8")
+              r2 = subprocess.run(["python3", "scripts/check_config.py", str(tmp_cfg)])
+              if r2.returncode != 0:
+                  raise SystemExit(f"check_config.py failed for {path_str}")
+
+          r3 = subprocess.run(["python3", "scripts/check_config.py", "examples/my-nodes.example.yaml"])
+          if r3.returncode == 0:
+              raise SystemExit("check_config.py should fail on placeholder example template")
+          PY
+
+      - name: Commit and push dist if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dist/
+          if git diff --cached --quiet; then
+            echo "No dist changes to commit"
+          else
+            git commit -m "chore: build dist rules $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+  deploy-pages:
+    needs: build-and-validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Pull latest changes
+        run: git pull origin main
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,18 @@
+# ============================================================================
+# Clash Academic Rules · 学术与 AI 增强分流规则（{variant}）
+# 作者：Yingwei Guo (@guoyingwei6)
+# 更新日期：{date}
+# 仓库：https://github.com/guoyingwei6/clash-academic-rules
+#
+# ⚠️ 使用前必读：
+# 1. 本文件为纯规则与策略骨架，不包含任何机场订阅 URL 或节点秘钥，请勿直接单独运行。
+# 2. Clash.app (Hako) 用户可作为「规则方案」导入并搭配个人节点源；其他客户端请用主页本地生成器或手动合并 proxies / proxy-providers 后使用。
+# 3. 双层版需至少 1 个「🛠 」开头自建节点；三层版需同时具备「🛠 」自建节点与带 dialer-proxy: "🚇 家宽中转" 的「🏠 」家宽节点，否则对应组会回退 DIRECT。
+#
+# 核心特性：
+# - 学术直连：36 个主流学术数据库/期刊域名 + blackmatrix7 Scholar + Zotero/EndNote 进程直连
+# - AI 全覆盖：23 个 AI 核心域名 + Apple Intelligence/AI 补充 + OpenAI/Claude/Gemini 规则集 + AI 客户端进程分流
+# - 国内高频防护：农行 msmp 防检测 REJECT、jpush/iCost/WeChat/ChinaMobile/OneDrive/.cn 直连
+# - 全量广告拦截：blackmatrix7 Advertising + Loyalsoldier reject + 代理前 QUIC (UDP/443) 屏蔽
+# - 分层 DNS + TUN 优化：fake-ip、国内/学术 DoH 分流、Tailscale (100.64.0.0/10) 旁路保护
+# ============================================================================

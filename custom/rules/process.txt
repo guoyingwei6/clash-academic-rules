@@ -1,0 +1,24 @@
+# 桌面端进程分流规则（23 条，涵盖 AI 客户端、即时通讯、文献管理与办公套件）
+PROCESS-NAME,Foxmail,AI
+PROCESS-NAME,Claude.exe,AI
+PROCESS-NAME,Cursor.exe,AI
+PROCESS-NAME,ChatGPT.exe,AI
+PROCESS-NAME,ChatGPTHelper,AI
+PROCESS-NAME,ChatGPT,AI
+PROCESS-NAME,claude,AI
+PROCESS-NAME,cursor,AI
+PROCESS-NAME,Claude Helper,AI
+PROCESS-NAME,Codex,AI
+PROCESS-NAME,codex,AI
+PROCESS-NAME,Codex (Service),AI
+PROCESS-NAME,Codex (Renderer),AI
+PROCESS-NAME,WeChat,全局直连
+PROCESS-NAME,wechat,全局直连
+PROCESS-NAME,wechatappex,全局直连
+PROCESS-NAME,OneDrive,全局直连
+PROCESS-NAME,zotero.exe,全局直连
+PROCESS-NAME,zotero,全局直连
+PROCESS-NAME,EndNote.exe,全局直连
+PROCESS-NAME,EndNote,全局直连
+PROCESS-NAME,wpsoffice,优先自建
+PROCESS-NAME,wpscloudsvr,优先自建

@@ -1,0 +1,51 @@
+# 全局规则拼装管道（build.py 按自上而下顺序展开 @include 并编译到各个变体）
+# 在 universal（通用标准版）中，目标为「优先自建」的规则会自动映射为「节点选择」。
+
+@include top-direct-reject.txt
+
+# 1. 前置广告拦截与刚需直连规则集
+RULE-SET,Advertising,REJECT
+RULE-SET,Scholar,DIRECT
+RULE-SET,WeChat,DIRECT
+RULE-SET,ChinaMobile,DIRECT
+
+# 2. 自定义 AI / 学术 / 直连 / 代理补充域名
+@include ai.txt
+@include academic.txt
+@include direct-extra.txt
+@include proxy-extra.txt
+
+# 3. AI 规则集与桌面进程规则
+RULE-SET,OpenAI,AI
+RULE-SET,Claude,AI
+RULE-SET,Gemini,AI
+@include process.txt
+
+# 4. 本地应用、私有网络与海外专项服务规则集
+RULE-SET,applications,DIRECT
+RULE-SET,private,DIRECT
+RULE-SET,Telegram,电报消息
+RULE-SET,GitHub,节点选择
+RULE-SET,reject,广告过滤
+RULE-SET,Microsoft,微软服务
+RULE-SET,apple,苹果服务
+RULE-SET,YouTube,YouTube
+RULE-SET,TikTok,TikTok
+RULE-SET,Twitter,X(Twitter)
+RULE-SET,google,谷歌服务
+
+# 5. 通用海外代理与国内直连规则集
+RULE-SET,proxy,优先自建
+RULE-SET,gfw,优先自建
+RULE-SET,tld-not-cn,优先自建
+RULE-SET,direct,全局直连
+RULE-SET,lancidr,DIRECT,no-resolve
+RULE-SET,cncidr,全局直连,no-resolve
+
+# 6. 拦截代理链前 QUIC (UDP 443) 避免流媒体/网页握手异常，再匹配 Telegram CIDR 与 Geo 兜底
+AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+RULE-SET,telegramcidr,电报消息,no-resolve
+GEOSITE,CN,全局直连
+GEOIP,LAN,DIRECT,no-resolve
+GEOIP,CN,全局直连,no-resolve
+MATCH,漏网之鱼

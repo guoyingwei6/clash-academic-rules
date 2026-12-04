@@ -1,0 +1,30 @@
+# ============================================================================
+# 个人高级覆写示例（仅供 Clash Verge Rev Script / Mihomo Party / Hako 覆写参考）
+# 复制到 local/personal-override.local.yaml 后按需修改（勿提交个人 DoH 或 VPS IP）
+# ============================================================================
+
+# 1. 可选：将个人加密 DoH 插到海外解析列表首位
+dns:
+  nameserver:
+    - "https://REPLACE_WITH_YOUR_PERSONAL_DOH_DOMAIN/dns-query"
+    - https://1.1.1.1/dns-query
+    - https://1.0.0.1/dns-query
+    - https://dns.quad9.net/dns-query
+    - https://8.8.8.8/dns-query
+    - https://8.8.4.4/dns-query
+
+# 2. 可选：若在自建 VPS 上同时运行非代理服务，可将该 VPS /32 加入 TUN 路由旁路
+tun:
+  route-exclude-address:
+    - 127.0.0.0/8
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - 100.64.0.0/10
+    - 169.254.0.0/16
+    - 224.0.0.0/4
+    - "REPLACE_WITH_YOUR_VPS_IP/32"
+
+# 3. 可选：前置个人规则示例（合并时插到 rules 最前端）
+prepend-rules:
+  - "DOMAIN-SUFFIX,REPLACE_WITH_YOUR_INTERNAL_DOMAIN,DIRECT"

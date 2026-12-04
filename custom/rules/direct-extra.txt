@@ -1,0 +1,7 @@
+# 额外直连域名补充（Apple 下载分发与国内高频服务）
+DOMAIN-SUFFIX,mzstatic.com,全局直连
+DOMAIN-SUFFIX,iosapps.itunes.apple.com,全局直连
+DOMAIN-SUFFIX,phobos.apple.com,全局直连
+DOMAIN-SUFFIX,deepseek.com,全局直连
+DOMAIN-SUFFIX,kimi.com,全局直连
+DOMAIN-SUFFIX,linuxdo.org,全局直连
