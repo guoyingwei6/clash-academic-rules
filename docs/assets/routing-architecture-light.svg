@@ -128,9 +128,9 @@
 <rect x="316" y="134" width="396" height="96" rx="12" fill="#FFFFFF" stroke="#DCE4EE" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="316" y="134" width="4.0" height="96" fill="#E11D48" clip-path="url(#clip_316_134)"/>
 <rect x="334" y="148" width="86" height="20" rx="10.0" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/><text x="377.0" y="161.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.5" font-weight="600" fill="#E11D48">P1 拦截与防误杀</text>
-<text x="430" y="163" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#0F172A">防检测 · 去广告 · 精准 QUIC</text>
-<text x="334" y="190" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#334155">农行 msmp 防检测 · Cats-Team AdRules (.mrs) + reject</text>
-<text x="334" y="212" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#64748B">精准阻断海外代理侧 UDP/443，不误伤国内应用</text>
+<text x="430" y="163" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#0F172A">置顶防检测 · 精准去广告与 QUIC</text>
+<text x="334" y="190" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#334155">农行 msmp 置顶拦截；AdRules (.mrs) + reject 置后于学术</text>
+<text x="334" y="212" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#64748B">精准阻断海外代理侧 UDP/443，避免误伤金融、学术与国内应用</text>
 <clipPath id="clip_316_244"><rect x="316" y="244" width="396" height="104" rx="12"/></clipPath>
 <rect x="316" y="244" width="396" height="104" rx="12" fill="#FFFFFF" stroke="#DCE4EE" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="316" y="244" width="4.0" height="104" fill="#059669" clip-path="url(#clip_316_244)"/>
@@ -150,7 +150,7 @@
 <rect x="316" y="484" width="4.0" height="108" fill="#0284C7" clip-path="url(#clip_316_484)"/>
 <rect x="334" y="498" width="86" height="20" rx="10.0" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1"/><text x="377.0" y="511.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.5" font-weight="600" fill="#0284C7">P4 CDN与专项</text>
 <text x="430" y="513" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#0F172A">国内 CDN 直连与海外专项服务</text>
-<text x="334" y="540" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#334155">Apple / Microsoft / Steam / Play 国内 CDN 先直连</text>
+<text x="334" y="540" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#334155">腾讯 / 移动 / Apple / MS / Steam / Play 国内先直连</text>
 <text x="334" y="562" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#64748B">Telegram · GitHub · YouTube · X · 微软 · IP 泄露测速</text>
 <clipPath id="clip_316_606"><rect x="316" y="606" width="396" height="94" rx="12"/></clipPath>
 <rect x="316" y="606" width="396" height="94" rx="12" fill="#FFFFFF" stroke="#DCE4EE" stroke-width="1.2" filter="url(#card-shadow)"/>
@@ -164,8 +164,8 @@
 <rect x="316" y="714" width="4.0" height="102" fill="#D97706" clip-path="url(#clip_316_714)"/>
 <rect x="334" y="728" width="86" height="20" rx="10.0" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/><text x="377.0" y="741.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.5" font-weight="600" fill="#D97706">P6 纯IP与兜底</text>
 <text x="430" y="743" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#0F172A">纯 IP 置底 (no-resolve) + MATCH</text>
-<text x="334" y="770" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#334155">五大行/微信/ts.net + private/telegram/cn-ip/Geo-CN</text>
-<text x="334" y="792" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#64748B">避免域名阶段 DNS 泄露；未命中流量进入末尾 MATCH</text>
+<text x="334" y="770" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#334155">private-ip / telegram-ip / cn-ip / GEOIP(LAN, CN) 统一置底</text>
+<text x="334" y="792" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#64748B">全带 no-resolve 避免 DNS 泄露；末尾未命中进入 MATCH</text>
 <clipPath id="clip_772_134"><rect x="772" y="134" width="276" height="96" rx="12"/></clipPath>
 <rect x="772" y="134" width="276" height="96" rx="12" fill="#FFFFFF" stroke="#DCE4EE" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="772" y="134" width="4.0" height="96" fill="#E11D48" clip-path="url(#clip_772_134)"/>

@@ -21,12 +21,12 @@
 
 | 优先级与类别 | 核心覆盖范围 | 命中策略组 | 默认出口（以及可手选扩展） |
 |---|---|---|---|
-| **P1 防误杀与精准去广告** | 农行 `msmp` 防检测、`AdRules (.mrs)` + `reject`、精准拦截海外代理侧 `QUIC (UDP 443)` | `REJECT` / `广告过滤` | `REJECT`（置于金融与学术域之后防误杀，且不误伤国内应用） |
+| **P1 防误杀与精准去广告** | 农行 `msmp` 置顶防检测；`AdRules (.mrs)` + `reject`、精准拦截海外代理侧 `QUIC (UDP 443)` 置后于核心直连与学术域 | `REJECT` / `广告过滤` | `REJECT`（置于金融、核心直连与学术域之后，不误伤国内应用） |
 | **P2 学术三层分流** | `Google Scholar` + 21 条 `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 代理；22 条生信与开放科研增量域、`scholar-cn`/`scholar-!cn (.mrs)`、4 条 `Zotero`/`EndNote` 进程 | `谷歌服务` / `节点选择`<br>`🎓 学术直连` | 受限检索固定走代理；出版商与文献库进 `🎓 学术直连`（默认 `DIRECT`，支持一键切代理） |
 | **P3 AI 全域路由** | 30 条零重叠 AI 增量域（Apple AI / Claude MCP / Antigravity / NotebookLM / Hailuo）、`category-ai-!cn (.mrs)`、`car-ai-process` 14 条桌面 AI 进程（域名与进程拆分托管） | `AI` | 默认 `节点选择` / `⚡️ 自动选择`；开启 `include-all` 可直接手选任意自建或链式节点 |
-| **P4 国内 CDN 与海外专项** | `Apple-CN`、`Microsoft@CN`、`Steam@CN`、`GooglePlay@CN` 先直连；`Telegram`、`GitHub`、`YouTube`、`TikTok`、`X`、`Google`、`Apple`、`Microsoft`、IP 泄露检测域 | `DIRECT` 与对应 8 个专项组 | 国内 CDN 直连；`微软服务` 默认 `DIRECT`，其余专项默认 `节点选择` |
+| **P4 国内 CDN 与海外专项** | `tencent`、`chinamobile`、`Apple-CN`、`Microsoft@CN`、`Steam@CN`、`GooglePlay@CN` 与 `WeChat`/`OneDrive` 进程先直连；`Telegram`、`GitHub`、`YouTube`、`TikTok`、`X`、`Google`、`Apple`、`Microsoft`、IP 泄露检测域 | `DIRECT` / `全局直连` 与对应 8 个专项组 | 国内服务与 CDN 直连；`微软服务` 默认 `DIRECT`，其余专项默认 `节点选择` |
 | **P5 通用海外与国内域名** | `gfw (.mrs)` + `geolocation-!cn (.mrs)`；`.cn` + `cn-domain (.mrs)` | `节点选择` / `全局直连` | `⚡️ 自动选择`、6 大地区组与 `🌍 其他地区`；`.cn` 走 `全局直连` |
-| **P6 纯 IP 置底与兜底** | 五大银行/微信/`ts.net`/内网与置底 `private-ip`/`telegram-ip`/`cn-ip`/`GEOIP`（全带 `no-resolve`）；末尾 `MATCH` | 国内 → `DIRECT` / `全局直连`<br>`MATCH` → `漏网之鱼` | 纯 IP 置底避免域名阶段 DNS 泄露；`MATCH` 默认 `⚡️ 自动选择` |
+| **P6 纯 IP 置底与兜底** | `private-ip`、`telegram-ip`、`cn-ip`、`GEOIP(LAN, CN)`（纯 IP 置底且全带 `no-resolve`）；末尾 `MATCH` | 直连 IP → `DIRECT` / `全局直连`<br>`MATCH` → `漏网之鱼` | 纯 IP 置底避免域名阶段 DNS 泄露；`MATCH` 默认 `⚡️ 自动选择` |
 
 ---
 
