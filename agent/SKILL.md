@@ -27,8 +27,8 @@ description: 交互式收集用户订阅链接与可选自定义节点，与 cla
   - 任意 Clash / Mihomo `proxies` 节点片段
   - 如用户希望某个节点通过订阅中转链式出站，按用户指定的目标组（如 `⚡️ 自动选择` 或某地区组）写入 `dialer-proxy`
 - **可选项**：
-  - 是否启用农行防检测拦截（`DOMAIN,msmp.abchina.com.cn,REJECT`）
   - 个人 DoH 地址（仅当用户显式提供 `https://...` 时插入代理 `dns.nameserver` 首位）
+  - 前置个人规则（`prepend-rules`，如个人直连/代理域名）或是否开启 `tun.enable: true`（模板默认关闭 `tun.enable: false`，农行 `msmp.abchina.com.cn -> REJECT` 已默认内置）
 
 ### 2. 写入 `local/my-nodes.yaml`
 
@@ -40,7 +40,7 @@ description: 交互式收集用户订阅链接与可选自定义节点，与 cla
 
 1. 将用户 `proxy-providers` 合并入根级 `proxy-providers`，合理配置 `additional-prefix` 与 `health-check`。
 2. 将用户 `proxies` 合并入根级 `proxies`；若用户需要把某几个自定义节点组成 `fallback` 主力组，可按 `examples/personal-override.example.yaml` 在本地追加该分组，并确保节点名排在 `⚡️ 自动选择` 之前。
-3. 如用户关闭农行防检测规则，移除 `DOMAIN,msmp.abchina.com.cn,REJECT`；如用户提供个人 DoH URL，插入 `dns.nameserver` 首位。
+3. 模板已默认内置农行防检测与关闭 `tun.enable: false`；若用户需要前置个人规则、开启 `tun.enable: true` 或提供个人 DoH URL，按用户指定同步写入并在 `dns.nameserver` 首位插入。
 
 ### 4. 本地校验
 

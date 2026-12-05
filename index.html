@@ -331,7 +331,7 @@
       gap: 12px;
       min-width: 0;
       flex: 1 1 260px;
-      justify-content: flex-end;
+      justify-content: flex-start;
     }
 
     .url-chip-text {
@@ -341,7 +341,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 260px;
+      max-width: 100%;
     }
 
     .btn-quiet {
@@ -872,20 +872,22 @@
       <!-- Tab 1: Pure Ruleset Import -->
       <div id="panel-import" role="tabpanel" aria-labelledby="tab-import">
         <div class="import-action-panel">
-          <a class="btn-primary" id="clash-deeplink" href="#">一键导入 Clash</a>
           <div class="copy-strip">
-            <span class="url-chip-text" id="primary-file-name">clash-academic-rules.yaml</span>
-            <button type="button" class="btn-quiet" id="copy-primary-url-btn">复制规则链接</button>
+            <span class="url-chip-text" id="primary-file-name"></span>
           </div>
+          <button type="button" class="btn-primary" id="copy-primary-url-btn">复制纯规则链接</button>
         </div>
 
-        <p class="plain-note">导入的是纯规则（不含节点）；Clash.app 选为「规则方案」搭配个人节点源即可自动同步，其他客户端或需要合成个人节点请切到「本地合并节点」。</p>
+        <p class="plain-note">本链接仅提供纯规则（不含节点、默认关闭 TUN）：<strong>Clash.app（Hako）</strong> 请进入「规则库 → 添加规则方案 → 通过链接导入规则方案」粘贴使用，再在「配置管理」组合你的「节点库」来源；其他客户端（Clash Verge Rev / Mihomo Party / FlClash）请切到「本地合并节点」。</p>
 
         <details class="disclosure">
-          <summary>更多导入选项：Clash.app (hako://) 与完整直链地址</summary>
+          <summary>更多选项：切换 GitHub Raw 源与协议直链（clash:// / hako://）</summary>
           <div class="disclosure-body">
             <div class="disclosure-row">
-              <a class="link-inline" id="hako-deeplink" href="#">使用 Clash.app / Hako 专用协议导入 (hako://)</a>
+              <div class="inline-actions" style="margin-top:0;">
+                <a class="link-inline" id="clash-deeplink" href="#">clash:// 协议导入</a>
+                <a class="link-inline" id="hako-deeplink" href="#">hako:// 协议导入</a>
+              </div>
               <div class="segmented-sm" role="radiogroup" aria-label="选择拉取源">
                 <label>
                   <input type="radio" name="import-source" value="pages" checked>
@@ -915,6 +917,8 @@
               </div>
             </div>
 
+            <p class="plain-note">注意：clash:// 与 hako://install-config 会以独立配置（Profile）导入且不含节点，仅适用于支持从配置复制规则的客户端。</p>
+
             <p class="plain-note" id="bundle-date-meta">规则构建日期：读取中...</p>
           </div>
         </details>
@@ -937,7 +941,7 @@
             <button type="button" class="btn-quiet" id="add-provider-btn">+ 添加订阅</button>
           </div>
           <div class="provider-list" id="provider-list"></div>
-          <p class="plain-note">所有订阅、自建节点和密钥只在本机浏览器内存中合并，不经过任何外部服务器。</p>
+          <p class="plain-note">所有订阅、自建节点和密钥只在本机浏览器内存中合并，不经过任何外部服务器；导出的配置默认关闭 TUN（已预设内网与 Tailscale 旁路，导入客户端后可按需开启）。</p>
         </div>
 
         <details class="disclosure">
@@ -1151,7 +1155,7 @@
         var rawUrl = RAW_BASE + '/' + RULE_FILE;
         var encoded = encodeURIComponent(getCurrentTargetUrl());
 
-        els.primaryFileName.textContent = 'clash-academic-rules.yaml';
+        els.primaryFileName.textContent = getCurrentTargetUrl();
         els.pagesUrlText.textContent = pagesUrl;
         els.rawUrlText.textContent = rawUrl;
         els.clashDeeplink.href = 'clash://install-config?url=' + encoded + '&name=Clash-Academic-Rules';

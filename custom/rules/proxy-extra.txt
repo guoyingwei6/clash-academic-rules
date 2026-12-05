@@ -2,9 +2,6 @@
 DOMAIN-SUFFIX,antigravity-unleash.goog,谷歌服务
 DOMAIN-SUFFIX,live.com,微软服务
 DOMAIN-SUFFIX,cloudflare.com,节点选择
-DOMAIN-SUFFIX,islide.cc,节点选择
-DOMAIN-SUFFIX,xiaoyuzhoufm.com,节点选择
-DOMAIN-SUFFIX,updf.com,节点选择
 DOMAIN-SUFFIX,googleapis.cn,节点选择
 DOMAIN-SUFFIX,gstatic.com,节点选择
 DOMAIN-SUFFIX,xn--ngstr-lra8j.com,节点选择

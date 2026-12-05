@@ -23,9 +23,9 @@
 |---|---|---|---|
 | **P1 广告拦截与防检测** | 农行 `msmp` 防检测、`Advertising` + `reject`、代理前 `QUIC (UDP 443)` | `REJECT` / `广告过滤` | `REJECT`（阻断丢弃） |
 | **P2 学术直连与文献工具** | 36 个学术出版商与数据库（Nature/IEEE/Elsevier/arXiv/CNKI）、`Scholar`、`Zotero`/`EndNote` | `DIRECT` / `全局直连` | `DIRECT`（走校园网/机构 IP 直连） |
-| **P3 AI 全域路由** | 58 个 AI 与 Apple Intelligence 域名、`OpenAI`/`Claude`/`Gemini` 规则集、13 条桌面 AI 进程 | `AI` | 默认 `节点选择` / `⚡️ 自动选择`；组内已开启 `include-all`，可直接手选任意自建或链式节点 |
+| **P3 AI 全域路由** | 58 个 AI 与 Apple Intelligence 域名、`OpenAI`/`Claude`/`Gemini` 规则集、12 条桌面 AI 进程 | `AI` | 默认 `节点选择` / `⚡️ 自动选择`；组内已开启 `include-all`，可直接手选任意自建或链式节点 |
 | **P4 海外专项与常见服务** | `Telegram`(含 CIDR)、`GitHub`、`YouTube`、`TikTok`、`X`、`google`、`apple`、`Microsoft`、`Gmail` | 对应 8 个专项组 + `节点选择` | `微软服务` 默认 `DIRECT`；其余服务默认 `节点选择`（可按服务手选地区组或个人节点） |
-| **P5 通用海外代理与办公** | `proxy` + `gfw` + `tld-not-cn` 规则集、`wpsoffice`/`wpscloudsvr` 进程 | `节点选择` | `⚡️ 自动选择` 与 6 大地区测速组（也可手选任意本地自定义节点） |
+| **P5 通用海外代理** | `proxy` + `gfw` + `tld-not-cn` 规则集 | `节点选择` | `⚡️ 自动选择` 与 6 大地区测速组（也可手选任意本地自定义节点） |
 | **P6 国内刚需与最终兜底** | 内网/Tailscale、`.cn`、`WeChat`、`ChinaMobile`、`jpush`、`DeepSeek`/`Kimi`、`direct`/Geo-CN；末尾 `MATCH` | 国内 → `DIRECT` / `全局直连`<br>`MATCH` → `漏网之鱼` | 国内 `DIRECT` 直连；`MATCH` 默认 `⚡️ 自动选择` |
 
 ---
@@ -33,25 +33,29 @@
 ## 核心特性
 
 1. **学术直连保障** — 36 个主流出版商与文献数据库域名直连 + blackmatrix7 `Scholar` 规则集 + `Zotero` / `EndNote` 进程直连，保障校园网与机构权限正常下载全文。
-2. **AI 全域覆盖** — 58 个 AI 与 Apple Intelligence 域名 + `OpenAI` / `Claude` / `Gemini` 规则集 + 13 条桌面端 AI 进程，统一汇聚进 `AI` 策略组集中管理出口。
-3. **零节点命名约束（`include-all` 开箱即用）** — 所有主要 `select` 策略组与 `⚡️ 自动选择` 均开启 `include-all: true` 并自动过滤“官网 / 流量 / 过期 / 0.x 低倍率”等无效条目。无论本地节点起什么名字，导入后都会自动现身列表，无需改名加前缀。
+2. **AI 全域覆盖** — 58 个 AI 与 Apple Intelligence 域名 + `OpenAI` / `Claude` / `Gemini` 规则集 + 12 条桌面端 AI 进程，统一汇聚进 `AI` 策略组集中管理出口。
+3. **零节点命名约束（`include-all` 开箱即用）** — 所有主要 `select` 策略组与 `⚡️ 自动选择` 均开启 `include-all: true` 并自动过滤“官网 / 流量 / 过期 / 0.x 低倍率”等无效条目。无论本地节点起什么名字（含 `ISP` 家宽节点），导入后都会自动现身列表，无需改名加前缀。
 4. **国内刚需直连与防检测** — `WeChat`、`ChinaMobile`、`jpush.cn`、`icostapp.com` 与 `.cn` 前置直连；内置农行 `msmp.abchina.com.cn -> REJECT` 与代理前 `QUIC (UDP 443)` 阻断。
-5. **分层 DNS 与 TUN 旁路** — `fake-ip`（`198.18.0.1/16`）+ `respect-rules: true`、国内外与学术出版商分流 DoH，TUN 默认旁路 RFC1918 内网及 Tailscale `100.64.0.0/10`。
+5. **分层 DNS 与 TUN 预设** — `fake-ip`（`198.18.0.1/16`）+ `respect-rules: true`、国内外与学术出版商分流 DoH；TUN 默认关闭（按需在客户端开启），已预设旁路 RFC1918 内网及 Tailscale `100.64.0.0/10`。
 6. **纯静态本地合成** — 在线网页工作台 100% 在浏览器内存中合成 `clash-custom.yaml`，订阅链接、节点密钥与个人扩展均不离开本机。
 
 ---
 
-## 一键导入与订阅地址
+## 规则地址与客户端用法
 
-推荐直接访问在线页面一键导入或合成完整配置：[https://guoyingwei6.github.io/clash-academic-rules/](https://guoyingwei6.github.io/clash-academic-rules/)
+在线发布页与本地合成工具：[https://guoyingwei6.github.io/clash-academic-rules/](https://guoyingwei6.github.io/clash-academic-rules/)
 
 - **GitHub Pages（推荐）**：`https://guoyingwei6.github.io/clash-academic-rules/dist/clash-academic-rules.yaml`
 - **GitHub Raw**：`https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main/dist/clash-academic-rules.yaml`
-- **Clash 通用 Deep-Link**：`clash://install-config?url=https%3A%2F%2Fguoyingwei6.github.io%2Fclash-academic-rules%2Fdist%2Fclash-academic-rules.yaml&name=Clash-Academic-Rules`
-- **Clash.app (Hako) 专用 Scheme**：`hako://install-config?url=https%3A%2F%2Fguoyingwei6.github.io%2Fclash-academic-rules%2Fdist%2Fclash-academic-rules.yaml&name=Clash-Academic-Rules`
+- **协议直链（按独立 Profile 导入，不含节点）**：
+  - `clash://install-config?url=https%3A%2F%2Fguoyingwei6.github.io%2Fclash-academic-rules%2Fdist%2Fclash-academic-rules.yaml&name=Clash-Academic-Rules`
+  - `hako://install-config?url=https%3A%2F%2Fguoyingwei6.github.io%2Fclash-academic-rules%2Fdist%2Fclash-academic-rules.yaml&name=Clash-Academic-Rules`
 
 > [!NOTE]
-> 上述直链提供的是**纯规则模板**（不含任何节点与订阅）。在 **Clash.app（Hako）** 中将其导入为「规则方案」并绑定个人节点源即可自动更新；**Clash Verge Rev / Mihomo Party / FlClash** 用户请使用网页端「本地合并节点」或直接参考下方扩展指南合成后导入。
+> 上述直链提供的是**纯规则模板**（不含节点、默认关闭 TUN）：
+> - **Clash.app（Hako）推荐用法**：复制 GitHub Pages 链接后进入 **「规则库 → 添加规则方案 → 通过链接导入规则方案」**，再到 **「配置管理 → 选择节点来源和规则方案」** 搭配你在 **「节点库」** 维护的订阅/自建/链式节点，即可让规则与个人节点完全解耦、独立自动更新。请勿直接把协议直链当作含节点的完整配置启用。
+> - **Clash Verge Rev / Mihomo Party / FlClash**：请使用网页端 **「本地合并节点」** 合成后导入（导入客户端后按需手动开启 TUN）。
+> - **本地添加个人例外规则**：若需要额外的个人直连/代理域名，无需修改公共规则；在 Clash.app 的 **「配置管理 → 个人规则（标准覆写模式）」** 本地添加即可，规则方案自动更新时不会被覆盖。
 
 ---
 

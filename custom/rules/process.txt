@@ -1,5 +1,4 @@
-# 桌面端进程分流规则（23 条，涵盖 AI 客户端、即时通讯、文献管理与办公套件）
-PROCESS-NAME,Foxmail,AI
+# 桌面端进程分流规则（20 条，涵盖 12 条 AI 客户端、即时通讯、云盘与文献管理）
 PROCESS-NAME,Claude.exe,AI
 PROCESS-NAME,Cursor.exe,AI
 PROCESS-NAME,ChatGPT.exe,AI
@@ -20,5 +19,3 @@ PROCESS-NAME,zotero.exe,全局直连
 PROCESS-NAME,zotero,全局直连
 PROCESS-NAME,EndNote.exe,全局直连
 PROCESS-NAME,EndNote,全局直连
-PROCESS-NAME,wpsoffice,节点选择
-PROCESS-NAME,wpscloudsvr,节点选择

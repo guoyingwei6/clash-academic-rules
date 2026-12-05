@@ -2,7 +2,7 @@
 
 constants:
   # 自动过滤机场信息提示、低倍率与非节点条目
-  info_exclude_regex: '(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|测试|ISP|\ball\b|免费|低倍率|0\.[0-9]x'
+  info_exclude_regex: '(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|0\.[0-9]x'
   health_check:
     url: https://www.gstatic.com/generate_204
     interval: 300

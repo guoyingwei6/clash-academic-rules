@@ -11,7 +11,7 @@
 - `examples/` — 脱敏后的本地节点与个人扩展覆写示例（含 `REPLACE_WITH_YOUR_` 占位符）
 - `agent/` — AI Agent 一键引导配置 Prompt（`install.prompt.md`）与技能说明（`SKILL.md`）
 - `docs/assets/` — README 与工作台共用的深/浅双主题全景路由 SVG
-- `index.html` — GitHub Pages 发布页、一键导入入口与 100% 本地浏览器节点合并工具
+- `index.html` — GitHub Pages 发布页、纯规则复制入口与 100% 本地浏览器节点合并工具
 - `.github/workflows/update.yml` — CI 流程，push / 每日定时 / 手动触发构建、`mihomo -t` 校验并部署 GitHub Pages
 
 ## `custom/` 目录文件说明
@@ -19,7 +19,7 @@
 | 文件 / 目录 | 作用 |
 |-------------|------|
 | `header.txt` | 输出 YAML 头部注释模板，支持 `{date}` 占位符 |
-| `general.yaml` | 通用内核参数、`sniffer` 嗅探与 `tun` 配置（含 RFC1918 与 Tailscale 旁路） |
+| `general.yaml` | 通用内核参数、`sniffer` 嗅探与 `tun` 预设（默认关闭 `tun.enable: false`，预设 RFC1918 与 Tailscale 旁路） |
 | `dns.yaml` | `fake-ip`、国内外 DoH 与 `nameserver-policy` 分流解析配置 |
 | `rule-providers.yaml` | Loyalsoldier 与 blackmatrix7 25 个规则集合声明 |
 | `groups.yaml` | 21 个通用策略组定义（主要分组与自动测速组均开启 `include-all`） |
@@ -29,7 +29,7 @@
 | `rules/academic.txt` | 36 条主流学术出版商与文献数据库直连规则 |
 | `rules/direct-extra.txt` | 额外直连域名补充 |
 | `rules/proxy-extra.txt` | 额外海外代理域名补充 |
-| `rules/process.txt` | 23 条桌面客户端 `PROCESS-NAME` 进程规则 |
+| `rules/process.txt` | 20 条桌面客户端 `PROCESS-NAME` 进程规则 |
 | `rules/rule-order.txt` | 全局规则拼装顺序模板 |
 
 ## 重要注意事项

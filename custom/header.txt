@@ -7,12 +7,12 @@
 # 使用说明：
 # 1. 本文件为纯规则与策略组骨架，不包含任何机场订阅 URL 或节点密钥，请勿单独运行。
 # 2. 零节点命名约束：所有主要 select 策略组与「⚡️ 自动选择」均已开启 include-all，无论你的订阅或自定义节点如何命名，导入后都会自动出现在策略组列表中供直接选择。
-# 3. Clash.app (Hako) 用户可直接导入为「规则方案」并绑定个人节点源；其他客户端可使用在线工作台本地合成后导出，或按需在本地添加 dialer-proxy / fallback 扩展。
+# 3. Clash.app (Hako) 用户请复制链接到「规则库 → 添加规则方案 → 通过链接导入规则方案」并绑定个人节点库；其他客户端可使用在线工作台本地合成后导出，或按需在本地添加 dialer-proxy / fallback 扩展。
 #
 # 核心特性：
 # - 学术直连：36 个主流学术数据库/期刊域名 + blackmatrix7 Scholar + Zotero/EndNote 进程直连
-# - AI 全覆盖：58 个 AI 与 Apple Intelligence 域名 + OpenAI/Claude/Gemini 规则集 + 13 条 AI 客户端进程分流
+# - AI 全覆盖：58 个 AI 与 Apple Intelligence 域名 + OpenAI/Claude/Gemini 规则集 + 12 条 AI 客户端进程分流
 # - 国内高频防护：农行 msmp 防检测 REJECT、jpush/iCost/WeChat/ChinaMobile/OneDrive/.cn 直连
 # - 全量广告拦截：blackmatrix7 Advertising + Loyalsoldier reject + 代理前 QUIC (UDP/443) 屏蔽
-# - 分层 DNS + TUN 优化：fake-ip、国内/学术 DoH 分流、Tailscale (100.64.0.0/10) 旁路保护
+# - 分层 DNS + 预设 TUN 参数：fake-ip、国内/学术 DoH 分流；TUN 默认关闭（按需在客户端开启），已预设内网与 Tailscale (100.64.0.0/10) 旁路
 # ============================================================================
