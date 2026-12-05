@@ -1312,24 +1312,23 @@
       }
 
       function parseCustomNodes(rawText) {
-        var trimmed = String(rawText || '').trim();
-        if (!trimmed) {
+        var raw = String(rawText || '');
+        if (!raw.trim()) {
           return { items: [], invalid: false };
         }
 
-        var lines = trimmed.replace(/\r\n/g, '\n').split('\n');
-        if (/^\s*proxies\s*:\s*(?:#.*)?$/.test(lines[0])) {
-          lines = lines.slice(1);
-        }
-
+        var lines = raw.replace(/\r\n/g, '\n').split('\n');
         var blocks = [];
         var current = null;
         var baseIndent = null;
+        var started = false;
 
         for (var i = 0; i < lines.length; i++) {
           var line = lines[i];
           if (!line.trim() || /^\s*#/.test(line)) {
-            if (current) current.push(line);
+            continue;
+          }
+          if (!started && /^\s*proxies\s*:\s*(?:#.*)?$/.test(line)) {
             continue;
           }
 
@@ -1340,6 +1339,7 @@
               if (current) blocks.push(current);
               baseIndent = indentLen;
               current = [line];
+              started = true;
               continue;
             }
           }
@@ -1352,13 +1352,14 @@
 
         var items = [];
         blocks.forEach(function (blk) {
-          var cleaned = blk.filter(function (l) { return l.trim() !== ''; });
+          var cleaned = blk.filter(function (l) { return l.trim() !== '' && !/^\s*#/.test(l); });
           if (cleaned.length === 0) return;
 
           var firstLine = cleaned[0];
           var firstIndent = firstLine.match(/^(\s*)/)[1].length;
           var normalizedLines = cleaned.map(function (l) {
-            var stripped = l.length >= firstIndent ? l.slice(firstIndent) : l.trimStart();
+            var lead = l.match(/^(\s*)/)[1].length;
+            var stripped = l.slice(Math.min(lead, firstIndent));
             return '  ' + stripped;
           });
 
@@ -1528,9 +1529,27 @@
           els.customNodesStatus.textContent = '未能识别节点列表，请确认以 "- name: ..." 或 "- { name: ... }" 开头。';
           checks.push({ level: 'err', text: '自定义节点 YAML 格式无效，未识别到 name 字段' });
           hasCriticalError = true;
+        } else if (parsedCustom.items.length > 0 && isPlaceholderText(state.customNodesRaw)) {
+          els.customNodesStatus.textContent = '检测到未替换的示例占位符（如 REPLACE_WITH_YOUR_ 或 example.com），请替换为真实节点参数。';
+          checks.push({ level: 'err', text: '自定义节点仍包含示例占位符，请替换为真实参数' });
+          hasCriticalError = true;
         } else if (parsedCustom.items.length > 0) {
-          els.customNodesStatus.textContent = '已识别 ' + parsedCustom.items.length + ' 个自定义节点（无需改名，自动纳管至策略组）。';
-          checks.push({ level: 'ok', text: '已加入 ' + parsedCustom.items.length + ' 个自定义节点' });
+          var seenCustomNames = {};
+          var dupCustomName = null;
+          parsedCustom.items.forEach(function (it) {
+            if (seenCustomNames[it.name] && !dupCustomName) {
+              dupCustomName = it.name;
+            }
+            seenCustomNames[it.name] = true;
+          });
+          if (dupCustomName) {
+            els.customNodesStatus.textContent = '检测到重复的自定义节点名称「' + dupCustomName + '」，请保证节点名称唯一。';
+            checks.push({ level: 'err', text: '自定义节点存在重复名称：' + dupCustomName });
+            hasCriticalError = true;
+          } else {
+            els.customNodesStatus.textContent = '已识别 ' + parsedCustom.items.length + ' 个自定义节点（无需改名，自动纳管至策略组）。';
+            checks.push({ level: 'ok', text: '已加入 ' + parsedCustom.items.length + ' 个自定义节点' });
+          }
         } else {
           els.customNodesStatus.textContent = '支持任意节点命名，导入后会自动出现在「节点选择」「AI」「⚡️ 自动选择」等主要策略组中；如要走中转链式落地，在对应节点里添一行 dialer-proxy: "⚡️ 自动选择"（或地区组名）即可。';
         }

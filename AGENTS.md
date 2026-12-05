@@ -20,16 +20,16 @@
 | 文件 / 目录 | 作用 |
 |-------------|------|
 | `header.txt` | 输出 YAML 头部注释模板，支持 `{date}` 占位符 |
-| `general.yaml` | 通用内核参数、`keep-alive`、`store-fake-ip`、`sniffer` 嗅探与 `tun` 预设（默认关闭 `tun.enable: false`，预设 RFC1918 与 Tailscale 旁路） |
-| `dns.yaml` | `fake-ip`（黑名单过滤）、`direct-nameserver`（`system` 置顶）、国内外 DoH 与 `nameserver-policy` 分流配置 |
+| `general.yaml` | 通用内核参数、`keep-alive`、`store-fake-ip`、`sniffer`（HTTP/TLS/QUIC）嗅探与 `tun` 预设（默认关闭 `tun.enable: false`，预设 RFC1918 与 Tailscale 旁路） |
+| `dns.yaml` | `fake-ip`（含 `+.ts.net` 豁免与去重白名单）、`direct-nameserver-follow-policy`、内网/`ts.net`/`edu.cn` 独占 `system` 与国内外 DoH 隔离分流 |
 | `rule-providers.yaml` | MetaCubeX（`.mrs`）、Cats-Team AdRules（`.mrs`）与 Loyalsoldier 共 27 个每日更新规则集合声明 |
-| `groups.yaml` | 23 个通用策略组定义（新增「🎓 学术直连」与「🌍 其他地区」，主要组开启 `include-all` + `exclude-type: Direct`） |
-| `remove_groups.conf` | 需要从配置中移除的低频策略组清单（一行一个） |
-| `rules/direct-core.txt` | 12 条前置核心直连规则（极光推送、`ts.net`、内网/CGNAT CIDR、五大银行、iCost，已剔除被 `tencent` 覆盖项） |
+| `groups.yaml` | 22 个通用策略组定义（含「🎓 学术直连」与「🌍 其他地区」，移除孤立组，修复 `KR`/地区误判与倍率正则，主要组开启 `include-all` + `exclude-type: Direct`） |
+| `remove_groups.conf` | 需要从输出配置中移除的低频策略组清单（一行一个） |
+| `rules/direct-core.txt` | 11 条前置核心直连规则（极光推送、内网/CGNAT CIDR、五大银行、iCost；已剔除被 `tencent`/`private-domain` 覆盖项） |
 | `rules/academic-proxy.txt` | 21 条受限文献检索与学术镜像域名（`Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib`，走 `节点选择`） |
 | `rules/academic-extra.txt` | 22 条生信数据库与开放科研增量域名（已剔除与 MetaCubeX `scholar-cn`/`!cn` 重合及父子冗余，走 `🎓 学术直连`） |
 | `rules/process-academic.txt` | 4 条文献管理桌面进程规则（`Zotero` / `EndNote`，走 `🎓 学术直连`） |
-| `rules/ai-extra.txt` | 32 条零重叠 AI 增量域名（Apple Intelligence / Claude MCP / Antigravity / NotebookLM，编为 `car-ai-domains`） |
+| `rules/ai-extra.txt` | 30 条零重叠 AI 增量域名（Apple Intelligence / Claude MCP / Antigravity / NotebookLM / Hailuo，编为 `car-ai-domains`） |
 | `rules/process-ai.txt` | 14 条桌面 AI 客户端进程规则（与 AI 域名拆分编为 `car-ai-process`） |
 | `rules/direct-extra.txt` | 3 条 Apple 下载分发增量加速域名（已剔除被 `cn-domain` 覆盖项） |
 | `rules/process-direct.txt` | 4 条国内常用桌面客户端进程直连规则（`WeChat` / `OneDrive`） |

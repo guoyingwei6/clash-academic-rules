@@ -26,6 +26,10 @@ sniffer:
       ports:
         - 443
         - 8443
+    QUIC:
+      ports:
+        - 443
+        - 8443
 tun:
   enable: false
   stack: system

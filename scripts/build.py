@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import os
 import re
@@ -49,6 +50,7 @@ ALLOWED_IPV4_LITERALS = {
     "119.29.29.29",
     "198.18.0.1",
     "127.0.0.0",
+    "127.0.0.1",
     "10.0.0.0",
     "172.16.0.0",
     "192.168.0.0",
@@ -93,6 +95,7 @@ GENERIC_SECRET_MARKERS = (
 
 _IPV4_RE = re.compile(r"(?<![0-9.])\d{1,3}(?:\.\d{1,3}){3}(?![0-9.])")
 _URL_RE = re.compile(r"https?://[^\s'\"\\,;>)]+")
+_NESTED_RULE_SET_RE = re.compile(r"\(\s*RULE-SET\s*,\s*([^(),\s]+)\s*\)", re.IGNORECASE)
 
 
 def beijing_today() -> str:
@@ -240,6 +243,12 @@ def check_entries_no_overlap(
         suffixes = [(pat, loc) for rtype, pat, loc in bucket_items if rtype == "DOMAIN-SUFFIX"]
         domains = [(pat, loc) for rtype, pat, loc in bucket_items if rtype == "DOMAIN"]
         keywords = [(pat, loc) for rtype, pat, loc in bucket_items if rtype == "DOMAIN-KEYWORD"]
+        wildcards = [(pat, loc) for rtype, pat, loc in bucket_items if rtype == "DOMAIN-WILDCARD"]
+        cidrs = [
+            (ipaddress.ip_network(pat, strict=False), pat, loc)
+            for rtype, pat, loc in bucket_items
+            if rtype in {"IP-CIDR", "IP-CIDR6"}
+        ]
 
         for s_pat, s_loc in suffixes:
             for p_pat, p_loc in suffixes:
@@ -260,6 +269,23 @@ def check_entries_no_overlap(
                 if kw_pat in t_pat:
                     raise SystemExit(
                         f"[build] 检测到关键词与域名重叠: DOMAIN-KEYWORD,{kw_pat} ({kw_loc}) 已包含 {t_pat} ({t_loc})"
+                    )
+
+        for w_pat, w_loc in wildcards:
+            w_regex = re.compile(
+                "^" + re.escape(w_pat).replace(r"\*", "[^.]*").replace(r"\?", "[^.]").replace(r"\+", ".+") + "$"
+            )
+            for t_pat, t_loc in domains + suffixes:
+                if w_regex.match(t_pat):
+                    raise SystemExit(
+                        f"[build] 检测到通配域名重叠: DOMAIN-WILDCARD,{w_pat} ({w_loc}) 已覆盖 {t_pat} ({t_loc})"
+                    )
+
+        for idx, (net_a, pat_a, loc_a) in enumerate(cidrs):
+            for net_b, pat_b, loc_b in cidrs[idx + 1:]:
+                if net_a.version == net_b.version and net_a.overlaps(net_b):
+                    raise SystemExit(
+                        f"[build] 检测到 CIDR 网段重叠: {pat_a} ({loc_a}) 与 {pat_b} ({loc_b})"
                     )
 
 
@@ -530,12 +556,14 @@ def validate_compiled_config(config: dict[str, Any], rendered_yaml: str) -> None
         group_names.add(name)
 
     valid_targets = group_names | BUILTIN_POLICIES
+    referenced_groups: set[str] = set()
     for grp in groups:
         for member in grp.get("proxies") or []:
             if member not in valid_targets:
                 raise SystemExit(
                     f"[build] 策略组 {grp['name']!r} 引用了不存在的目标组 {member!r}"
                 )
+            referenced_groups.add(member)
 
     providers = set((config.get("rule-providers") or {}).keys())
     for rule_line in config.get("rules") or []:
@@ -547,12 +575,46 @@ def validate_compiled_config(config: dict[str, Any], rendered_yaml: str) -> None
             raise SystemExit(
                 f"[build] 规则引用了不存在的目标组 {target!r}: {rule_line}"
             )
+        referenced_groups.add(target)
         if rule_type == "RULE-SET":
             provider_name = parts[1]
             if provider_name not in providers:
                 raise SystemExit(
                     f"[build] 规则引用了未定义的 rule-provider {provider_name!r}: {rule_line}"
                 )
+        for nested_rp in _NESTED_RULE_SET_RE.findall(rule_line):
+            if nested_rp not in providers:
+                raise SystemExit(
+                    f"[build] 复合规则引用了未定义的 rule-provider {nested_rp!r}: {rule_line}"
+                )
+
+    orphan_groups = [name for name in group_names if name not in referenced_groups]
+    if orphan_groups:
+        raise SystemExit(
+            f"[build] 检测到未被任何规则或策略组引用的孤立策略组: {sorted(orphan_groups)}"
+        )
+
+    fip_list = (config.get("dns") or {}).get("fake-ip-filter") or []
+    seen_fip: set[str] = set()
+    plus_suffixes = [str(x)[2:].lower() for x in fip_list if isinstance(x, str) and x.startswith("+.")]
+    for raw_pat in fip_list:
+        pat = str(raw_pat).lower()
+        if pat in seen_fip:
+            raise SystemExit(f"[build] dns.fake-ip-filter 存在重复条目: {raw_pat!r}")
+        seen_fip.add(pat)
+        if pat.startswith("*."):
+            base = pat[2:]
+            if base in plus_suffixes:
+                raise SystemExit(
+                    f"[build] dns.fake-ip-filter 存在冗余通配: {raw_pat!r} 已被 '+.{base}' 覆盖"
+                )
+        elif pat.startswith("+."):
+            base = pat[2:]
+            for parent in plus_suffixes:
+                if parent != base and base.endswith("." + parent):
+                    raise SystemExit(
+                        f"[build] dns.fake-ip-filter 存在父子后缀重叠: {raw_pat!r} 已被 '+.{parent}' 覆盖"
+                    )
 
     scan_output_safety(OUTPUT_REL, rendered_yaml)
 

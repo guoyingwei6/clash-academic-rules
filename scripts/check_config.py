@@ -14,6 +14,8 @@ import yaml
 BUILTIN_POLICIES = {"DIRECT", "REJECT", "REJECT-DROP", "PASS", "COMPATIBLE"}
 RULE_TRAILING_OPTIONS = {"no-resolve"}
 PLACEHOLDER_PREFIX = "REPLACE_WITH_YOUR_"
+_NESTED_RULE_SET_RE = re.compile(r"\(\s*RULE-SET\s*,\s*([^(),\s]+)\s*\)", re.IGNORECASE)
+_VALID_RULESET_BEHAVIORS = {"domain", "classical", "ipcidr"}
 
 
 def split_rule_parts(rule_line: str) -> list[str]:
@@ -211,7 +213,22 @@ def validate_rules_and_providers(
         if not isinstance(raw_rp, dict):
             errors.append("`rule-providers` 必须是映射对象。")
         else:
-            providers = {str(k) for k in raw_rp.keys()}
+            for rp_name, rp_cfg in raw_rp.items():
+                providers.add(str(rp_name))
+                if not isinstance(rp_cfg, dict):
+                    errors.append(f"`rule-providers.{rp_name}` 必须是 YAML 对象。")
+                    continue
+                behavior = rp_cfg.get("behavior")
+                if behavior is not None and str(behavior) not in _VALID_RULESET_BEHAVIORS:
+                    errors.append(
+                        f"`rule-providers.{rp_name}` 的 `behavior` 无效: `{behavior}`。"
+                    )
+                if str(rp_cfg.get("type", "http")).strip().lower() == "http":
+                    rp_url = str(rp_cfg.get("url", "")).strip()
+                    if not (rp_url.startswith("http://") or rp_url.startswith("https://")):
+                        errors.append(
+                            f"`rule-providers.{rp_name}` 的 `url` 必须以 http:// 或 https:// 开头。"
+                        )
 
     raw_rules = config.get("rules")
     if raw_rules is None:
@@ -225,7 +242,8 @@ def validate_rules_and_providers(
         if not isinstance(item, str):
             errors.append(f"`rules[{idx}]` 必须是字符串。")
             continue
-        parts = split_rule_parts(item.strip())
+        cleaned_rule = item.strip()
+        parts = split_rule_parts(cleaned_rule)
         if len(parts) < 2:
             errors.append(f"`rules[{idx}]` 格式无效: `{item}`")
             continue
@@ -239,6 +257,11 @@ def validate_rules_and_providers(
             if rp_name not in providers:
                 errors.append(
                     f"`rules[{idx}]` 引用了未定义的 rule-provider `{rp_name}`: `{item}`"
+                )
+        for nested_rp in _NESTED_RULE_SET_RE.findall(cleaned_rule):
+            if nested_rp not in providers:
+                errors.append(
+                    f"`rules[{idx}]` 的复合规则引用了未定义的 rule-provider `{nested_rp}`: `{item}`"
                 )
 
     return len(providers), len(raw_rules)
