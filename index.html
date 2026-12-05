@@ -614,39 +614,6 @@
       color: var(--text-secondary);
     }
 
-    .toggle-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      margin-bottom: 14px;
-    }
-
-    .toggle-row input {
-      margin-top: 3px;
-      width: 16px;
-      height: 16px;
-      accent-color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .toggle-title {
-      display: block;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .toggle-sub {
-      display: block;
-      font-size: var(--text-sm);
-      color: var(--text-muted);
-    }
-
     .export-box {
       margin-top: 22px;
       padding: 20px;
@@ -986,16 +953,8 @@
         </details>
 
         <details class="disclosure">
-          <summary>高级选项：农行防检测与自定义 DoH</summary>
+          <summary>高级选项：自定义加密 DoH（可选）</summary>
           <div class="disclosure-body">
-            <label class="toggle-row" for="toggle-abchina">
-              <input type="checkbox" id="toggle-abchina" checked>
-              <span>
-                <span class="toggle-title">启用农行防代理检测拦截</span>
-                <span class="toggle-sub">保留 msmp.abchina.com.cn 到 REJECT，避免掌上银行触发代理提示</span>
-              </span>
-            </label>
-
             <div class="field-col">
               <label for="custom-doh-input">自定义加密 DoH 地址（可选）</label>
               <input type="url" id="custom-doh-input" class="input" placeholder="留空使用内置公共 DoH，例如 https://dns.example.com/dns-query">
@@ -1078,7 +1037,6 @@
         ],
         nextProviderId: 2,
         customNodesRaw: '',
-        enableAbchina: true,
         customDoh: '',
         generatedYaml: ''
       };
@@ -1104,7 +1062,6 @@
         addProviderBtn: document.getElementById('add-provider-btn'),
         customNodesTextarea: document.getElementById('custom-nodes-textarea'),
         customNodesStatus: document.getElementById('custom-nodes-status'),
-        toggleAbchina: document.getElementById('toggle-abchina'),
         customDohInput: document.getElementById('custom-doh-input'),
         validationChecks: document.getElementById('validation-checks'),
         previewStats: document.getElementById('preview-stats'),
@@ -1429,11 +1386,6 @@
         generateAndRender();
       });
 
-      els.toggleAbchina.addEventListener('change', function () {
-        state.enableAbchina = this.checked;
-        generateAndRender();
-      });
-
       els.customDohInput.addEventListener('input', function () {
         state.customDoh = this.value.trim();
         generateAndRender();
@@ -1481,14 +1433,6 @@
         var head = lines.slice(0, insertIdx);
         var tail = lines.slice(insertIdx);
         return head.concat(sectionLines, [''], tail).join('\n').replace(/\n{3,}/g, '\n\n');
-      }
-
-      function removeRuleLine(yamlText, patternRe) {
-        var lines = yamlText.replace(/\r\n/g, '\n').split('\n');
-        var filtered = lines.filter(function (line) {
-          return !patternRe.test(line.trim());
-        });
-        return filtered.join('\n');
       }
 
       function prependDnsNameserver(yamlText, dohUrl) {
@@ -1654,10 +1598,6 @@
             });
           });
           yamlText = upsertTopSection(yamlText, 'proxies', proxyLines, ['proxy-providers', 'proxy-groups', 'rule-providers', 'rules']);
-        }
-
-        if (!state.enableAbchina) {
-          yamlText = removeRuleLine(yamlText, /^-\s*DOMAIN,msmp\.abchina\.com\.cn,REJECT$/);
         }
 
         if (customDoh && customDoh.startsWith('https://') && isValidHttpUrl(customDoh) && !isPlaceholderText(customDoh)) {
