@@ -1,37 +1,120 @@
-# 主流学术出版商、预印本与文献数据库（36 条，保障校园网/机构 IP 直连下载）
-DOMAIN-SUFFIX,ncbi.nlm.nih.gov,全局直连
-DOMAIN-SUFFIX,pubmed.ncbi.nlm.nih.gov,全局直连
-DOMAIN-SUFFIX,arxiv.org,全局直连
-DOMAIN-SUFFIX,sciencedirect.com,全局直连
-DOMAIN-SUFFIX,elsevier.com,全局直连
-DOMAIN-SUFFIX,oup.com,全局直连
-DOMAIN-SUFFIX,academic.oup.com,全局直连
-DOMAIN-SUFFIX,nature.com,全局直连
-DOMAIN-SUFFIX,science.org,全局直连
-DOMAIN-SUFFIX,sciencemag.org,全局直连
-DOMAIN-SUFFIX,springer.com,全局直连
-DOMAIN-SUFFIX,link.springer.com,全局直连
-DOMAIN-SUFFIX,wiley.com,全局直连
-DOMAIN-SUFFIX,onlinelibrary.wiley.com,全局直连
-DOMAIN-SUFFIX,ieee.org,全局直连
-DOMAIN-SUFFIX,acm.org,全局直连
-DOMAIN-SUFFIX,jstor.org,全局直连
-DOMAIN-SUFFIX,sagepub.com,全局直连
-DOMAIN-SUFFIX,tandfonline.com,全局直连
-DOMAIN-SUFFIX,acs.org,全局直连
-DOMAIN-SUFFIX,rsc.org,全局直连
-DOMAIN-SUFFIX,plos.org,全局直连
-DOMAIN-SUFFIX,cell.com,全局直连
-DOMAIN-SUFFIX,pnas.org,全局直连
-DOMAIN-SUFFIX,biorxiv.org,全局直连
-DOMAIN-SUFFIX,medrxiv.org,全局直连
-DOMAIN-SUFFIX,researchgate.net,全局直连
-DOMAIN-SUFFIX,semanticscholar.org,全局直连
-DOMAIN-SUFFIX,webofscience.com,全局直连
-DOMAIN-SUFFIX,scopus.com,全局直连
-DOMAIN-SUFFIX,doi.org,全局直连
-DOMAIN-SUFFIX,crossref.org,全局直连
-DOMAIN-SUFFIX,unpaywall.org,全局直连
-DOMAIN-SUFFIX,cnki.net,全局直连
-DOMAIN-SUFFIX,wanfangdata.com.cn,全局直连
-DOMAIN-SUFFIX,cqvip.com,全局直连
+# ============================================================================
+# 学术三层分流前置补充：受限学术检索（代理） + 核心出版商/生信库（🎓 学术直连）
+# 注意：上方受限学术检索必须排在 scholar-non-cn 之前，防止 Google Scholar 等被误送直连
+# ============================================================================
+
+# --- A. 受限学术检索与文献镜像（强制走代理） ---
+DOMAIN-KEYWORD,scholar.google,谷歌服务
+DOMAIN-SUFFIX,sci-hub.se,节点选择
+DOMAIN-SUFFIX,sci-hub.st,节点选择
+DOMAIN-SUFFIX,sci-hub.ru,节点选择
+DOMAIN-SUFFIX,sci-hub.tw,节点选择
+DOMAIN-SUFFIX,sci-hub.wf,节点选择
+DOMAIN-SUFFIX,sci-hub.mksa.top,节点选择
+DOMAIN-SUFFIX,annas-archive.org,节点选择
+DOMAIN-SUFFIX,annas-archive.se,节点选择
+DOMAIN-SUFFIX,annas-archive.li,节点选择
+DOMAIN-SUFFIX,libgen.is,节点选择
+DOMAIN-SUFFIX,libgen.rs,节点选择
+DOMAIN-SUFFIX,libgen.st,节点选择
+DOMAIN-SUFFIX,libgen.li,节点选择
+DOMAIN-SUFFIX,z-lib.org,节点选择
+DOMAIN-SUFFIX,z-lib.gs,节点选择
+DOMAIN-SUFFIX,z-lib.id,节点选择
+DOMAIN-SUFFIX,z-library.sk,节点选择
+DOMAIN-SUFFIX,1lib.sk,节点选择
+DOMAIN-SUFFIX,singlelogin.re,节点选择
+DOMAIN-SUFFIX,singlelogin.se,节点选择
+DOMAIN-SUFFIX,singlelogin.me,节点选择
+
+# --- B. 主流出版商、全文 PDF CDN、预印本、生命科学/生信与国内文献库（默认 DIRECT，支持面板一键切代理） ---
+DOMAIN-SUFFIX,ncbi.nlm.nih.gov,🎓 学术直连
+DOMAIN-SUFFIX,pubmed.ncbi.nlm.nih.gov,🎓 学术直连
+DOMAIN-SUFFIX,europepmc.org,🎓 学术直连
+DOMAIN-SUFFIX,clinicaltrials.gov,🎓 学术直连
+DOMAIN-SUFFIX,arxiv.org,🎓 学术直连
+DOMAIN-SUFFIX,biorxiv.org,🎓 学术直连
+DOMAIN-SUFFIX,medrxiv.org,🎓 学术直连
+DOMAIN-SUFFIX,sciencedirect.com,🎓 学术直连
+DOMAIN-SUFFIX,sciencedirectassets.com,🎓 学术直连
+DOMAIN-SUFFIX,elsevier.com,🎓 学术直连
+DOMAIN-SUFFIX,els-cdn.com,🎓 学术直连
+DOMAIN-SUFFIX,nature.com,🎓 学术直连
+DOMAIN-SUFFIX,springernature.com,🎓 学术直连
+DOMAIN-SUFFIX,springer.com,🎓 学术直连
+DOMAIN-SUFFIX,link.springer.com,🎓 学术直连
+DOMAIN-SUFFIX,springeropen.com,🎓 学术直连
+DOMAIN-SUFFIX,biomedcentral.com,🎓 学术直连
+DOMAIN-SUFFIX,science.org,🎓 学术直连
+DOMAIN-SUFFIX,sciencemag.org,🎓 学术直连
+DOMAIN-SUFFIX,cell.com,🎓 学术直连
+DOMAIN-SUFFIX,pnas.org,🎓 学术直连
+DOMAIN-SUFFIX,oup.com,🎓 学术直连
+DOMAIN-SUFFIX,academic.oup.com,🎓 学术直连
+DOMAIN-SUFFIX,silverchair-cdn.com,🎓 学术直连
+DOMAIN-SUFFIX,wiley.com,🎓 学术直连
+DOMAIN-SUFFIX,onlinelibrary.wiley.com,🎓 学术直连
+DOMAIN-SUFFIX,literatumonline.com,🎓 学术直连
+DOMAIN-SUFFIX,cambridge.org,🎓 学术直连
+DOMAIN-SUFFIX,annualreviews.org,🎓 学术直连
+DOMAIN-SUFFIX,elifesciences.org,🎓 学术直连
+DOMAIN-SUFFIX,frontiersin.org,🎓 学术直连
+DOMAIN-SUFFIX,mdpi.com,🎓 学术直连
+DOMAIN-SUFFIX,plos.org,🎓 学术直连
+DOMAIN-SUFFIX,thelancet.com,🎓 学术直连
+DOMAIN-SUFFIX,nejm.org,🎓 学术直连
+DOMAIN-SUFFIX,bmj.com,🎓 学术直连
+DOMAIN-SUFFIX,jamanetwork.com,🎓 学术直连
+DOMAIN-SUFFIX,cshlp.org,🎓 学术直连
+DOMAIN-SUFFIX,embopress.org,🎓 学术直连
+DOMAIN-SUFFIX,rupress.org,🎓 学术直连
+DOMAIN-SUFFIX,biologists.com,🎓 学术直连
+DOMAIN-SUFFIX,ieee.org,🎓 学术直连
+DOMAIN-SUFFIX,acm.org,🎓 学术直连
+DOMAIN-SUFFIX,jstor.org,🎓 学术直连
+DOMAIN-SUFFIX,sagepub.com,🎓 学术直连
+DOMAIN-SUFFIX,tandfonline.com,🎓 学术直连
+DOMAIN-SUFFIX,acs.org,🎓 学术直连
+DOMAIN-SUFFIX,rsc.org,🎓 学术直连
+DOMAIN-SUFFIX,asm.org,🎓 学术直连
+DOMAIN-SUFFIX,aps.org,🎓 学术直连
+DOMAIN-SUFFIX,aip.org,🎓 学术直连
+DOMAIN-SUFFIX,iop.org,🎓 学术直连
+DOMAIN-SUFFIX,optica.org,🎓 学术直连
+DOMAIN-SUFFIX,karger.com,🎓 学术直连
+DOMAIN-SUFFIX,degruyter.com,🎓 学术直连
+DOMAIN-SUFFIX,brill.com,🎓 学术直连
+DOMAIN-SUFFIX,worldscientific.com,🎓 学术直连
+DOMAIN-SUFFIX,ensembl.org,🎓 学术直连
+DOMAIN-SUFFIX,ebi.ac.uk,🎓 学术直连
+DOMAIN-SUFFIX,uniprot.org,🎓 学术直连
+DOMAIN-SUFFIX,rcsb.org,🎓 学术直连
+DOMAIN-SUFFIX,genome.ucsc.edu,🎓 学术直连
+DOMAIN-SUFFIX,genome.jp,🎓 学术直连
+DOMAIN-SUFFIX,kegg.jp,🎓 学术直连
+DOMAIN-SUFFIX,gnomad.broadinstitute.org,🎓 学术直连
+DOMAIN-SUFFIX,gtexportal.org,🎓 学术直连
+DOMAIN-SUFFIX,string-db.org,🎓 学术直连
+DOMAIN-SUFFIX,reactome.org,🎓 学术直连
+DOMAIN-SUFFIX,broadinstitute.org,🎓 学术直连
+DOMAIN-SUFFIX,sanger.ac.uk,🎓 学术直连
+DOMAIN-SUFFIX,researchgate.net,🎓 学术直连
+DOMAIN-SUFFIX,semanticscholar.org,🎓 学术直连
+DOMAIN-SUFFIX,openalex.org,🎓 学术直连
+DOMAIN-SUFFIX,dimensions.ai,🎓 学术直连
+DOMAIN-SUFFIX,webofscience.com,🎓 学术直连
+DOMAIN-SUFFIX,webofknowledge.com,🎓 学术直连
+DOMAIN-SUFFIX,clarivate.com,🎓 学术直连
+DOMAIN-SUFFIX,scopus.com,🎓 学术直连
+DOMAIN-SUFFIX,doi.org,🎓 学术直连
+DOMAIN-SUFFIX,crossref.org,🎓 学术直连
+DOMAIN-SUFFIX,unpaywall.org,🎓 学术直连
+DOMAIN-SUFFIX,orcid.org,🎓 学术直连
+DOMAIN-SUFFIX,zenodo.org,🎓 学术直连
+DOMAIN-SUFFIX,figshare.com,🎓 学术直连
+DOMAIN-SUFFIX,datadryad.org,🎓 学术直连
+DOMAIN-SUFFIX,cnki.net,🎓 学术直连
+DOMAIN-SUFFIX,wanfangdata.com.cn,🎓 学术直连
+DOMAIN-SUFFIX,cqvip.com,🎓 学术直连
+DOMAIN-SUFFIX,chaoxing.com,🎓 学术直连
+DOMAIN-SUFFIX,sslibrary.com,🎓 学术直连

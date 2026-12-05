@@ -21,22 +21,22 @@
 
 | 优先级与类别 | 核心覆盖范围 | 命中策略组 | 默认出口（以及可手选扩展） |
 |---|---|---|---|
-| **P1 广告拦截与防检测** | 农行 `msmp` 防检测、`Advertising` + `reject`、代理前 `QUIC (UDP 443)` | `REJECT` / `广告过滤` | `REJECT`（阻断丢弃） |
-| **P2 学术直连与文献工具** | 36 个学术出版商与数据库（Nature/IEEE/Elsevier/arXiv/CNKI）、`Scholar`、`Zotero`/`EndNote` | `DIRECT` / `全局直连` | `DIRECT`（走校园网/机构 IP 直连） |
-| **P3 AI 全域路由** | 58 个 AI 与 Apple Intelligence 域名、`OpenAI`/`Claude`/`Gemini` 规则集、12 条桌面 AI 进程 | `AI` | 默认 `节点选择` / `⚡️ 自动选择`；组内已开启 `include-all`，可直接手选任意自建或链式节点 |
-| **P4 海外专项与常见服务** | `Telegram`(含 CIDR)、`GitHub`、`YouTube`、`TikTok`、`X`、`google`、`apple`、`Microsoft`、`Gmail` | 对应 8 个专项组 + `节点选择` | `微软服务` 默认 `DIRECT`；其余服务默认 `节点选择`（可按服务手选地区组或个人节点） |
-| **P5 通用海外代理** | `proxy` + `gfw` + `tld-not-cn` 规则集 | `节点选择` | `⚡️ 自动选择` 与 6 大地区测速组（也可手选任意本地自定义节点） |
-| **P6 国内刚需与最终兜底** | 内网/Tailscale、`.cn`、`WeChat`、`ChinaMobile`、`jpush`、`DeepSeek`/`Kimi`、`direct`/Geo-CN；末尾 `MATCH` | 国内 → `DIRECT` / `全局直连`<br>`MATCH` → `漏网之鱼` | 国内 `DIRECT` 直连；`MATCH` 默认 `⚡️ 自动选择` |
+| **P1 防误杀与精准去广告** | 农行 `msmp` 防检测、`AdRules (.mrs)` + `reject`、精准拦截海外代理侧 `QUIC (UDP 443)` | `REJECT` / `广告过滤` | `REJECT`（置于金融与学术域之后防误杀，且不误伤国内应用） |
+| **P2 学术三层分流** | `Google Scholar` / `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 代理；90 个出版商与生信数据库、`scholar-cn`/`scholar-!cn (.mrs)`、`Zotero`/`EndNote` | `谷歌服务` / `节点选择`<br>`🎓 学术直连` | 受限检索固定走代理；出版商与文献库进 `🎓 学术直连`（默认 `DIRECT`，支持一键切代理） |
+| **P3 AI 全域路由** | 117 条 AI / Claude MCP / Antigravity / Cursor / Windsurf / Hugging Face / Apple AI 域名、`category-ai-!cn (.mrs)`、14 条桌面 AI 进程 | `AI` | 默认 `节点选择` / `⚡️ 自动选择`；开启 `include-all` 可直接手选任意自建或链式节点 |
+| **P4 国内 CDN 与海外专项** | `Apple-CN`、`Microsoft@CN`、`Steam@CN`、`GooglePlay@CN` 先直连；`Telegram`、`GitHub`、`YouTube`、`TikTok`、`X`、`Google`、`Apple`、`Microsoft`、IP 泄露检测域 | `DIRECT` 与对应 8 个专项组 | 国内 CDN 直连；`微软服务` 默认 `DIRECT`，其余专项默认 `节点选择` |
+| **P5 通用海外与国内域名** | `gfw (.mrs)` + `geolocation-!cn (.mrs)`；`.cn` + `cn-domain (.mrs)` | `节点选择` / `全局直连` | `⚡️ 自动选择`、6 大地区组与 `🌍 其他地区`；`.cn` 走 `全局直连` |
+| **P6 纯 IP 置底与兜底** | 五大银行/微信/`ts.net`/内网与置底 `private-ip`/`telegram-ip`/`cn-ip`/`GEOIP`（全带 `no-resolve`）；末尾 `MATCH` | 国内 → `DIRECT` / `全局直连`<br>`MATCH` → `漏网之鱼` | 纯 IP 置底避免域名阶段 DNS 泄露；`MATCH` 默认 `⚡️ 自动选择` |
 
 ---
 
 ## 核心特性
 
-1. **学术直连保障** — 36 个主流出版商与文献数据库域名直连 + blackmatrix7 `Scholar` 规则集 + `Zotero` / `EndNote` 进程直连，保障校园网与机构权限正常下载全文。
-2. **AI 全域覆盖** — 58 个 AI 与 Apple Intelligence 域名 + `OpenAI` / `Claude` / `Gemini` 规则集 + 12 条桌面端 AI 进程，统一汇聚进 `AI` 策略组集中管理出口。
-3. **零节点命名约束（`include-all` 开箱即用）** — 所有主要 `select` 策略组与 `⚡️ 自动选择` 均开启 `include-all: true` 并自动过滤“官网 / 流量 / 过期 / 0.x 低倍率”等无效条目。无论本地节点起什么名字（含 `ISP` 家宽节点），导入后都会自动现身列表，无需改名加前缀。
-4. **国内刚需直连与防检测** — `WeChat`、`ChinaMobile`、`jpush.cn`、`icostapp.com` 与 `.cn` 前置直连；内置农行 `msmp.abchina.com.cn -> REJECT` 与代理前 `QUIC (UDP 443)` 阻断。
-5. **分层 DNS 与 TUN 预设** — `fake-ip`（`198.18.0.1/16`）+ `respect-rules: true`、国内外与学术出版商分流 DoH；TUN 默认关闭（按需在客户端开启），已预设旁路 RFC1918 内网及 Tailscale `100.64.0.0/10`。
+1. **学术三层分流（核心特色）** — 把 `Google Scholar` / `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 从学术直连集合中前置剥离并走代理，避免被直连规则截胡打不开；90 个出版商、全文 PDF CDN 与生信数据库 + 每日更新的 `MetaCubeX scholar-cn/!cn` + `Zotero` / `EndNote` 进程全部汇入独立 **`🎓 学术直连`** 组，校内默认 `DIRECT` 保机构订阅权限，校外可一键切代理。
+2. **AI 全域覆盖（核心特色）** — 117 条 AI、Claude MCP、Antigravity、Gemini/NotebookLM、Cursor/Windsurf、Hugging Face 与 Apple Intelligence 域名 + `MetaCubeX category-ai-!cn (.mrs)` + 14 条桌面 AI 进程，刻意剔除 `sentry` / `datadog` / `stripe` 等宽泛第三方域名，防止普通流量挤占 AI 节点额度。
+3. **零节点命名约束 + `🌍 其他地区` 兜底** — 所有主要 `select` 组与 `⚡️ 自动选择` 均开启 `include-all: true` + `exclude-type: Direct`，过滤中英文官网/剩余流量/过期/低倍率提示（**故意保留 `ISP` 与 `测试` 字样**，不误杀家宽与自建节点）；港台日新韩美之外的欧亚节点自动汇入 **`🌍 其他地区`**。
+4. **全量原生 `.mrs` 规则集与防泄露序** — 全面迁移自已归档的 `blackmatrix7`，改用每日自动构建的 `MetaCubeX/meta-rules-dat`（`.mrs`）与 `Cats-Team/AdRules`（`.mrs`）+ `Loyalsoldier`，严格遵循「纯域名/进程前置 → 精准海外代理侧 QUIC 阻断 → 纯 IP 置底 + `no-resolve`」。
+5. **分层 DNS（`direct-nameserver`）与预设 TUN 参数** — `fake-ip`（`198.18.0.1/16`、`store-fake-ip`）+ 移除海外代理域的白名单 + `direct-nameserver`（`system` 置顶兼顾高校内网 DNS 与全量直连解析）；TUN 默认关闭（按需在客户端开启），已预设旁路 RFC1918 内网及 Tailscale（`100.64.0.0/10` + `ts.net`）。
 6. **纯静态本地合成** — 在线网页工作台 100% 在浏览器内存中合成 `clash-custom.yaml`，订阅链接、节点密钥与个人扩展均不离开本机。
 
 ---
@@ -66,7 +66,7 @@
 ### 1. 仅使用订阅，或加入普通自建节点（任意命名）
 
 直接通过网页「本地合并节点」粘贴订阅链接和自定义节点 YAML 即可，节点保持原名（例如 `My-Custom-VPS`）：
-- `⚡️ 自动选择` 与 6 大地区测速组会自动收录所有节点并排除提示节点。
+- `⚡️ 自动选择`、6 大地区测速组与 `🌍 其他地区` 会自动收录所有节点并排除信息提示节点。
 - `节点选择`、`AI`、各专项服务组已开启 `include-all: true`，在客户端策略面板里可直接点选你的自建节点，无需添加任何特殊前缀。
 
 ### 2. 配置双跳链式出站（订阅作中转 → 独立落地出口）
@@ -119,9 +119,9 @@ extra-proxy-groups:
 
 ## 导入后 3 步快速验收清单
 
-1. **检查测速与地区组**：确认 `⚡️ 自动选择` 与香港/台湾/日本/新加坡/韩国/美国 6 个地区组能正常加载节点并测出延迟，且信息提示节点已被过滤。
-2. **验证学术直连与 AI 路由**：访问国内 `.cn` 站点、微信与学术出版商（如 `nature.com`、`ieeexplore.ieee.org`）查看日志命中 `DIRECT` / `Scholar`；访问 OpenAI / Claude / Gemini 查看命中 `AI`。
-3. **验证自定义或链式节点（如配置）**：在 `AI` 或 `节点选择` 中确认能直接看到并选中你的自定义节点；如配置了 `dialer-proxy`，核对出口 IP 为落地端而非直连本机或中转 IP。
+1. **检查测速与地区组**：确认 `⚡️ 自动选择`、港台日新韩美 6 大地区组与 `🌍 其他地区` 能正常加载节点，且信息提示节点已被过滤（`ISP` / `测试` 节点保持可见）。
+2. **验证学术三层与 AI 路由**：访问 `nature.com` / `ieeexplore.ieee.org` 应命中 `🎓 学术直连`（可一键切换代理），访问 `scholar.google.com` 应命中 `谷歌服务`；访问 Claude / ChatGPT / Gemini / Hugging Face 应命中 `AI`。
+3. **验证自定义或链式节点（如配置）**：在 `AI` 或 `节点选择` 中确认能直接看到并选中你的自定义节点；如配置了 `dialer-proxy`，访问 `ipinfo.io` 核对出口 IP 为落地端而非直连本机或中转 IP。
 
 ---
 
@@ -136,7 +136,7 @@ python3 scripts/check_config.py <你的合并配置文件.yaml>
 
 ## 致谢
 
-- [MetaCubeX / mihomo](https://github.com/MetaCubeX/mihomo) — 新一代 Clash 内核
-- [Loyalsoldier / clash-rules](https://github.com/Loyalsoldier/clash-rules) — 基础分流规则集合
-- [blackmatrix7 / ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) — 广告、Scholar 学术、WeChat、ChinaMobile 与 AI 规则集
-- [LOWERTOP / Shadowrocket](https://github.com/LOWERTOP/Shadowrocket) — 策略分组架构参考
+- [MetaCubeX / mihomo](https://github.com/MetaCubeX/mihomo) 与 [MetaCubeX / meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) — Mihomo 内核与每日更新 `.mrs` 规则集
+- [Cats-Team / AdRules](https://github.com/Cats-Team/AdRules) 与 [Loyalsoldier / clash-rules](https://github.com/Loyalsoldier/clash-rules) — 去广告与基础规则集合
+- [SukkaW / Surge](https://github.com/SukkaW/Surge)、[powerfullz / override-rules](https://github.com/powerfullz/override-rules) 与 [n0de-sudo / Perfect-Rules](https://github.com/n0de-sudo/Perfect-Rules) — 纯域名优先防泄露架构、AI 域名整理与地区排除思路参考
+- [LOWERTOP / Shadowrocket](https://github.com/LOWERTOP/Shadowrocket) — 代理侧 QUIC 与国内金融直连防误杀思路参考

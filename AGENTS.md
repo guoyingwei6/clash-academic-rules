@@ -19,17 +19,17 @@
 | 文件 / 目录 | 作用 |
 |-------------|------|
 | `header.txt` | 输出 YAML 头部注释模板，支持 `{date}` 占位符 |
-| `general.yaml` | 通用内核参数、`sniffer` 嗅探与 `tun` 预设（默认关闭 `tun.enable: false`，预设 RFC1918 与 Tailscale 旁路） |
-| `dns.yaml` | `fake-ip`、国内外 DoH 与 `nameserver-policy` 分流解析配置 |
-| `rule-providers.yaml` | Loyalsoldier 与 blackmatrix7 25 个规则集合声明 |
-| `groups.yaml` | 21 个通用策略组定义（主要分组与自动测速组均开启 `include-all`） |
+| `general.yaml` | 通用内核参数、`keep-alive`、`store-fake-ip`、`sniffer` 嗅探与 `tun` 预设（默认关闭 `tun.enable: false`，预设 RFC1918 与 Tailscale 旁路） |
+| `dns.yaml` | `fake-ip`（黑名单过滤）、`direct-nameserver`（`system` 置顶）、国内外 DoH 与 `nameserver-policy` 分流配置 |
+| `rule-providers.yaml` | MetaCubeX（`.mrs`）、Cats-Team AdRules（`.mrs`）与 Loyalsoldier 共 27 个每日更新规则集合声明 |
+| `groups.yaml` | 23 个通用策略组定义（新增「🎓 学术直连」与「🌍 其他地区」，主要组开启 `include-all` + `exclude-type: Direct`） |
 | `remove_groups.conf` | 需要从配置中移除的低频策略组清单（一行一个） |
-| `rules/top-direct-reject.txt` | 前置拦截与刚需直连规则（农行防检测、极光推送、`.cn`、iCost、LAN/Tailscale） |
-| `rules/ai.txt` | 58 条 AI 服务与 Apple Intelligence 补充域名规则 |
-| `rules/academic.txt` | 36 条主流学术出版商与文献数据库直连规则 |
+| `rules/top-direct-reject.txt` | 前置防检测与刚需规则（农行防检测、极光推送、五大银行、微信核心域、`ts.net`、iCost、LAN/Tailscale） |
+| `rules/ai.txt` | 117 条 AI、Claude MCP、Antigravity、Cursor/Windsurf、Hugging Face 与 Apple Intelligence 核心域名 |
+| `rules/academic.txt` | 112 条学术三层分流域名（22 条受限学术检索走代理 + 90 个主流出版商/PDF CDN/生信/国内文献库走 `🎓 学术直连`） |
 | `rules/direct-extra.txt` | 额外直连域名补充 |
-| `rules/proxy-extra.txt` | 额外海外代理域名补充 |
-| `rules/process.txt` | 20 条桌面客户端 `PROCESS-NAME` 进程规则 |
+| `rules/proxy-extra.txt` | 额外海外代理、邮件与出口 IP / DNS 泄露检测域名 |
+| `rules/process.txt` | 22 条桌面客户端 `PROCESS-NAME` 进程规则（AI 客户端、微信、OneDrive、Zotero/EndNote） |
 | `rules/rule-order.txt` | 全局规则拼装顺序模板 |
 
 ## 重要注意事项

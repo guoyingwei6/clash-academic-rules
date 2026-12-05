@@ -1,8 +1,10 @@
-# 策略组定义（单一通用规则配置：零命名限制，开启 include-all 自动纳管任意本地订阅与节点）
+# 策略组定义（23 组：单一通用规则架构，含「🎓 学术直连」与「🌍 其他地区」，开启 include-all 与 exclude-type: Direct）
 
 constants:
-  # 自动过滤机场信息提示、低倍率与非节点条目
-  info_exclude_regex: '(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|0\.[0-9]x'
+  # 自动过滤中英文机场信息提示、低倍率与非节点条目（故意保留 ISP / 测试字样，防止误杀家宽与自建节点）
+  info_exclude_regex: '(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|0\.[0-9]x|traffic|expire|expired|subscription|reset|official|website'
+  # 其他地区专属排除正则（纯 Go RE2 语法，排除信息提示 + 港/台/日/新/韩/美六大地区）
+  other_region_exclude_regex: '(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|0\.[0-9]x|traffic|expire|expired|subscription|reset|official|website|🇭🇰|港|hong\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)|🇹🇼|台|tai\s*wan|taipei|新北|彰化|(?:^|[^a-z])twn?(?:[^a-z]|$)|🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)|🇸🇬|坡|狮城|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)|🇰🇷|韩|首尔|春川|korea|seoul|(?:^|[^a-z])kor?(?:[^a-z]|$)|🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)'
   health_check:
     url: https://www.gstatic.com/generate_204
     interval: 300
@@ -15,6 +17,7 @@ groups:
   - name: 节点选择
     type: select
     include-all: true
+    exclude-type: Direct
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/adjust.svg
     proxies:
@@ -25,18 +28,39 @@ groups:
       - 🇸🇬 新加坡节点
       - 🇰🇷 韩国节点
       - 🇺🇸 美国节点
+      - 🌍 其他地区
       - 全局直连
 
   - name: ⚡️ 自动选择
     type: url-test
     include-all: true
+    exclude-type: Direct
     tolerance: 80
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/speed.svg
 
+  - name: 🎓 学术直连
+    type: select
+    include-all: true
+    exclude-type: Direct
+    exclude-filter: $info_exclude_regex
+    icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/link.svg
+    proxies:
+      - DIRECT
+      - 节点选择
+      - ⚡️ 自动选择
+      - 🇭🇰 香港节点
+      - 🇹🇼 台湾节点
+      - 🇯🇵 日本节点
+      - 🇸🇬 新加坡节点
+      - 🇰🇷 韩国节点
+      - 🇺🇸 美国节点
+      - 🌍 其他地区
+
   - name: AI
     type: select
     include-all: true
+    exclude-type: Direct
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/chatgpt.svg
     proxies:
@@ -48,11 +72,13 @@ groups:
       - 🇹🇼 台湾节点
       - 🇰🇷 韩国节点
       - 🇭🇰 香港节点
+      - 🌍 其他地区
       - 全局直连
 
   - name: 谷歌服务
     type: select
     include-all: true
+    exclude-type: Direct
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/google.svg
     proxies:
@@ -64,11 +90,13 @@ groups:
       - 🇸🇬 新加坡节点
       - 🇰🇷 韩国节点
       - 🇺🇸 美国节点
+      - 🌍 其他地区
       - 全局直连
 
   - name: YouTube
     type: select
     include-all: true
+    exclude-type: Direct
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/youtube.svg
     proxies:
@@ -80,11 +108,13 @@ groups:
       - 🇸🇬 新加坡节点
       - 🇰🇷 韩国节点
       - 🇺🇸 美国节点
+      - 🌍 其他地区
       - 全局直连
 
   - name: 电报消息
     type: select
     include-all: true
+    exclude-type: Direct
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/telegram.svg
     proxies:
@@ -96,11 +126,13 @@ groups:
       - 🇸🇬 新加坡节点
       - 🇰🇷 韩国节点
       - 🇺🇸 美国节点
+      - 🌍 其他地区
       - 全局直连
 
   - name: TikTok
     type: select
     include-all: true
+    exclude-type: Direct
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/xiaolin-007/clash@main/icon/tiktok.svg
     proxies:
@@ -112,11 +144,13 @@ groups:
       - 🇹🇼 台湾节点
       - 🇰🇷 韩国节点
       - 🇭🇰 香港节点
+      - 🌍 其他地区
       - 全局直连
 
   - name: X(Twitter)
     type: select
     include-all: true
+    exclude-type: Direct
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/twitter.svg
     proxies:
@@ -128,11 +162,13 @@ groups:
       - 🇸🇬 新加坡节点
       - 🇰🇷 韩国节点
       - 🇺🇸 美国节点
+      - 🌍 其他地区
       - 全局直连
 
   - name: 微软服务
     type: select
     include-all: true
+    exclude-type: Direct
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/microsoft.svg
     proxies:
@@ -145,10 +181,12 @@ groups:
       - 🇸🇬 新加坡节点
       - 🇰🇷 韩国节点
       - 🇺🇸 美国节点
+      - 🌍 其他地区
 
   - name: 苹果服务
     type: select
     include-all: true
+    exclude-type: Direct
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/apple.svg
     proxies:
@@ -160,11 +198,13 @@ groups:
       - 🇸🇬 新加坡节点
       - 🇰🇷 韩国节点
       - 🇺🇸 美国节点
+      - 🌍 其他地区
       - 全局直连
 
   - name: 邮件
     type: select
     include-all: true
+    exclude-type: Direct
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/embedded.svg
     proxies:
@@ -176,55 +216,69 @@ groups:
       - 🇸🇬 新加坡节点
       - 🇰🇷 韩国节点
       - 🇺🇸 美国节点
+      - 🌍 其他地区
       - 全局直连
 
   - name: 🇭🇰 香港节点
     type: url-test
     include-all: true
+    exclude-type: Direct
     tolerance: 50
-    filter: '(?i)🇭🇰|港|hong\s*kong|(?:^|[^a-z])hk(?:[^a-z]|$)'
+    filter: '(?i)🇭🇰|港|hong\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)'
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/hk.svg
 
   - name: 🇹🇼 台湾节点
     type: url-test
     include-all: true
+    exclude-type: Direct
     tolerance: 50
-    filter: '(?i)🇹🇼|台|tai\s*wan|taipei|新北|彰化|(?:^|[^a-z])tw(?:[^a-z]|$)'
+    filter: '(?i)🇹🇼|台|tai\s*wan|taipei|新北|彰化|(?:^|[^a-z])twn?(?:[^a-z]|$)'
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/tw.svg
 
   - name: 🇯🇵 日本节点
     type: url-test
     include-all: true
+    exclude-type: Direct
     tolerance: 50
-    filter: '(?i)🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jp(?:[^a-z]|$)'
+    filter: '(?i)🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)'
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/jp.svg
 
   - name: 🇸🇬 新加坡节点
     type: url-test
     include-all: true
+    exclude-type: Direct
     tolerance: 50
-    filter: '(?i)🇸🇬|坡|狮城|singapore|(?:^|[^a-z])sg(?:[^a-z]|$)'
+    filter: '(?i)🇸🇬|坡|狮城|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)'
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/sg.svg
 
   - name: 🇰🇷 韩国节点
     type: url-test
     include-all: true
+    exclude-type: Direct
     tolerance: 50
-    filter: '(?i)🇰🇷|韩|首尔|春川|korea|seoul|(?:^|[^a-z])kr(?:[^a-z]|$)'
+    filter: '(?i)🇰🇷|韩|首尔|春川|korea|seoul|(?:^|[^a-z])kor?(?:[^a-z]|$)'
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/kr.svg
 
   - name: 🇺🇸 美国节点
     type: url-test
     include-all: true
+    exclude-type: Direct
     tolerance: 50
     filter: '(?i)🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)'
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/us.svg
+
+  - name: 🌍 其他地区
+    type: select
+    include-all: true
+    exclude-type: Direct
+    exclude-filter: $other_region_exclude_regex
+    icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/unknown.svg
 
   - name: 广告过滤
     type: select
@@ -250,6 +304,7 @@ groups:
   - name: 漏网之鱼
     type: select
     include-all: true
+    exclude-type: Direct
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/fish.svg
     proxies:
@@ -261,5 +316,6 @@ groups:
       - 🇸🇬 新加坡节点
       - 🇰🇷 韩国节点
       - 🇺🇸 美国节点
+      - 🌍 其他地区
       - 全局直连
       - DIRECT

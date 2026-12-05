@@ -8,22 +8,47 @@ dns:
   cache-algorithm: arc
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
   fake-ip-filter:
-    - +.openai.com
-    - +.oaistatic.com
-    - +.oaiusercontent.com
-    - +.chatgpt.com
-    - +.auth0.com
+    - geosite:connectivity-check
     - +.lan
     - +.local
-    - +.msftconnecttest.com
-    - +.msftncsi.com
-    - localhost.ptlogin2.qq.com
-    - localhost.sec.qq.com
+    - +.localhost
+    - +.localdomain
+    - +.home.arpa
     - +.in-addr.arpa
     - +.ip6.arpa
+    - '*.lan'
+    - '*.local'
+    - '*.arpa'
+    - '*.internal'
+    - '*.intranet'
     - time.*.com
     - time.*.gov
+    - time.*.edu.cn
+    - time.*.apple.com
+    - +.ntp.org
+    - +.ntp.org.cn
+    - pool.ntp.org
+    - time1.cloud.tencent.com
+    - +.stun.*.*
+    - +.stun.*.*.*
+    - captive.apple.com
+    - connectivitycheck.gstatic.com
+    - connectivitycheck.android.com
+    - detectportal.firefox.com
+    - nmcheck.gnome.org
+    - +.msftconnecttest.com
+    - +.msftncsi.com
+    - www.msftconnecttest.com
+    - www.msftncsi.com
+    - mesu.apple.com
+    - swscan.apple.com
+    - +.push.apple.com
+    - +.icloud.com
+    - localhost.ptlogin2.qq.com
+    - localhost.sec.qq.com
+    - localhost.work.weixin.qq.com
     - +.qq.com
     - +.wx.qq.com
     - +.qpic.cn
@@ -32,61 +57,42 @@ dns:
     - +.wxqlogo.cn
     - +.wechat.com
     - +.wechat.com.cn
-    - pool.ntp.org
-    - localhost.work.weixin.qq.com
-    - +.ntp.org
-    - captive.apple.com
-    - connectivitycheck.gstatic.com
-    - detectportal.firefox.com
-    - nmcheck.gnome.org
-    - www.msftconnecttest.com
-    - www.msftncsi.com
+    - +.abchina.com.cn
+    - +.ccb.com
+    - +.icbc.com.cn
+    - +.cmbchina.com
+    - +.psbc.com
     - +.wps.cn
     - +.wpscdn.cn
     - +.ksord.com
     - +.wps.com
     - +.kdocs.cn
-    - oauth2.googleapis.com
-    - accounts.google.com
-    - clients1.google.com
-    - clients2.google.com
-    - '*.lan'
-    - '*.local'
-    - '*.arpa'
-    - '*.internal'
-    - '*.intranet'
-    - +.push.apple.com
+    - music.163.com
+    - +.music.163.com
+    - y.qq.com
+    - +.y.qq.com
   default-nameserver:
     - 223.5.5.5
     - 119.29.29.29
+  direct-nameserver:
+    - system
+    - https://223.5.5.5/dns-query
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  direct-nameserver-follow-policy: false
+  proxy-server-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
   nameserver:
     - https://1.1.1.1/dns-query
     - https://1.0.0.1/dns-query
     - https://dns.quad9.net/dns-query
     - https://8.8.8.8/dns-query
     - https://8.8.4.4/dns-query
-  proxy-server-nameserver:
-    - https://223.5.5.5/dns-query
-    - https://doh.pub/dns-query
-    - https://dns.alidns.com/dns-query
   nameserver-policy:
-    geosite:private,cn:
-      - https://223.5.5.5/dns-query
-      - https://doh.pub/dns-query
-      - https://dns.alidns.com/dns-query
-    geosite:google,youtube,openai,netflix,tiktok,anthropic,perplexity:
-      - https://1.1.1.1/dns-query
-      - https://1.0.0.1/dns-query
-      - https://dns.quad9.net/dns-query
-      - https://8.8.8.8/dns-query
-      - https://8.8.4.4/dns-query
-    +.claude.ai,+.x.ai,+.gemini.googleapis.com,+.generativelanguage.googleapis.com,+.perplexity.ai:
-      - https://1.1.1.1/dns-query
-      - https://1.0.0.1/dns-query
-      - https://dns.quad9.net/dns-query
-      - https://8.8.8.8/dns-query
-      - https://8.8.4.4/dns-query
-    +.nature.com,+.sciencedirect.com,+.springer.com,+.ieee.org,+.wiley.com,+.arxiv.org:
+    'geosite:private,cn':
+      - system
       - https://223.5.5.5/dns-query
       - https://doh.pub/dns-query
       - https://dns.alidns.com/dns-query

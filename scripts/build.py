@@ -216,7 +216,7 @@ def compile_groups(groups_cfg: dict[str, Any], removed_groups: set[str]) -> list
                 if hk in health_defaults:
                     group[hk] = health_defaults[hk]
 
-        for field in ("include-all", "tolerance", "filter", "exclude-filter", "icon"):
+        for field in ("include-all", "tolerance", "filter", "exclude-filter", "exclude-type", "icon"):
             if field in spec:
                 group[field] = resolve_constant(spec[field], constants)
 

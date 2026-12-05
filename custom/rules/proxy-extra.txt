@@ -1,5 +1,4 @@
-# 额外代理域名补充（Google / Microsoft / 邮件 / 工具站，不含任何个人隐私域名）
-DOMAIN-SUFFIX,antigravity-unleash.goog,谷歌服务
+# 额外代理域名补充（Google / Microsoft / 邮件 / 出口 IP 与 DNS 泄露检测站点）
 DOMAIN-SUFFIX,live.com,微软服务
 DOMAIN-SUFFIX,cloudflare.com,节点选择
 DOMAIN-SUFFIX,googleapis.cn,节点选择
@@ -9,3 +8,11 @@ DOMAIN-SUFFIX,github.io,节点选择
 DOMAIN,v2rayse.com,节点选择
 DOMAIN-SUFFIX,gmail.com,邮件
 DOMAIN-SUFFIX,googlemail.com,邮件
+DOMAIN,ipinfo.io,节点选择
+DOMAIN,api.ipify.org,节点选择
+DOMAIN,api64.ipify.org,节点选择
+DOMAIN,ifconfig.me,节点选择
+DOMAIN,icanhazip.com,节点选择
+DOMAIN-SUFFIX,dnsleaktest.com,节点选择
+DOMAIN-SUFFIX,ipleak.net,节点选择
+DOMAIN-SUFFIX,browserleaks.com,节点选择

@@ -1,13 +1,23 @@
-# 前置拦截与刚需直连规则（在所有规则集与国内分流前最先命中）
+# 前置防检测、内网/Tailscale 旁路与刚需银行/微信核心规则（最先命中）
 # 农业银行 App 防代理检测拦截
 DOMAIN,msmp.abchina.com.cn,REJECT
 # 极光推送直连（避免国内 App 启动与推送卡顿）
 DOMAIN-SUFFIX,jpush.cn,DIRECT
-# RFC1918 内网与 Tailscale CGNAT (100.64.0.0/10) 直连
+# Tailscale MagicDNS 与内网/CGNAT 旁路
+DOMAIN-SUFFIX,ts.net,DIRECT
 IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
 IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
 IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
-# .cn 顶级域名与 iCost 记账直连
-DOMAIN-SUFFIX,cn,DIRECT
+# 微信核心域直连
+DOMAIN-SUFFIX,wechat.com,DIRECT
+DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+DOMAIN-SUFFIX,servicewechat.com,DIRECT
+# 五大银行客户端前置直连，防止广告/通用规则误伤
+DOMAIN-SUFFIX,abchina.com.cn,DIRECT
+DOMAIN-SUFFIX,ccb.com,DIRECT
+DOMAIN-SUFFIX,icbc.com.cn,DIRECT
+DOMAIN-SUFFIX,cmbchina.com,DIRECT
+DOMAIN-SUFFIX,psbc.com,DIRECT
+# iCost 记账直连
 DOMAIN-SUFFIX,icostapp.com,DIRECT
