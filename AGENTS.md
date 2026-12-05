@@ -23,7 +23,7 @@
 | `general.yaml` | 通用内核参数、`keep-alive`、`store-fake-ip`、`sniffer`（HTTP/TLS/QUIC）嗅探与 `tun` 预设（默认关闭 `tun.enable: false`，预设 RFC1918 与 Tailscale 旁路） |
 | `dns.yaml` | `fake-ip`（含 `+.ts.net` 豁免与去重白名单）、`direct-nameserver-follow-policy`、内网/`ts.net`/`edu.cn` 独占 `system` 与国内外 DoH 隔离分流 |
 | `rule-providers.yaml` | MetaCubeX（`.mrs`）、Cats-Team AdRules（`.mrs`）与 Loyalsoldier 共 27 个每日更新规则集合声明 |
-| `groups.yaml` | 22 个通用策略组定义（含「🎓 学术直连」与「🌍 其他地区」，移除孤立组，修复 `KR`/地区误判与倍率正则，主要组开启 `include-all` + `exclude-type: Direct`） |
+| `groups.yaml` | 22 个通用策略组定义（含「🎓 学术直连」与「🌍 其他地区」；自动测速 `url-test` 组额外排除 `家宽/住宅/落地/residential`，手选 `select` 组保留完整可见；主要组开启 `include-all` + `exclude-type: Direct`） |
 | `remove_groups.conf` | 需要从输出配置中移除的低频策略组清单（一行一个） |
 | `rules/direct-core.txt` | 11 条前置核心直连规则（极光推送、内网/CGNAT CIDR、五大银行、iCost；已剔除被 `tencent`/`private-domain` 覆盖项） |
 | `rules/academic-proxy.txt` | 21 条受限文献检索与学术镜像域名（`Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib`，走 `节点选择`） |

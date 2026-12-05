@@ -178,7 +178,7 @@ proxy-groups:
   max-failed-times: 3
   include-all: true
   tolerance: 80
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
   exclude-type: Direct
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/speed.svg
   hidden: false
@@ -372,7 +372,7 @@ proxy-groups:
   include-all: true
   tolerance: 50
   filter: (?i)🇭🇰|港|hong\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
   exclude-type: Direct
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/hk.svg
   hidden: false
@@ -386,7 +386,7 @@ proxy-groups:
   include-all: true
   tolerance: 50
   filter: (?i)🇹🇼|台湾|台灣|台北|臺北|台中|臺中|台南|臺南|高雄|新北|彰化|tai\s*wan|taipei|(?:^|[^a-z])twn?(?:[^a-z]|$)
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
   exclude-type: Direct
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/tw.svg
   hidden: false
@@ -400,7 +400,7 @@ proxy-groups:
   include-all: true
   tolerance: 50
   filter: (?i)🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
   exclude-type: Direct
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/jp.svg
   hidden: false
@@ -414,7 +414,7 @@ proxy-groups:
   include-all: true
   tolerance: 50
   filter: (?i)🇸🇬|新加坡|狮城|坡县|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
   exclude-type: Direct
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/sg.svg
   hidden: false
@@ -428,7 +428,7 @@ proxy-groups:
   include-all: true
   tolerance: 50
   filter: (?i)🇰🇷|韩|首尔|春川|korea|seoul|(?:^|[^a-z])(?:kr|kor)(?:[^a-z]|$)
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
   exclude-type: Direct
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/kr.svg
   hidden: false
@@ -442,7 +442,7 @@ proxy-groups:
   include-all: true
   tolerance: 50
   filter: (?i)🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|免费|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
   exclude-type: Direct
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/us.svg
   hidden: false
