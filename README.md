@@ -22,8 +22,8 @@
 | 优先级与类别 | 核心覆盖范围 | 命中策略组 | 默认出口（以及可手选扩展） |
 |---|---|---|---|
 | **P1 防误杀与精准去广告** | 农行 `msmp` 防检测、`AdRules (.mrs)` + `reject`、精准拦截海外代理侧 `QUIC (UDP 443)` | `REJECT` / `广告过滤` | `REJECT`（置于金融与学术域之后防误杀，且不误伤国内应用） |
-| **P2 学术三层分流** | `Google Scholar` / `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 代理；90 个出版商与生信数据库、`scholar-cn`/`scholar-!cn (.mrs)`、`Zotero`/`EndNote` | `谷歌服务` / `节点选择`<br>`🎓 学术直连` | 受限检索固定走代理；出版商与文献库进 `🎓 学术直连`（默认 `DIRECT`，支持一键切代理） |
-| **P3 AI 全域路由** | 117 条 AI / Claude MCP / Antigravity / Cursor / Windsurf / Hugging Face / Apple AI 域名、`category-ai-!cn (.mrs)`、14 条桌面 AI 进程 | `AI` | 默认 `节点选择` / `⚡️ 自动选择`；开启 `include-all` 可直接手选任意自建或链式节点 |
+| **P2 学术三层分流** | `Google Scholar` + 21 条 `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 代理；22 条生信与开放科研增量域、`scholar-cn`/`scholar-!cn (.mrs)`、4 条 `Zotero`/`EndNote` 进程 | `谷歌服务` / `节点选择`<br>`🎓 学术直连` | 受限检索固定走代理；出版商与文献库进 `🎓 学术直连`（默认 `DIRECT`，支持一键切代理） |
+| **P3 AI 全域路由** | 32 条零重叠 AI 增量域（Apple AI / Claude MCP / Antigravity / NotebookLM）、`category-ai-!cn (.mrs)`、`car-ai-process` 14 条桌面 AI 进程（域名与进程拆分托管） | `AI` | 默认 `节点选择` / `⚡️ 自动选择`；开启 `include-all` 可直接手选任意自建或链式节点 |
 | **P4 国内 CDN 与海外专项** | `Apple-CN`、`Microsoft@CN`、`Steam@CN`、`GooglePlay@CN` 先直连；`Telegram`、`GitHub`、`YouTube`、`TikTok`、`X`、`Google`、`Apple`、`Microsoft`、IP 泄露检测域 | `DIRECT` 与对应 8 个专项组 | 国内 CDN 直连；`微软服务` 默认 `DIRECT`，其余专项默认 `节点选择` |
 | **P5 通用海外与国内域名** | `gfw (.mrs)` + `geolocation-!cn (.mrs)`；`.cn` + `cn-domain (.mrs)` | `节点选择` / `全局直连` | `⚡️ 自动选择`、6 大地区组与 `🌍 其他地区`；`.cn` 走 `全局直连` |
 | **P6 纯 IP 置底与兜底** | 五大银行/微信/`ts.net`/内网与置底 `private-ip`/`telegram-ip`/`cn-ip`/`GEOIP`（全带 `no-resolve`）；末尾 `MATCH` | 国内 → `DIRECT` / `全局直连`<br>`MATCH` → `漏网之鱼` | 纯 IP 置底避免域名阶段 DNS 泄露；`MATCH` 默认 `⚡️ 自动选择` |
@@ -32,10 +32,10 @@
 
 ## 核心特性
 
-1. **学术三层分流（核心特色）** — 把 `Google Scholar` / `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 从学术直连集合中前置剥离并走代理，避免被直连规则截胡打不开；90 个出版商、全文 PDF CDN 与生信数据库 + 每日更新的 `MetaCubeX scholar-cn/!cn` + `Zotero` / `EndNote` 进程全部汇入独立 **`🎓 学术直连`** 组，校内默认 `DIRECT` 保机构订阅权限，校外可一键切代理。
-2. **AI 全域覆盖（核心特色）** — 117 条 AI、Claude MCP、Antigravity、Gemini/NotebookLM、Cursor/Windsurf、Hugging Face 与 Apple Intelligence 域名 + `MetaCubeX category-ai-!cn (.mrs)` + 14 条桌面 AI 进程，刻意剔除 `sentry` / `datadog` / `stripe` 等宽泛第三方域名，防止普通流量挤占 AI 节点额度。
+1. **学术三层分流（核心特色）** — 把 `Google Scholar` + 21 条 `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 从学术直连集合中前置剥离并走代理（`car-academic-proxy`）；剔除与 MetaCubeX 重合及父子冗余后保留 22 条生信与科研增量域（`car-academic-extra`）+ 每日更新的 `MetaCubeX scholar-cn/!cn` + 4 条 `Zotero` / `EndNote` 进程（`car-academic-process`），全部汇入独立 **`🎓 学术直连`** 组，校内默认 `DIRECT` 保机构订阅权限，校外可一键切代理。
+2. **AI 全域覆盖（核心特色）** — 剔除与 `category-ai-!cn` 重合的 84 条及父子冗余后，将 32 条独占 AI / Apple Intelligence / Claude MCP / Antigravity / NotebookLM 增量域名（`car-ai-domains`）与 14 条桌面 AI 进程（`car-ai-process`）拆分为独立规则集（配合 `MetaCubeX category-ai-!cn`），刻意剔除 `sentry` / `datadog` / `stripe` 等宽泛第三方域名，防止普通流量挤占 AI 节点额度。
 3. **零节点命名约束 + `🌍 其他地区` 兜底** — 所有主要 `select` 组与 `⚡️ 自动选择` 均开启 `include-all: true` + `exclude-type: Direct`，过滤中英文官网/剩余流量/过期/低倍率提示（**故意保留 `ISP` 与 `测试` 字样**，不误杀家宽与自建节点）；港台日新韩美之外的欧亚节点自动汇入 **`🌍 其他地区`**。
-4. **全量原生 `.mrs` 规则集与防泄露序** — 全面迁移自已归档的 `blackmatrix7`，改用每日自动构建的 `MetaCubeX/meta-rules-dat`（`.mrs`）与 `Cats-Team/AdRules`（`.mrs`）+ `Loyalsoldier`，严格遵循「纯域名/进程前置 → 精准海外代理侧 QUIC 阻断 → 纯 IP 置底 + `no-resolve`」。
+4. **全量 `RULE-SET` 封装与零重叠校验** — 全面使用每日自动构建的 27 个上游规则集（`MetaCubeX` / `Cats-Team AdRules` `.mrs` 与 `Loyalsoldier`）+ 9 个零重叠自托管分流集（`dist/rulesets/car-*.yaml`，共 36 个 `rule-providers`），将 `rules:` 压缩为 45 条；构建时自动拦截精确重复与父子域名重叠，严格遵循「纯域名/进程前置 → 精准海外代理侧 QUIC 阻断 → 纯 IP 置底 + `no-resolve`」。
 5. **分层 DNS（`direct-nameserver`）与预设 TUN 参数** — `fake-ip`（`198.18.0.1/16`、`store-fake-ip`）+ 移除海外代理域的白名单 + `direct-nameserver`（`system` 置顶兼顾高校内网 DNS 与全量直连解析）；TUN 默认关闭（按需在客户端开启），已预设旁路 RFC1918 内网及 Tailscale（`100.64.0.0/10` + `ts.net`）。
 6. **纯静态本地合成** — 在线网页工作台 100% 在浏览器内存中合成 `clash-custom.yaml`，订阅链接、节点密钥与个人扩展均不离开本机。
 

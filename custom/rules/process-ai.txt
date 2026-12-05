@@ -1,0 +1,15 @@
+# 桌面 AI 客户端进程分流（与 AI 域名拆分维护，保留经典 PROCESS-NAME 行为并支持跨规则组精确排序）
+PROCESS-NAME,Claude
+PROCESS-NAME,claude.exe
+PROCESS-NAME,Claude.exe
+PROCESS-NAME,claude
+PROCESS-NAME,Claude Helper
+PROCESS-NAME,Cursor.exe
+PROCESS-NAME,cursor
+PROCESS-NAME,ChatGPT
+PROCESS-NAME,ChatGPT.exe
+PROCESS-NAME,ChatGPTHelper
+PROCESS-NAME,Codex
+PROCESS-NAME,codex
+PROCESS-NAME,Codex (Service)
+PROCESS-NAME,Codex (Renderer)

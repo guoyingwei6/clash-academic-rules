@@ -1,0 +1,14 @@
+# 前置核心直连规则（国内推送 / Tailscale MagicDNS & CGNAT / RFC1918 内网 / 五大行 / iCost）
+# 注意：微信核心域已由紧随其后的 MetaCubeX tencent 规则集接管；农行防代理检测 msmp 内联在 rule-order.txt 顶部
+DOMAIN-SUFFIX,jpush.cn
+DOMAIN-SUFFIX,ts.net
+IP-CIDR,10.0.0.0/8,no-resolve
+IP-CIDR,172.16.0.0/12,no-resolve
+IP-CIDR,192.168.0.0/16,no-resolve
+IP-CIDR,100.64.0.0/10,no-resolve
+DOMAIN-SUFFIX,abchina.com.cn
+DOMAIN-SUFFIX,ccb.com
+DOMAIN-SUFFIX,icbc.com.cn
+DOMAIN-SUFFIX,cmbchina.com
+DOMAIN-SUFFIX,psbc.com
+DOMAIN-SUFFIX,icostapp.com

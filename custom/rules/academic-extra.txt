@@ -1,0 +1,23 @@
+# 学术出版商、生信数据库与科研基础设施增量规则（已剔除 MetaCubeX scholar-cn / scholar-!cn 已覆盖及父子重复项）
+DOMAIN-SUFFIX,clinicaltrials.gov
+DOMAIN-SUFFIX,springeropen.com
+DOMAIN-SUFFIX,cshlp.org
+DOMAIN-SUFFIX,embopress.org
+DOMAIN-SUFFIX,aip.org
+DOMAIN-SUFFIX,ensembl.org
+DOMAIN-SUFFIX,uniprot.org
+DOMAIN-SUFFIX,rcsb.org
+DOMAIN-SUFFIX,genome.ucsc.edu
+DOMAIN-SUFFIX,genome.jp
+DOMAIN-SUFFIX,kegg.jp
+DOMAIN-SUFFIX,gtexportal.org
+DOMAIN-SUFFIX,string-db.org
+DOMAIN-SUFFIX,reactome.org
+DOMAIN-SUFFIX,broadinstitute.org
+DOMAIN-SUFFIX,openalex.org
+DOMAIN-SUFFIX,dimensions.ai
+DOMAIN-SUFFIX,crossref.org
+DOMAIN-SUFFIX,unpaywall.org
+DOMAIN-SUFFIX,orcid.org
+DOMAIN-SUFFIX,figshare.com
+DOMAIN-SUFFIX,datadryad.org

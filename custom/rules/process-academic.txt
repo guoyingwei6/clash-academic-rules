@@ -1,0 +1,5 @@
+# 文献管理桌面客户端进程（汇入「🎓 学术直连」，支持在面板一键切换校内直连 / 校外代理）
+PROCESS-NAME,zotero.exe
+PROCESS-NAME,zotero
+PROCESS-NAME,EndNote.exe
+PROCESS-NAME,EndNote

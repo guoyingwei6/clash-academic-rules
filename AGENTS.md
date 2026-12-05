@@ -3,10 +3,11 @@
 ## 架构
 
 - `custom/` — 模块化规则与配置源文件，修改后 push 会触发 CI 自动重新编译
-- `scripts/build.py` — 构建脚本，将 `custom/` 编译为 `dist/clash-academic-rules.yaml` 与 `dist/rules-bundle.json`
+- `scripts/build.py` — 构建脚本，将 `custom/` 编译为 `dist/clash-academic-rules.yaml`、`dist/rulesets/car-*.yaml`（9 个零重叠自托管分流集）与 `dist/rules-bundle.json`，并内置重复与父子域名重叠拦截校验
 - `scripts/check_config.py` — 零联网本地校验脚本，检测占位符、节点与订阅格式、策略组与 `dialer-proxy` 引用及规则有效性
 - `dist/` — 构建产物目录（由 `scripts/build.py` / CI 自动生成，不要手动编辑）
-  - `dist/clash-academic-rules.yaml` — 单一通用纯规则文件（开启 `include-all`，零节点命名约束）
+  - `dist/clash-academic-rules.yaml` — 单一通用纯规则文件（开启 `include-all`，零节点命名约束；36 个 `rule-providers` + 45 条 `rules`）
+  - `dist/rulesets/car-*.yaml` — 9 个自维护规则编译产物（由 GitHub Pages 托管，供 `rule-providers` 引用）
   - `dist/rules-bundle.json` — 供 `index.html` 纯前端本地合成器读取的静态产物清单
 - `examples/` — 脱敏后的本地节点与个人扩展覆写示例（含 `REPLACE_WITH_YOUR_` 占位符）
 - `agent/` — AI Agent 一键引导配置 Prompt（`install.prompt.md`）与技能说明（`SKILL.md`）
@@ -24,13 +25,16 @@
 | `rule-providers.yaml` | MetaCubeX（`.mrs`）、Cats-Team AdRules（`.mrs`）与 Loyalsoldier 共 27 个每日更新规则集合声明 |
 | `groups.yaml` | 23 个通用策略组定义（新增「🎓 学术直连」与「🌍 其他地区」，主要组开启 `include-all` + `exclude-type: Direct`） |
 | `remove_groups.conf` | 需要从配置中移除的低频策略组清单（一行一个） |
-| `rules/top-direct-reject.txt` | 前置防检测与刚需规则（农行防检测、极光推送、五大银行、微信核心域、`ts.net`、iCost、LAN/Tailscale） |
-| `rules/ai.txt` | 117 条 AI、Claude MCP、Antigravity、Cursor/Windsurf、Hugging Face 与 Apple Intelligence 核心域名 |
-| `rules/academic.txt` | 112 条学术三层分流域名（22 条受限学术检索走代理 + 90 个主流出版商/PDF CDN/生信/国内文献库走 `🎓 学术直连`） |
-| `rules/direct-extra.txt` | 额外直连域名补充 |
-| `rules/proxy-extra.txt` | 额外海外代理、邮件与出口 IP / DNS 泄露检测域名 |
-| `rules/process.txt` | 22 条桌面客户端 `PROCESS-NAME` 进程规则（AI 客户端、微信、OneDrive、Zotero/EndNote） |
-| `rules/rule-order.txt` | 全局规则拼装顺序模板 |
+| `rules/direct-core.txt` | 12 条前置核心直连规则（极光推送、`ts.net`、内网/CGNAT CIDR、五大银行、iCost，已剔除被 `tencent` 覆盖项） |
+| `rules/academic-proxy.txt` | 21 条受限文献检索与学术镜像域名（`Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib`，走 `节点选择`） |
+| `rules/academic-extra.txt` | 22 条生信数据库与开放科研增量域名（已剔除与 MetaCubeX `scholar-cn`/`!cn` 重合及父子冗余，走 `🎓 学术直连`） |
+| `rules/process-academic.txt` | 4 条文献管理桌面进程规则（`Zotero` / `EndNote`，走 `🎓 学术直连`） |
+| `rules/ai-extra.txt` | 32 条零重叠 AI 增量域名（Apple Intelligence / Claude MCP / Antigravity / NotebookLM，编为 `car-ai-domains`） |
+| `rules/process-ai.txt` | 14 条桌面 AI 客户端进程规则（与 AI 域名拆分编为 `car-ai-process`） |
+| `rules/direct-extra.txt` | 3 条 Apple 下载分发增量加速域名（已剔除被 `cn-domain` 覆盖项） |
+| `rules/process-direct.txt` | 4 条国内常用桌面客户端进程直连规则（`WeChat` / `OneDrive`） |
+| `rules/proxy-extra.txt` | 5 条出口 IP / DNS 泄露检测增量域名（已剔除与 MetaCubeX 重合项） |
+| `rules/rule-order.txt` | 全局规则拼装顺序模板（通过 `@ruleset` 指令编译为 36 个 `RULE-SET` + 9 条内联规则共 45 条） |
 
 ## 重要注意事项
 

@@ -18,13 +18,26 @@ ROOT = Path(__file__).resolve().parent.parent
 CUSTOM_DIR = ROOT / "custom"
 RULES_DIR = CUSTOM_DIR / "rules"
 DIST_DIR = ROOT / "dist"
+RULESETS_DIR = DIST_DIR / "rulesets"
 OUTPUT_REL = "dist/clash-academic-rules.yaml"
 OUTPUT_PATH = ROOT / OUTPUT_REL
 BUNDLE_PATH = DIST_DIR / "rules-bundle.json"
+PAGES_RULESET_BASE = "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets"
 
 BUILTIN_POLICIES = {"DIRECT", "REJECT", "REJECT-DROP", "PASS", "COMPATIBLE"}
 CORE_PROTECTED_GROUPS = {"节点选择", "⚡️ 自动选择", "全局直连", "漏网之鱼"}
 RULE_TRAILING_OPTIONS = {"no-resolve"}
+SIMPLE_RULE_TYPES = {
+    "DOMAIN",
+    "DOMAIN-SUFFIX",
+    "DOMAIN-KEYWORD",
+    "DOMAIN-WILDCARD",
+    "PROCESS-NAME",
+    "IP-CIDR",
+    "IP-CIDR6",
+}
+DOMAIN_BEHAVIOR_TYPES = {"DOMAIN", "DOMAIN-SUFFIX"}
+SUPPORTED_RULESET_BEHAVIORS = {"domain", "classical", "ipcidr"}
 
 ALLOWED_IPV4_LITERALS = {
     "0.0.0.0",
@@ -66,6 +79,7 @@ ALLOWED_URL_HOSTS = {
     "fastly.jsdelivr.net",
     "www.gstatic.com",
     "github.com",
+    "guoyingwei6.github.io",
 }
 
 GENERIC_SECRET_MARKERS = (
@@ -158,30 +172,217 @@ def rule_policy_index(parts: list[str]) -> int:
     return len(parts) - 1
 
 
-def expand_rule_file(path: Path, stack: set[Path] | None = None) -> list[str]:
-    """Load rules recursively, expanding '@include <filename>' directives."""
-    resolved = path.resolve()
-    active = set(stack or set())
-    if resolved in active:
-        raise SystemExit(f"[build] 规则文件存在循环 @include: {path}")
-    active.add(resolved)
+def resolve_rules_subpath(rel_path: str) -> Path:
+    """Resolve a relative path inside custom/rules/ and block directory traversal."""
+    rules_root = RULES_DIR.resolve()
+    target = (rules_root / rel_path).resolve()
+    if not target.is_relative_to(rules_root):
+        raise SystemExit(f"[build] 规则文件路径越界被拒绝: {rel_path}")
+    if not target.exists():
+        raise SystemExit(f"[build] 规则目标文件不存在: {target}")
+    return target
 
-    rules: list[str] = []
-    for raw_line in resolved.read_text(encoding="utf-8-sig").splitlines():
+
+def parse_ruleset_entry(raw_line: str, src_label: str) -> tuple[str, str, str | None]:
+    """Parse one targetless rule entry inside a custom/rules/ source ruleset file."""
+    if raw_line.startswith("@"):
+        raise SystemExit(f"[build] 规则集源文件 {src_label} 不允许嵌套指令: {raw_line!r}")
+
+    parts = split_rule_parts(raw_line)
+    if len(parts) not in (2, 3):
+        raise SystemExit(f"[build] {src_label} 规则格式无效（禁止携带目标策略组）: {raw_line!r}")
+
+    rule_type = parts[0].upper()
+    if rule_type not in SIMPLE_RULE_TYPES:
+        raise SystemExit(f"[build] {src_label} 暂不支持规则类型 {rule_type!r}: {raw_line!r}")
+
+    pattern = parts[1].strip()
+    if not pattern:
+        raise SystemExit(f"[build] {src_label} 存在空匹配模式: {raw_line!r}")
+
+    option: str | None = None
+    if len(parts) == 3:
+        if parts[2].casefold() != "no-resolve" or rule_type not in {"IP-CIDR", "IP-CIDR6"}:
+            raise SystemExit(
+                f"[build] {src_label} 不应包含策略目标或非法第三字段 {parts[2]!r}: {raw_line!r}"
+            )
+        option = "no-resolve"
+
+    return rule_type, pattern, option
+
+
+def check_entries_no_overlap(
+    entries: list[tuple[str, str, str]], check_cross_target: bool = False
+) -> None:
+    """Reject exact duplicate keys and redundant parent-child domain/keyword overlaps.
+
+    Each entry is (rule_type, pattern, owner_label) or with check_cross_target=True:
+    entries with the same exact (rule_type, pattern) are rejected globally, while
+    parent-child / keyword containment checks run within each owner/target bucket so
+    deliberate higher-priority overrides (e.g. REJECT subdomain before DIRECT parent)
+    remain allowed.
+    """
+    seen_exact: dict[tuple[str, str], str] = {}
+    buckets: dict[str, list[tuple[str, str, str]]] = {}
+
+    for rule_type, pattern, bucket_and_loc in entries:
+        norm_pat = pattern.lower() if rule_type in DOMAIN_BEHAVIOR_TYPES or rule_type in {"DOMAIN-KEYWORD", "DOMAIN-WILDCARD"} else pattern
+        key = (rule_type, norm_pat)
+        if key in seen_exact:
+            raise SystemExit(
+                f"[build] 检测到重复规则 {rule_type},{pattern}（冲突来源: {seen_exact[key]} 与 {bucket_and_loc}）"
+            )
+        seen_exact[key] = bucket_and_loc
+        bucket = bucket_and_loc.split(" -> ", 1)[0] if check_cross_target else "__same__"
+        buckets.setdefault(bucket, []).append((rule_type, norm_pat, bucket_and_loc))
+
+    for bucket_items in buckets.values():
+        suffixes = [(pat, loc) for rtype, pat, loc in bucket_items if rtype == "DOMAIN-SUFFIX"]
+        domains = [(pat, loc) for rtype, pat, loc in bucket_items if rtype == "DOMAIN"]
+        keywords = [(pat, loc) for rtype, pat, loc in bucket_items if rtype == "DOMAIN-KEYWORD"]
+
+        for s_pat, s_loc in suffixes:
+            for p_pat, p_loc in suffixes:
+                if s_pat != p_pat and s_pat.endswith("." + p_pat):
+                    raise SystemExit(
+                        f"[build] 检测到父子域名重叠: {s_pat} ({s_loc}) 已被父域 DOMAIN-SUFFIX,{p_pat} ({p_loc}) 覆盖"
+                    )
+
+        for d_pat, d_loc in domains:
+            for p_pat, p_loc in suffixes:
+                if d_pat == p_pat or d_pat.endswith("." + p_pat):
+                    raise SystemExit(
+                        f"[build] 检测到域名被父后缀覆盖: DOMAIN,{d_pat} ({d_loc}) 已被 DOMAIN-SUFFIX,{p_pat} ({p_loc}) 覆盖"
+                    )
+
+        for kw_pat, kw_loc in keywords:
+            for t_pat, t_loc in domains + suffixes:
+                if kw_pat in t_pat:
+                    raise SystemExit(
+                        f"[build] 检测到关键词与域名重叠: DOMAIN-KEYWORD,{kw_pat} ({kw_loc}) 已包含 {t_pat} ({t_loc})"
+                    )
+
+
+def compile_ruleset_file(
+    provider_name: str, rel_file: str, behavior: str
+) -> tuple[str, list[tuple[str, str]]]:
+    """Compile one source ruleset into YAML payload text and normalized (type, pattern) pairs."""
+    if behavior not in SUPPORTED_RULESET_BEHAVIORS:
+        raise SystemExit(f"[build] 不支持的 ruleset behavior {behavior!r} ({provider_name})")
+
+    src_path = resolve_rules_subpath(rel_file)
+    parsed: list[tuple[str, str, str | None]] = []
+    overlap_items: list[tuple[str, str, str]] = []
+
+    for line_no, raw_line in enumerate(src_path.read_text(encoding="utf-8-sig").splitlines(), 1):
         line = raw_line.strip()
         if not line or line.startswith("#"):
             continue
-        if line.startswith("@include "):
-            rel = line[len("@include "):].strip()
-            target = (resolved.parent / rel).resolve()
-            if not target.is_relative_to(RULES_DIR.resolve()):
-                raise SystemExit(f"[build] @include 越界访问被拒绝: {rel}")
-            if not target.exists():
-                raise SystemExit(f"[build] @include 目标文件不存在: {target}")
-            rules.extend(expand_rule_file(target, active))
-            continue
-        rules.append(line)
-    return rules
+        rtype, pattern, opt = parse_ruleset_entry(line, f"{rel_file}:{line_no}")
+        parsed.append((rtype, pattern, opt))
+        overlap_items.append((rtype, pattern, f"{rel_file}:{line_no}"))
+
+    if not parsed:
+        raise SystemExit(f"[build] 规则集源文件为空: {rel_file}")
+
+    check_entries_no_overlap(overlap_items, check_cross_target=False)
+
+    payload: list[str] = []
+    for rtype, pattern, opt in parsed:
+        if behavior == "domain":
+            if rtype not in DOMAIN_BEHAVIOR_TYPES:
+                raise SystemExit(
+                    f"[build] {provider_name} (behavior: domain) 不允许规则类型 {rtype!r}: {pattern}"
+                )
+            payload.append(f"+.{pattern}" if rtype == "DOMAIN-SUFFIX" else pattern)
+        elif behavior == "ipcidr":
+            if rtype not in {"IP-CIDR", "IP-CIDR6"}:
+                raise SystemExit(
+                    f"[build] {provider_name} (behavior: ipcidr) 不允许规则类型 {rtype!r}: {pattern}"
+                )
+            payload.append(pattern)
+        else:
+            payload.append(f"{rtype},{pattern},{opt}" if opt else f"{rtype},{pattern}")
+
+    body = yaml.safe_dump(
+        {"payload": payload},
+        allow_unicode=True,
+        sort_keys=False,
+        default_flow_style=False,
+        width=4096,
+    )
+    rendered = f"# Auto-generated by scripts/build.py from custom/rules/{rel_file}\n{body}"
+    return rendered, [(rtype, pat) for rtype, pat, _ in parsed]
+
+
+def expand_rule_pipeline(
+    order_path: Path,
+    removed_groups: set[str],
+    existing_providers: set[str],
+) -> tuple[list[str], dict[str, dict[str, Any]], dict[str, str]]:
+    """Expand rule-order.txt with @include and @ruleset directives, checking cross-file overlaps."""
+    rules: list[str] = []
+    self_providers: dict[str, dict[str, Any]] = {}
+    ruleset_files: dict[str, str] = {}
+    cross_items: list[tuple[str, str, str]] = []
+
+    def walk_include(path: Path, stack: set[Path]) -> None:
+        resolved = path.resolve()
+        if resolved in stack:
+            raise SystemExit(f"[build] 规则文件存在循环 @include: {path}")
+        next_stack = stack | {resolved}
+
+        for line_no, raw_line in enumerate(resolved.read_text(encoding="utf-8-sig").splitlines(), 1):
+            line = raw_line.strip()
+            if not line or line.startswith("#"):
+                continue
+
+            if line.startswith("@include "):
+                rel = line[len("@include "):].strip()
+                walk_include(resolve_rules_subpath(rel), next_stack)
+                continue
+
+            if line.startswith("@ruleset,"):
+                meta = [p.strip() for p in line.split(",")]
+                if len(meta) != 5:
+                    raise SystemExit(
+                        f"[build] @ruleset 指令必须为 5 段 (@ruleset,provider,file,target,behavior): {line!r}"
+                    )
+                _, provider_name, rel_file, target_policy, behavior = meta
+                if provider_name in existing_providers or provider_name in self_providers:
+                    raise SystemExit(f"[build] 重复的 rule-provider 名称: {provider_name!r}")
+
+                ruleset_yaml, entries = compile_ruleset_file(provider_name, rel_file, behavior)
+                if target_policy.casefold() in removed_groups:
+                    continue
+
+                ruleset_files[provider_name] = ruleset_yaml
+                self_providers[provider_name] = {
+                    "type": "http",
+                    "format": "yaml",
+                    "interval": 86400,
+                    "behavior": behavior,
+                    "url": f"{PAGES_RULESET_BASE}/{provider_name}.yaml",
+                    "path": f"./ruleset/car/{provider_name}.yaml",
+                }
+                rules.append(f"RULE-SET,{provider_name},{target_policy}")
+                for rtype, pat in entries:
+                    cross_items.append((rtype, pat, f"{target_policy} -> {rel_file}"))
+                continue
+
+            rules.append(line)
+            parts = split_rule_parts(line)
+            if parts and parts[0].upper() in SIMPLE_RULE_TYPES and len(parts) >= 3:
+                p_idx = rule_policy_index(parts)
+                target_policy = parts[p_idx]
+                if target_policy.casefold() not in removed_groups:
+                    cross_items.append(
+                        (parts[0].upper(), parts[1].strip(), f"{target_policy} -> {resolved.name}:{line_no}")
+                    )
+
+    walk_include(order_path, set())
+    check_entries_no_overlap(cross_items, check_cross_target=True)
+    return rules, self_providers, ruleset_files
 
 
 def resolve_constant(value: Any, constants: dict[str, Any]) -> Any:
@@ -369,7 +570,7 @@ def render_yaml_document(header_text: str, config: dict[str, Any]) -> str:
 
 
 def build_all() -> None:
-    """Compile dist/clash-academic-rules.yaml and dist/rules-bundle.json."""
+    """Compile dist/clash-academic-rules.yaml, dist/rulesets/*.yaml, and dist/rules-bundle.json."""
     date_str = beijing_today()
     header_tpl = (CUSTOM_DIR / "header.txt").read_text(encoding="utf-8-sig")
     general_cfg = load_yaml_file(CUSTOM_DIR / "general.yaml")
@@ -377,21 +578,38 @@ def build_all() -> None:
     providers_cfg = load_yaml_file(CUSTOM_DIR / "rule-providers.yaml")
     groups_cfg = load_yaml_file(CUSTOM_DIR / "groups.yaml")
 
+    upstream_providers = dict(providers_cfg.get("rule-providers") or {})
     removed_groups = load_remove_groups()
-    raw_rules = expand_rule_file(RULES_DIR / "rule-order.txt")
+    raw_rules, self_providers, ruleset_files = expand_rule_pipeline(
+        RULES_DIR / "rule-order.txt", removed_groups, set(upstream_providers.keys())
+    )
     compiled_groups = compile_groups(groups_cfg, removed_groups)
     compiled_rules, dedup_count = compile_rules(raw_rules, removed_groups)
+
+    all_providers = dict(upstream_providers)
+    all_providers.update(self_providers)
 
     config: dict[str, Any] = {}
     config.update(general_cfg)
     config.update(dns_cfg)
     config["proxy-groups"] = compiled_groups
-    config.update(providers_cfg)
+    config["rule-providers"] = all_providers
     config["rules"] = compiled_rules
 
     header = header_tpl.replace("{date}", date_str)
     rendered = render_yaml_document(header, config)
     validate_compiled_config(config, rendered)
+
+    for provider_name, rs_yaml in ruleset_files.items():
+        scan_output_safety(f"dist/rulesets/{provider_name}.yaml", rs_yaml)
+
+    RULESETS_DIR.mkdir(parents=True, exist_ok=True)
+    expected_rs_files = {f"{name}.yaml" for name in ruleset_files}
+    for existing in RULESETS_DIR.glob("*.yaml"):
+        if existing.name not in expected_rs_files:
+            existing.unlink()
+    for provider_name, rs_yaml in ruleset_files.items():
+        atomic_write(RULESETS_DIR / f"{provider_name}.yaml", rs_yaml)
 
     atomic_write(OUTPUT_PATH, rendered)
 
@@ -401,7 +619,8 @@ def build_all() -> None:
         "yaml": rendered,
         "stats": {
             "groups": len(compiled_groups),
-            "providers": len(config["rule-providers"]),
+            "providers": len(all_providers),
+            "rulesets": len(ruleset_files),
             "rules": len(compiled_rules),
         },
     }
@@ -411,9 +630,10 @@ def build_all() -> None:
 
     print(
         f"[build] {OUTPUT_REL} (groups={len(compiled_groups)}, "
-        f"providers={len(config['rule-providers'])}, "
+        f"providers={len(all_providers)} [upstream={len(upstream_providers)}, self={len(self_providers)}], "
         f"rules={len(compiled_rules)}, dedup={dedup_count})"
     )
+    print(f"[build] rulesets: {len(ruleset_files)} files -> {RULESETS_DIR.relative_to(ROOT)}/")
     print(f"[build] bundle: {BUNDLE_PATH.relative_to(ROOT)} (generatedAt={date_str})")
 
 

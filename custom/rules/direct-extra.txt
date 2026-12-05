@@ -1,6 +1,4 @@
-# 额外直连域名补充（Apple 下载分发与国内高频服务）
-DOMAIN-SUFFIX,mzstatic.com,全局直连
-DOMAIN-SUFFIX,iosapps.itunes.apple.com,全局直连
-DOMAIN-SUFFIX,phobos.apple.com,全局直连
-DOMAIN-SUFFIX,deepseek.com,全局直连
-DOMAIN-SUFFIX,kimi.com,全局直连
+# Apple 国内下载分发加速补充（覆写排在更靠后的 geolocation-!cn；DeepSeek / Kimi 已由 cn-domain 覆盖，不再重复）
+DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,iosapps.itunes.apple.com
+DOMAIN-SUFFIX,phobos.apple.com

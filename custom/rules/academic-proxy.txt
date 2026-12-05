@@ -1,0 +1,22 @@
+# 受限学术检索与文献镜像（强制走代理；Google Scholar 关键词规则内联在 rule-order.txt 指向「谷歌服务」）
+DOMAIN-SUFFIX,sci-hub.se
+DOMAIN-SUFFIX,sci-hub.st
+DOMAIN-SUFFIX,sci-hub.ru
+DOMAIN-SUFFIX,sci-hub.tw
+DOMAIN-SUFFIX,sci-hub.wf
+DOMAIN-SUFFIX,sci-hub.mksa.top
+DOMAIN-SUFFIX,annas-archive.org
+DOMAIN-SUFFIX,annas-archive.se
+DOMAIN-SUFFIX,annas-archive.li
+DOMAIN-SUFFIX,libgen.is
+DOMAIN-SUFFIX,libgen.rs
+DOMAIN-SUFFIX,libgen.st
+DOMAIN-SUFFIX,libgen.li
+DOMAIN-SUFFIX,z-lib.org
+DOMAIN-SUFFIX,z-lib.gs
+DOMAIN-SUFFIX,z-lib.id
+DOMAIN-SUFFIX,z-library.sk
+DOMAIN-SUFFIX,1lib.sk
+DOMAIN-SUFFIX,singlelogin.re
+DOMAIN-SUFFIX,singlelogin.se
+DOMAIN-SUFFIX,singlelogin.me

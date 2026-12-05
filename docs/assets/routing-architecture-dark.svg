@@ -18,7 +18,7 @@
 <rect x="0" y="0" width="1440" height="845" fill="url(#glow-a)"/>
 <rect x="0" y="0" width="1440" height="845" fill="url(#glow-b)"/>
 <text x="36" y="47" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.3" fill="#F8FAFC">Clash Academic Rules · 分流规则与路由全景图</text>
-<text x="36" y="73" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13" fill="#94A3B8">321 条核心规则 × 27 个规则集（25 个 .mrs）· 零命名约束，include-all + exclude-type: Direct</text>
+<text x="36" y="73" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13" fill="#94A3B8">45 条规则骨架 × 36 个规则集（27 上游 + 9 零重叠自托管）· include-all + exclude-type: Direct</text>
 <rect x="830" y="35" width="98" height="28" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1"/>
 <circle cx="844" cy="49" r="4" fill="#FB7185"/>
 <text x="854" y="53" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">拦截 REJECT</text>
@@ -122,7 +122,7 @@
 <text x="52" y="708" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="12" fill="#CBD5E1">• 纯域名/进程前置，IP 统一置底</text>
 <text x="52" y="731" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="12" fill="#CBD5E1">• 精准拦截海外集合 QUIC UDP/443</text>
 <text x="52" y="754" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="12" fill="#CBD5E1">• IP-CIDR/GEO 全部启用 no-resolve</text>
-<text x="52" y="777" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="12" fill="#CBD5E1">• 25 个原生二进制 .mrs 规则集</text>
+<text x="52" y="777" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="12" fill="#CBD5E1">• 27 个上游规则集 + 9 自托管集合</text>
 <rect x="52" y="788" width="198" height="20" rx="10.0" fill="#1E293B" stroke="#334155" stroke-width="1"/><text x="151.0" y="801.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#94A3B8">MetaCubeX .mrs · AdRules .mrs</text>
 <clipPath id="clip_316_134"><rect x="316" y="134" width="396" height="96" rx="12"/></clipPath>
 <rect x="316" y="134" width="396" height="96" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
@@ -136,15 +136,15 @@
 <rect x="316" y="244" width="4.0" height="104" fill="#34D399" clip-path="url(#clip_316_244)"/>
 <rect x="334" y="258" width="86" height="20" rx="10.0" fill="#0B2922" stroke="#065F46" stroke-width="1"/><text x="377.0" y="271.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.5" font-weight="600" fill="#34D399">P2 学术三层</text>
 <text x="430" y="273" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">学术代理检索与学术直连组</text>
-<text x="334" y="300" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#CBD5E1">Scholar/Sci-Hub/Anna/Z-Lib → 代理；90 出版商/生信 → 🎓</text>
-<text x="334" y="322" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#94A3B8">叠加 scholar-cn/!cn (.mrs) + Zotero/EndNote 进程</text>
+<text x="334" y="300" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#CBD5E1">Scholar + 21 代理镜像 → 代理；22 增量学术域 → 🎓</text>
+<text x="334" y="322" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#94A3B8">叠加 scholar-cn/!cn (.mrs) + car-academic-process</text>
 <clipPath id="clip_316_362"><rect x="316" y="362" width="396" height="108" rx="12"/></clipPath>
 <rect x="316" y="362" width="396" height="108" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="316" y="362" width="4.0" height="108" fill="#A78BFA" clip-path="url(#clip_316_362)"/>
 <rect x="334" y="376" width="86" height="20" rx="10.0" fill="#1F1638" stroke="#5B21B6" stroke-width="1"/><text x="377.0" y="389.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.5" font-weight="600" fill="#A78BFA">P3 核心分流</text>
-<text x="430" y="391" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">AI 全域路由（域名 + MRS + 进程）</text>
-<text x="334" y="418" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#CBD5E1">117 域 (OpenAI / Claude / Antigravity / HF / Cursor)</text>
-<text x="334" y="440" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#94A3B8">MetaCubeX category-ai-!cn (.mrs) + 14 条 AI 进程</text>
+<text x="430" y="391" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">AI 全域路由（域名与进程拆分）</text>
+<text x="334" y="418" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#CBD5E1">car-ai-domains (32 零重叠增量) + category-ai-!cn</text>
+<text x="334" y="440" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#94A3B8">叠加 car-ai-process (14 条桌面 AI 进程独立托管)</text>
 <clipPath id="clip_316_484"><rect x="316" y="484" width="396" height="108" rx="12"/></clipPath>
 <rect x="316" y="484" width="396" height="108" rx="12" fill="#111827" stroke="#243247" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="316" y="484" width="4.0" height="108" fill="#38BDF8" clip-path="url(#clip_316_484)"/>

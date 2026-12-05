@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: pip install --no-cache-dir pyyaml
 
-      - name: Build clash-academic-rules.yaml and rules-bundle.json
+      - name: Build clash-academic-rules.yaml, rulesets, and rules-bundle.json
         run: python scripts/build.py
 
       - name: Download Mihomo binary for validation
@@ -47,11 +47,17 @@ jobs:
       - name: Validate with mihomo -t and check_config.py across 3 scenarios
         run: |
           python3 - <<'PY'
+          import shutil
           import subprocess
           from pathlib import Path
 
           mihomo = "/tmp/mihomo-bin/mihomo"
           workdir = "/tmp/mihomo-workdir"
+          ruleset_dest = Path(workdir) / "ruleset" / "car"
+          ruleset_dest.mkdir(parents=True, exist_ok=True)
+          for rs_file in Path("dist/rulesets").glob("*.yaml"):
+              shutil.copy2(rs_file, ruleset_dest / rs_file.name)
+
           base_yaml = Path("dist/clash-academic-rules.yaml").read_text(encoding="utf-8")
 
           scenarios = [

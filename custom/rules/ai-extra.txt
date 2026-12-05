@@ -1,0 +1,38 @@
+# AI 服务、Apple Intelligence、Claude MCP 与 AI IDE 增量域名（已剔除 MetaCubeX category-ai-!cn 已覆盖及父子重叠项）
+# --- Apple Intelligence 与中继保护 ---
+DOMAIN-WILDCARD,*mask*.apple-dns.net
+DOMAIN-WILDCARD,*mask*.icloud.com
+DOMAIN-WILDCARD,*siri*.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN,apple-relay.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,cp4.cloudflare.com
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN,guzzoni.apple.com
+
+# --- Claude MCP / Auth ---
+DOMAIN,anthropic.auth0.com
+DOMAIN-SUFFIX,modelcontextprotocol.io
+DOMAIN-SUFFIX,modelcontextprotocol.org
+DOMAIN-SUFFIX,modelcontextprotocol.com
+
+# --- AI IDE / Agent / 模型与生产力增量 ---
+DOMAIN-SUFFIX,ai.com
+DOMAIN-SUFFIX,livekit.cloud
+DOMAIN-SUFFIX,gemini.googleapis.com
+DOMAIN-SUFFIX,g.ai
+DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
+DOMAIN-KEYWORD,notebooklm.google
+DOMAIN-SUFFIX,augmentcode.com
+DOMAIN-SUFFIX,zed.dev
+DOMAIN-SUFFIX,bolt.new
+DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,v0.dev
+DOMAIN-SUFFIX,together.ai
+DOMAIN-SUFFIX,ideogram.ai
+DOMAIN-SUFFIX,suno.com
+DOMAIN-SUFFIX,gamma.app
+DOMAIN-SUFFIX,duckduckgo.com
+DOMAIN-SUFFIX,minimaxi.com
+DOMAIN-SUFFIX,minimax.chat

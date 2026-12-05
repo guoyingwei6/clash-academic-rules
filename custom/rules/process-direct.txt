@@ -1,0 +1,5 @@
+# 国内即时通讯与网盘桌面进程直连规则
+PROCESS-NAME,WeChat
+PROCESS-NAME,wechat
+PROCESS-NAME,wechatappex
+PROCESS-NAME,OneDrive
