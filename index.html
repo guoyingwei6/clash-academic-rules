@@ -878,10 +878,10 @@
           <button type="button" class="btn-primary" id="copy-primary-url-btn">复制纯规则链接</button>
         </div>
 
-        <p class="plain-note">本链接仅提供纯规则（不含节点、默认关闭 TUN）：<strong>Clash.app（Hako）</strong> 请进入「规则库 → 添加规则方案 → 通过链接导入规则方案」粘贴使用，再在「配置管理」组合你的「节点库」来源；其他客户端（Clash Verge Rev / Mihomo Party / FlClash）请切到「本地合并节点」。</p>
+        <p class="plain-note">本链接仅提供纯规则（不含节点、默认关闭 TUN）：<strong>Clash.app（Hako）</strong> 请进入「规则库 → 添加规则方案 → 通过链接导入规则方案」粘贴使用，再到「配置」搭配你的「节点库」来源，并在「覆写脚本 → 链接」填入下方配套脚本（补齐 DNS 与 QUIC 嗅探）；其他客户端（Clash Verge Rev / Mihomo Party / FlClash）请切到「本地合并节点」。</p>
 
         <details class="disclosure">
-          <summary>更多选项：切换 GitHub Raw 源与协议直链（clash:// / hako://）</summary>
+          <summary>更多选项：切换 GitHub Raw 源、Hako 覆写脚本与协议直链（clash:// / hako://）</summary>
           <div class="disclosure-body">
             <div class="disclosure-row">
               <div class="inline-actions" style="margin-top:0;">
@@ -908,12 +908,19 @@
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="pages-url-text">复制</button>
               </div>
-              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+              <div class="url-item">
                 <div class="url-item-meta">
                   <span class="url-label">GitHub Raw</span>
                   <span class="url-value" id="raw-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="raw-url-text">复制</button>
+              </div>
+              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+                <div class="url-item-meta">
+                  <span class="url-label">Hako 覆写脚本（补齐 DNS / QUIC 嗅探）</span>
+                  <span class="url-value" id="hako-override-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="hako-override-url-text">复制</button>
               </div>
             </div>
 
@@ -1031,6 +1038,7 @@
       var PAGES_BASE = 'https://guoyingwei6.github.io/clash-academic-rules';
       var RAW_BASE = 'https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main';
       var RULE_FILE = 'dist/clash-academic-rules.yaml';
+      var HAKO_OVERRIDE_FILE = 'dist/hako-override.js';
 
       var state = {
         activeTab: 'import',
@@ -1057,6 +1065,7 @@
         copyPrimaryUrlBtn: document.getElementById('copy-primary-url-btn'),
         pagesUrlText: document.getElementById('pages-url-text'),
         rawUrlText: document.getElementById('raw-url-text'),
+        hakoOverrideUrlText: document.getElementById('hako-override-url-text'),
         clashDeeplink: document.getElementById('clash-deeplink'),
         hakoDeeplink: document.getElementById('hako-deeplink'),
         bundleErrorBanner: document.getElementById('bundle-error-banner'),
@@ -1158,6 +1167,7 @@
         els.primaryFileName.textContent = getCurrentTargetUrl();
         els.pagesUrlText.textContent = pagesUrl;
         els.rawUrlText.textContent = rawUrl;
+        els.hakoOverrideUrlText.textContent = (state.importSource === 'raw' ? RAW_BASE : PAGES_BASE) + '/' + HAKO_OVERRIDE_FILE;
         els.clashDeeplink.href = 'clash://install-config?url=' + encoded + '&name=Clash-Academic-Rules';
         els.hakoDeeplink.href = 'hako://install-config?url=' + encoded + '&name=Clash-Academic-Rules';
       }

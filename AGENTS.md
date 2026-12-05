@@ -8,6 +8,7 @@
 - `dist/` — 构建产物目录（由 `scripts/build.py` / CI 自动生成，不要手动编辑）
   - `dist/clash-academic-rules.yaml` — 单一通用纯规则文件（开启 `include-all`，零节点命名约束；36 个 `rule-providers` + 45 条 `rules`）
   - `dist/rulesets/car-*.yaml` — 9 个自维护规则编译产物（由 GitHub Pages 托管，供 `rule-providers` 引用）
+  - `dist/hako-override.js` — Clash.app (Hako) 配套零隐私覆写脚本（注入 `dns` / `sniffer` 并为未配置 `exclude-filter` 的本地 `url-test` 组补全过滤）
   - `dist/rules-bundle.json` — 供 `index.html` 纯前端本地合成器读取的静态产物清单
 - `examples/` — 脱敏后的本地节点与个人扩展覆写示例（含 `REPLACE_WITH_YOUR_` 占位符）
 - `agent/` — AI Agent 一键引导配置 Prompt（`install.prompt.md`）与技能说明（`SKILL.md`）

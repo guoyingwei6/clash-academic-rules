@@ -47,15 +47,19 @@
 
 - **GitHub Pages（推荐）**：`https://guoyingwei6.github.io/clash-academic-rules/dist/clash-academic-rules.yaml`
 - **GitHub Raw**：`https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main/dist/clash-academic-rules.yaml`
+- **Clash.app（Hako）配套覆写脚本（推荐同时填入）**：`https://guoyingwei6.github.io/clash-academic-rules/dist/hako-override.js`
 - **协议直链（按独立 Profile 导入，不含节点）**：
   - `clash://install-config?url=https%3A%2F%2Fguoyingwei6.github.io%2Fclash-academic-rules%2Fdist%2Fclash-academic-rules.yaml&name=Clash-Academic-Rules`
   - `hako://install-config?url=https%3A%2F%2Fguoyingwei6.github.io%2Fclash-academic-rules%2Fdist%2Fclash-academic-rules.yaml&name=Clash-Academic-Rules`
 
 > [!NOTE]
 > 上述直链提供的是**纯规则模板**（不含节点、默认关闭 TUN）：
-> - **Clash.app（Hako）推荐用法**：复制 GitHub Pages 链接后进入 **「规则库 → 添加规则方案 → 通过链接导入规则方案」**，再到 **「配置管理 → 选择节点来源和规则方案」** 搭配你在 **「节点库」** 维护的订阅/自建/链式节点，即可让规则与个人节点完全解耦、独立自动更新。请勿直接把协议直链当作含节点的完整配置启用。
+> - **Clash.app（Hako）推荐用法**：
+>   1. 复制 GitHub Pages 规则链接，进入 **「规则库 → 添加规则方案 → 通过链接导入规则方案」**；
+>   2. 到 **「配置 → 节点来源和规则方案」** 绑定你的 **「节点库」** 与该规则方案；
+>   3. 进入该配置的 **「覆写脚本 → 添加脚本 → 链接」**，填入上面的 `hako-override.js` 地址即可自动补全完整 `dns`、`sniffer`（HTTP/TLS/QUIC）与个人自建 `url-test` 组过滤正则（不会覆写你的 TUN 与本地节点）。
 > - **Clash Verge Rev / Mihomo Party / FlClash**：请使用网页端 **「本地合并节点」** 合成后导入（导入客户端后按需手动开启 TUN）。
-> - **本地添加个人例外规则**：若需要额外的个人直连/代理域名，无需修改公共规则；在 Clash.app 的 **「配置管理 → 个人规则（标准覆写模式）」** 本地添加即可，规则方案自动更新时不会被覆盖。
+> - **本地添加个人例外规则**：若需要额外的个人直连/代理域名，无需修改公共规则；在 Clash.app 的 **「配置 → 自定义规则」** 本地添加即可，规则方案自动更新时不会被覆盖。
 
 ---
 
