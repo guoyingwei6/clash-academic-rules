@@ -1230,7 +1230,7 @@ function main(config, profileName) {
     }
     selfHostedGroup.hidden = false;
     selfHostedGroup.icon = ICON_SELFHOSTED;
-    selfHostedGroup.proxies = hasProviders ? directNames.concat(['自动选择']) : directNames.slice();
+    selfHostedGroup.proxies = directNames.slice();
 
     var nodeSelectIdx = findGroupIndex(groups, '节点选择');
     if (nodeSelectIdx !== -1) {

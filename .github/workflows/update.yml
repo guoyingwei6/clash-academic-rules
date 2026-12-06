@@ -175,7 +175,7 @@ jobs:
             } else if (label === 'override-airport-plus-vps') {
               assert(names.includes('优先自建') && !names.includes('家宽') && !names.includes('家宽中转'));
               assert.strictEqual(names.indexOf('优先自建'), names.indexOf('节点选择') + 1);
-              assert.deepStrictEqual(byName(groups, '优先自建').proxies, ['MyCustomVPS', '自动选择']);
+              assert.deepStrictEqual(byName(groups, '优先自建').proxies, ['MyCustomVPS']);
               assert.strictEqual(byName(groups, '节点选择').proxies[0], '优先自建');
               assert.strictEqual(byName(groups, '自动选择')['include-all'], undefined);
               assert.strictEqual(byName(groups, '自动选择')['include-all-providers'], true);
@@ -184,6 +184,7 @@ jobs:
             } else if (label === 'override-airport-vps-residential') {
               assert(!names.includes('🚇 家宽中转'), 'stale transit group must be removed');
               assert.strictEqual(names.indexOf('优先自建'), names.indexOf('节点选择') + 1);
+              assert.deepStrictEqual(byName(groups, '优先自建').proxies, ['MyCustomVPS']);
               assert.strictEqual(names.indexOf('家宽'), names.indexOf('自动选择') + 1);
               assert.strictEqual(names.indexOf('家宽中转'), names.indexOf('家宽') + 1);
               assert.deepStrictEqual(byName(groups, '家宽').proxies, ['🇺🇸 家宽落地', 'MyChainedExit']);
@@ -315,6 +316,7 @@ jobs:
             } else if (label === 'clash-override-providers-vps-res') {
               assert.strictEqual(groups.length, 26);
               assert(names.includes('优先自建') && names.includes('家宽') && names.includes('家宽中转'));
+              assert(!byName(groups, '优先自建').proxies.includes('自动选择'));
               assert.strictEqual(byName(groups, '家宽中转').proxies.length, 8);
               for (const pname of isoPools) {
                 assert.strictEqual(byName(groups, pname)['include-all'], undefined);

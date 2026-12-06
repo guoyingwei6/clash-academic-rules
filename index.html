@@ -1206,7 +1206,7 @@
         </div>
         <div class="verify-col">
           <h3>按需验证自建与家宽链式</h3>
-          <p>若配置了自建 VPS，「节点选择」首位自动生成并优先「优先自建」（掉线回退「自动选择」）；若配置了家宽或链式节点，「AI」首位自动切为「家宽」并经「家宽中转」出站。</p>
+          <p>若配置了自建 VPS，「节点选择」首位自动生成并优先「优先自建」（仅在自建节点间故障切换，不自动回退机场）；若配置了家宽或链式节点，「AI」首位自动切为「家宽」并经「家宽中转」出站。</p>
         </div>
       </div>
     </section>
@@ -2101,7 +2101,7 @@
             'max-failed-times': hc['max-failed-times'] != null ? hc['max-failed-times'] : 3,
             icon: DYNAMIC_ICONS['优先自建'],
             hidden: hc.hidden != null ? hc.hidden : false,
-            proxies: hasProviders ? directNames.concat(['自动选择']) : directNames.slice()
+            proxies: directNames.slice()
           };
         }
 
