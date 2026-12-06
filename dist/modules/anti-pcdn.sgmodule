@@ -1,4 +1,4 @@
-#!name=反 PCDN 与软件遥测静默拦截 (Anti-PCDN & Telemetry)
+#!name=Anti-PCDN & Telemetry
 #!desc=拦截国内视频站/直播/网盘 PCDN 上传节点及常见客户端专用遥测埋点（58 条 REJECT-DROP 静默丢包，免 HTTPS 解密；建议在 iPhone 启用，Mac 桌面端如遇模块 rules-before 影响代理分流请保持关闭）
 #!author=guoyingwei6
 #!homepage=https://github.com/guoyingwei6/clash-academic-rules

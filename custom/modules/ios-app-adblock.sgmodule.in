@@ -1,4 +1,4 @@
-#!name=iOS 高频 App 去开屏与信息流广告（轻量零脚本）
+#!name=iOS App AdBlock Lite
 #!desc=针对 iPhone 上 B站、知乎、小红书、微信公众号、高德、美团、大众点评、百度网盘、网易云音乐的开屏与信息流广告（纯声明式重写，零外部 JS 脚本，需在 iPhone 上开启 HTTPS 解密并信任证书）
 #!author=guoyingwei6
 #!homepage=https://github.com/guoyingwei6/clash-academic-rules
