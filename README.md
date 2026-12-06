@@ -51,8 +51,7 @@
 | **Clash Verge Rev / Mihomo Party** | 通用覆写脚本：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/clash-override.js` | **Verge Rev** 在「订阅」右键编辑/全局扩展脚本（JavaScript）填入；**Mihomo Party** 在「覆写 → 远程覆写」填入并启用。完整注入 23 组与 45 条规则，保留原订阅节点与 TUN，单机场绝不误建 `优先自建`。 |
 | **Shadowrocket（iOS 小火箭）** | 远程配置：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket-academic.conf`<br>一键拉起：`shadowrocket://config/add/https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket-academic.conf` | 先在首页导入机场/自建节点，再通过发布页「导入到 Shadowrocket」或在「配置 → + → 从 URL 下载」添加并启用；复刻 23 组科研/AI 策略、「免费」节点参与测速、手动 `机场家宽`、公共 DoH 与代理侧 QUIC 阻断（`[MITM]` 默认关闭）。 |
 | **FlClash / CMFA (Android)** | 网页 **「本地合并节点」（Tab 2）** | 不支持远程 JS 覆写，直接在发布页 Tab 2 输入订阅（及可选自建/家宽 YAML）在本地浏览器合成完整 `clash-custom.yaml` 导入。 |
-| **可选通用模块 · 反 PCDN 拦截** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/anti-pcdn.sgmodule` | Clash.app (Hako)「配置 → 模块 → 模块链接」或 Shadowrocket「模块」粘贴导入并开启即可，拦网心云/派欧云/视频站 PCDN 上传节点；**纯域名/通配规则，无需开启 HTTPS 解密或装证书**，可随 GitHub 自动同步。 |
-| **可选规则集 · 反 PCDN + 软件遥测 (`REJECT-DROP`)** | 规则集链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets/car-pcdn-telemetry.yaml`<br>Shadowrocket `.list`：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket/rulesets/car-pcdn-telemetry.list` | Clash.app (Hako)「配置 → 规则集」通过链接导入（格式 `YAML`、行为 `classical`），再在「自定义规则」置顶添加 `RULE-SET,car-pcdn-telemetry,REJECT-DROP`；不走模块引擎，静默丢包拦截 PCDN 与客户端遥测。 |
+| **可选模块 · 反 PCDN 与软件遥测静默拦截 (`REJECT-DROP`)** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/anti-pcdn.sgmodule` | Clash.app (Hako)「配置 → 模块 → 模块链接」或 Shadowrocket「模块」导入并开启即可，合并 58 条 PCDN/P2P 与客户端专用遥测域名（`REJECT-DROP` 静默丢包）；**无需开启 HTTPS 解密或装证书**，建议主要在 iPhone 启用（Mac 如遇 `rules-before` 影响代理分流保持关闭）。 |
 | **iPhone 可选模块 · 高频 App 去开屏与信息流广告** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/ios-app-adblock.sgmodule` | 仅针对 iOS（`#!system=ios`），用纯声明式 `[URL Rewrite]` / `[Body Rewrite]` / `[Map Local]` 清理 B站、知乎、小红书、微信公众号、高德、美团、大众点评、百度网盘、网易云音乐广告，零外部 JS 脚本；**需在 iPhone 开启 HTTPS 解密并安装信任模块 CA 证书**（不解密银行、Apple、Google 或 AI 域名）。 |
 | **可选通用模块 · AI 与流媒体解锁检测面板** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/unlock-check.sgmodule` | iPhone / Mac Clash.app 通用（兼容 Shadowrocket），**免 HTTPS 解密、零后台常驻、不含 `[Rule]`**；在「配置 → 模块 → 详情 → Panels」手动点击刷新，按当前生效路由探测出口 IP 与 ChatGPT、Claude、Gemini、Netflix、YouTube、Disney+ 解锁状态。 |
 
@@ -60,7 +59,7 @@
 > - **备用 GitHub Raw 地址**（发布页「更多选项」也可一键切换）：`https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main/dist/<文件名>`。
 > - **本地添加个人例外规则**：在 Clash.app 的 **「配置 → 自定义规则」** 本地添加即可，规则方案自动更新时不会被覆盖。
 
-### 可选扩展模块与独立规则集使用说明
+### 可选扩展模块使用说明
 
 - **AI 与流媒体解锁检测面板（`dist/modules/unlock-check.sgmodule`）**：
   - **支持端与安全性**：iPhone 与 Mac 的 Clash.app 均可用（兼容 Shadowrocket）；**无需开启 HTTPS 解密、无需装证书、不含规则改写、零后台常驻**（不会触发模块 `rules-before` 规则重排，也不会影响 Antigravity / Google 分流）。
@@ -69,8 +68,8 @@
 - **iPhone 高频 App 去开屏与信息流广告（`dist/modules/ios-app-adblock.sgmodule`）**：
   - **支持端与边界**：声明 `#!system=ios`，**仅限 iPhone 开启**；采用纯声明式 `[URL Rewrite]` / `[Body Rewrite]` / `[Map Local]` 覆盖 B站、知乎、小红书、微信公众号、高德地图、美团、大众点评、百度网盘、网易云音乐共 9 款 App，零外部 JS 脚本、不含 `[Rule]`；`[MITM]` 仅白名单匹配上述 9 款 App 的 19 个广告/信息流子域（不含任何银行、Apple、iCloud、Google 或 AI 域名）。
   - **启用步骤**：① iPhone Clash.app「配置 → 模块」导入并开启该模块；② 打开 **HTTPS 解密**，生成并安装证书描述文件；③ 到 iOS「设置 → 通用 → 关于本机 → 证书信任设置」开启针对根证书的完全信任；④ 仅在手机侧使用，Mac 端无需开启。
-- **反 PCDN 与软件遥测拦截（`dist/modules/anti-pcdn.sgmodule` / `dist/rulesets/car-pcdn-telemetry.yaml`）**：
-  - 两者均 **无需开启 HTTPS 解密**。若在桌面端遇到开启含 `[Rule]` 的模块经 Hako `rules-before` 影响代理分流，可在 Mac 端保持关闭 `anti-pcdn.sgmodule`，改用独立规则集 `car-pcdn-telemetry.yaml`（58 条 PCDN + 常见软件专用遥测域名）并在「自定义规则」置顶配置 `RULE-SET,car-pcdn-telemetry,REJECT-DROP` 实现静默丢包。
+- **反 PCDN 与软件遥测拦截（`dist/modules/anti-pcdn.sgmodule`）**：
+  - 合并 32 条 PCDN/P2P 域名与 26 条客户端专用遥测域名（共 58 条，均使用 `REJECT-DROP` 静默丢包），**无需开启 HTTPS 解密**。建议主要在 iPhone 启用；Mac 桌面端若遇到开启含 `[Rule]` 的模块经 Hako `rules-before` 影响代理分流，保持模块关闭即可。
 
 ### 自动更新周期
 

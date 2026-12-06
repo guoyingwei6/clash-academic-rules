@@ -1,5 +1,5 @@
 # 常见客户端软件遥测 / 埋点上报域名拦截（高确定性专用遥测域，不影响登录、同步、推送与正常使用）
-# 与 pcdn-reject.txt 合并编译为可选独立规则集 dist/rulesets/car-pcdn-telemetry.yaml（推荐搭配 REJECT-DROP）
+# 与 pcdn-reject.txt 合并编译为可选通用模块 dist/modules/anti-pcdn.sgmodule（共 58 条 REJECT-DROP 静默丢包）
 
 # --- Adobe 遥测 ---
 DOMAIN,cc-api-data.adobe.io

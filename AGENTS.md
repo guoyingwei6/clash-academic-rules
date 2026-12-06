@@ -3,16 +3,16 @@
 ## 架构
 
 - `custom/` — 模块化规则与配置源文件，修改后 push 会触发 CI 自动重新编译
-- `scripts/build.py` — 单一源码构建脚本，将 `custom/` 同步编译为 `dist/clash-academic-rules.yaml`、`dist/rulesets/car-*.yaml`（9 个核心自托管分流集 + 1 个可选 `car-pcdn-telemetry` 共 10 个 `.yaml`）、`dist/hako-override.js`、`dist/clash-override.js`、`dist/shadowrocket-academic.conf`、`dist/shadowrocket/rulesets/car-*.list`（7 个古典 `.list`）、3 个可选模块 `dist/modules/*.sgmodule`、`dist/scripts/*.js` 探针脚本与 `dist/rules-bundle.json`，并内置重复、父子重叠与安全扫描校验
+- `scripts/build.py` — 单一源码构建脚本，将 `custom/` 同步编译为 `dist/clash-academic-rules.yaml`、`dist/rulesets/car-*.yaml`（9 个自托管分流集）、`dist/hako-override.js`、`dist/clash-override.js`、`dist/shadowrocket-academic.conf`、`dist/shadowrocket/rulesets/car-*.list`（6 个古典 `.list`）、3 个可选模块 `dist/modules/*.sgmodule`、`dist/scripts/*.js` 探针脚本与 `dist/rules-bundle.json`，并内置重复、父子重叠与安全扫描校验
 - `scripts/check_config.py` — 零联网本地校验脚本，检测占位符、节点与订阅格式、策略组与 `dialer-proxy` 引用及规则有效性
 - `dist/` — 构建产物目录（由 `scripts/build.py` / CI 自动生成，不要手动编辑）
   - `dist/clash-academic-rules.yaml` — 单一通用纯规则文件（23 组纯文字策略组骨架，仅 9 个底层池开启 `include-all`，手动 `select` 组不平铺单节点；36 个 `rule-providers` + 45 条 `rules`）
-  - `dist/rulesets/car-*.yaml` — 9 个核心自维护分流集 + 1 个可选 `car-pcdn-telemetry`（PCDN + 软件遥测）共 10 个 `.yaml`（由 GitHub Pages 托管，供 `rule-providers` 引用）
+  - `dist/rulesets/car-*.yaml` — 9 个 Clash 自维护规则编译产物（由 GitHub Pages 托管，供 `rule-providers` 引用）
   - `dist/hako-override.js` — Clash.app (Hako) 配套零隐私覆写脚本（注入 `dns` / `sniffer` / 通用参数且不触碰 `tun`；按本地 `proxies` 动态组装 `优先自建` / `家宽` / `家宽中转` 并隔离 9 个底层池防回环）
   - `dist/clash-override.js` — Clash Verge Rev / Mihomo Party 通用 JS 覆写脚本（完整注入 23 组与 45 条规则，自动识别单机场 vs `proxy-providers` + 静态自建/家宽结构）
   - `dist/shadowrocket-academic.conf` — iOS Shadowrocket（小火箭）远程配置（从 `custom/` 同源编译 23 组策略、`[Rule]`、`[Host]`、`[URL Rewrite]` 与公共 DoH）
-  - `dist/shadowrocket/rulesets/car-*.list` — 7 个 Shadowrocket 古典规则集产物（含可选 `car-pcdn-telemetry.list`，自动剔除 `PROCESS-NAME`）
-  - `dist/modules/anti-pcdn.sgmodule` — 全端通用可选反 PCDN 拦截模块（Clash.app Hako / Shadowrocket / Surge / Loon 兼容，纯 `[Rule]` 免 HTTPS 解密）
+  - `dist/shadowrocket/rulesets/car-*.list` — 6 个 Shadowrocket 古典规则集产物（自动剔除 `PROCESS-NAME`）
+  - `dist/modules/anti-pcdn.sgmodule` — 全端通用可选反 PCDN 与软件遥测拦截模块（Clash.app Hako / Shadowrocket / Surge / Loon 兼容，58 条 `REJECT-DROP` 静默丢包，免 HTTPS 解密）
   - `dist/modules/ios-app-adblock.sgmodule` — iPhone 端可选高频 App 去开屏与信息流广告模块（`#!system=ios`，纯声明式重写、零外部 JS、19 域名 MITM 白名单）
   - `dist/modules/unlock-check.sgmodule` — 跨端可选 AI 与流媒体解锁检测面板模块（iPhone / Mac 通用，免 HTTPS 解密、零后台常驻、不含规则改写）
   - `dist/scripts/ai-unlock-check.js`、`dist/scripts/media-unlock-check.js` — `unlock-check.sgmodule` 配套自托管探测脚本（`$httpClient` / `$done` 兼容 JavaScriptCore）
@@ -42,8 +42,8 @@
 | `rules/direct-extra.txt` | 3 条 Apple 下载分发增量加速域名（已剔除被 `cn-domain` 覆盖项） |
 | `rules/process-direct.txt` | 4 条国内常用桌面客户端进程直连规则（`WeChat` / `OneDrive`） |
 | `rules/proxy-extra.txt` | 5 条出口 IP / DNS 泄露检测增量域名（已剔除与 MetaCubeX 重合项） |
-| `rules/pcdn-reject.txt` | 32 条反 PCDN / P2P 上传节点域名与通配规则（编译为 `anti-pcdn.sgmodule`，并与 `telemetry-reject.txt` 合并编译为 `car-pcdn-telemetry`） |
-| `rules/telemetry-reject.txt` | 26 条常见客户端专用遥测/埋点域名（Adobe / JetBrains / Microsoft 诊断 / 国内 App 日志子域，与 `pcdn-reject.txt` 合并为 `car-pcdn-telemetry`） |
+| `rules/pcdn-reject.txt` | 32 条反 PCDN / P2P 上传节点域名与通配规则（与 `telemetry-reject.txt` 合并编译为 `dist/modules/anti-pcdn.sgmodule`） |
+| `rules/telemetry-reject.txt` | 26 条常见客户端专用遥测/埋点域名（Adobe / JetBrains / Microsoft 诊断 / 国内 App 日志子域，与 `pcdn-reject.txt` 合并为 `dist/modules/anti-pcdn.sgmodule`） |
 | `modules/ios-app-adblock.sgmodule.in` | iPhone 端轻量零脚本去广告模块模板（`#!system=ios`，编译为 `dist/modules/ios-app-adblock.sgmodule`） |
 | `modules/unlock-check.sgmodule.in` | 跨端 AI 与流媒体解锁检测面板模块模板（免 HTTPS 解密、零定时任务，编译为 `dist/modules/unlock-check.sgmodule`） |
 | `scripts/ai-unlock-check.js` | AI 解锁检测脚本（出口 IP + ChatGPT / Claude / Gemini，输出至 `dist/scripts/`） |

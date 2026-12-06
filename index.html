@@ -1048,17 +1048,10 @@
               </div>
               <div class="url-item">
                 <div class="url-item-meta">
-                  <span class="url-label">可选模块 · 反 PCDN 拦截 (.sgmodule，Clash.app / 小火箭通用，无需开启 HTTPS 解密)</span>
+                  <span class="url-label">可选模块 · 反 PCDN 与软件遥测静默拦截 (.sgmodule，58 条 REJECT-DROP，免 HTTPS 解密，建议 iPhone 启用)</span>
                   <span class="url-value" id="anti-pcdn-module-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="anti-pcdn-module-url-text">复制</button>
-              </div>
-              <div class="url-item">
-                <div class="url-item-meta">
-                  <span class="url-label">可选规则集 · 反 PCDN + 软件遥测静默拦截 (car-pcdn-telemetry.yaml，Clash.app / Mihomo 通用，配合 REJECT-DROP，无需模块)</span>
-                  <span class="url-value" id="pcdn-telemetry-ruleset-url-text"></span>
-                </div>
-                <button type="button" class="btn-quiet" data-copy-target="pcdn-telemetry-ruleset-url-text">复制</button>
               </div>
               <div class="url-item">
                 <div class="url-item-meta">
@@ -1198,7 +1191,6 @@
       var CLASH_OVERRIDE_FILE = 'dist/clash-override.js';
       var SR_CONF_FILE = 'dist/shadowrocket-academic.conf';
       var ANTI_PCDN_MODULE_FILE = 'dist/modules/anti-pcdn.sgmodule';
-      var PCDN_TELEMETRY_RULESET_FILE = 'dist/rulesets/car-pcdn-telemetry.yaml';
       var IOS_ADBLOCK_MODULE_FILE = 'dist/modules/ios-app-adblock.sgmodule';
       var UNLOCK_CHECK_MODULE_FILE = 'dist/modules/unlock-check.sgmodule';
       var DYNAMIC_ICONS = {
@@ -1254,7 +1246,6 @@
         clashOverrideUrlText: document.getElementById('clash-override-url-text'),
         srConfUrlText: document.getElementById('sr-conf-url-text'),
         antiPcdnModuleUrlText: document.getElementById('anti-pcdn-module-url-text'),
-        pcdnTelemetryRulesetUrlText: document.getElementById('pcdn-telemetry-ruleset-url-text'),
         iosAdblockModuleUrlText: document.getElementById('ios-adblock-module-url-text'),
         unlockCheckModuleUrlText: document.getElementById('unlock-check-module-url-text'),
         clashDeeplink: document.getElementById('clash-deeplink'),
@@ -1375,7 +1366,6 @@
         var clashOverrideUrl = base + '/' + CLASH_OVERRIDE_FILE;
         var srConfUrl = base + '/' + SR_CONF_FILE;
         var antiPcdnModuleUrl = base + '/' + ANTI_PCDN_MODULE_FILE;
-        var pcdnTelemetryRulesetUrl = base + '/' + PCDN_TELEMETRY_RULESET_FILE;
         var iosAdblockModuleUrl = base + '/' + IOS_ADBLOCK_MODULE_FILE;
         var unlockCheckModuleUrl = base + '/' + UNLOCK_CHECK_MODULE_FILE;
         var primaryUrl = getCurrentTargetUrl();
@@ -1389,7 +1379,6 @@
         els.clashOverrideUrlText.textContent = clashOverrideUrl;
         els.srConfUrlText.textContent = srConfUrl;
         els.antiPcdnModuleUrlText.textContent = antiPcdnModuleUrl;
-        els.pcdnTelemetryRulesetUrlText.textContent = pcdnTelemetryRulesetUrl;
         els.iosAdblockModuleUrlText.textContent = iosAdblockModuleUrl;
         els.unlockCheckModuleUrlText.textContent = unlockCheckModuleUrl;
         els.clashDeeplink.href = 'clash://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';

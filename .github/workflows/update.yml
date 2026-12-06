@@ -378,7 +378,7 @@ jobs:
               ln.strip() for ln in mod_text.split("[Rule]", 1)[1].splitlines()
               if ln.strip() and not ln.strip().startswith("#")
           ]
-          assert len(mod_rules) >= 25 and all(ln.endswith(",REJECT") for ln in mod_rules), "invalid anti-pcdn module rules"
+          assert len(mod_rules) >= 50 and all(ln.endswith(",REJECT-DROP") for ln in mod_rules), "invalid anti-pcdn module rules"
           mod_test_cfg = {
               "mode": "rule",
               "proxies": [{"name": "HK-01", "type": "ss", "server": "198.51.100.1", "port": 443, "cipher": "aes-128-gcm", "password": "test"}],
@@ -393,38 +393,7 @@ jobs:
           if r_mod.returncode != 0:
               raise SystemExit("mihomo -t failed for dist/modules/anti-pcdn.sgmodule rules")
 
-          tel_yaml_path = Path("dist/rulesets/car-pcdn-telemetry.yaml")
-          tel_list_path = Path("dist/shadowrocket/rulesets/car-pcdn-telemetry.list")
-          if not tel_yaml_path.exists() or not tel_list_path.exists():
-              raise SystemExit("Missing car-pcdn-telemetry ruleset artifacts")
-          tel_payload = (yaml.safe_load(tel_yaml_path.read_text(encoding="utf-8")) or {}).get("payload") or []
-          tel_list_lines = [
-              ln.strip() for ln in tel_list_path.read_text(encoding="utf-8").splitlines()
-              if ln.strip() and not ln.strip().startswith("#")
-          ]
-          assert len(tel_payload) >= 50 and tel_payload == tel_list_lines, "car-pcdn-telemetry yaml/list mismatch"
-          assert len(tel_payload) == len(set(tel_payload)), "duplicate entries in car-pcdn-telemetry"
-          tel_test_cfg = {
-              "mode": "rule",
-              "proxies": [{"name": "HK-01", "type": "ss", "server": "198.51.100.1", "port": 443, "cipher": "aes-128-gcm", "password": "test"}],
-              "proxy-groups": [{"name": "PROXY", "type": "select", "proxies": ["HK-01"]}],
-              "rule-providers": {
-                  "car-pcdn-telemetry": {
-                      "type": "file",
-                      "format": "yaml",
-                      "behavior": "classical",
-                      "path": "./ruleset/car/car-pcdn-telemetry.yaml",
-                  }
-              },
-              "rules": ["RULE-SET,car-pcdn-telemetry,REJECT-DROP", "MATCH,PROXY"],
-          }
-          r_tel = subprocess.run(
-              [mihomo, "-t", "-d", workdir, "-f", "/dev/stdin"],
-              input=yaml.safe_dump(tel_test_cfg, allow_unicode=True, sort_keys=False),
-              text=True,
-          )
-          if r_tel.returncode != 0:
-              raise SystemExit("mihomo -t failed for car-pcdn-telemetry REJECT-DROP test")
+          assert not Path("dist/rulesets/car-pcdn-telemetry.yaml").exists() and not Path("dist/shadowrocket/rulesets/car-pcdn-telemetry.list").exists(), "obsolete car-pcdn-telemetry ruleset artifacts still exist"
 
           ios_mod_path = Path("dist/modules/ios-app-adblock.sgmodule")
           if not ios_mod_path.exists():
