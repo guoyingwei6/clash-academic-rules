@@ -1,0 +1,13 @@
+#!name=AI 与流媒体解锁检测面板（免 HTTPS 解密）
+#!desc=在 Clash.app (iPhone / Mac) 或 Shadowrocket 按需检测当前路由出口 IP 与 ChatGPT、Claude、Gemini、Netflix、YouTube、Disney+ 解锁状态；纯手动刷新、零后台常驻、无需 HTTPS 解密、不含 [Rule]
+#!author=guoyingwei6
+#!homepage=https://github.com/guoyingwei6/clash-academic-rules
+#!date=2026-12-06
+
+[Panel]
+car-ai-unlock = script-name=car-ai-unlock, title=AI 解锁检测, content=点击右侧刷新开始检测, icon=sparkles, icon-color=#10A37F
+car-media-unlock = script-name=car-media-unlock, title=流媒体与出口检测, content=点击右侧刷新开始检测, icon=play.tv, icon-color=#007AFF
+
+[Script]
+car-ai-unlock = type=generic, timeout=15, script-path=https://guoyingwei6.github.io/clash-academic-rules/dist/scripts/ai-unlock-check.js
+car-media-unlock = type=generic, timeout=15, script-path=https://guoyingwei6.github.io/clash-academic-rules/dist/scripts/media-unlock-check.js

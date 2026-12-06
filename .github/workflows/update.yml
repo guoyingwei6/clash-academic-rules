@@ -438,6 +438,76 @@ jobs:
           mitm_line = next(ln for ln in ios_mod_text.splitlines() if ln.strip().startswith("hostname"))
           for sensitive in ("google", "apple", "icloud", "abchina", "icbc", "ccb", "cmbchina", "psbc", "openai", "anthropic"):
               assert sensitive not in mitm_line.lower(), f"sensitive domain {sensitive} in ios-app-adblock MITM"
+
+          unlock_mod_path = Path("dist/modules/unlock-check.sgmodule")
+          if not unlock_mod_path.exists():
+              raise SystemExit("Missing dist/modules/unlock-check.sgmodule")
+          unlock_text = unlock_mod_path.read_text(encoding="utf-8")
+          assert unlock_text.startswith("#!name=") and "#!system=" not in unlock_text
+          for req_sec in ("[Panel]", "[Script]"):
+              assert req_sec in unlock_text, f"unlock-check missing {req_sec}"
+          for ban_sec in ("[Rule]", "[MITM]", "[URL Rewrite]", "[Body Rewrite]", "[Map Local]"):
+              assert ban_sec not in unlock_text, f"unlock-check must not contain {ban_sec}"
+          for js_name in ("ai-unlock-check.js", "media-unlock-check.js"):
+              js_path = Path("dist/scripts") / js_name
+              assert js_path.exists(), f"Missing {js_path}"
+              assert f"/dist/scripts/{js_name}" in unlock_text
+              r_syntax = subprocess.run(["node", "--check", str(js_path)], capture_output=True, text=True)
+              assert r_syntax.returncode == 0, f"node --check failed for {js_name}: {r_syntax.stderr}"
+
+          probe_stub = r"""
+          const assert = require('assert');
+          const fs = require('fs');
+          const vm = require('vm');
+
+          const mockBodies = {
+            'https://chatgpt.com/cdn-cgi/trace': { status: 200, headers: {}, body: 'ip=198.51.100.1\nloc=US\nwarp=off\n' },
+            'https://api.openai.com/v1/models': { status: 401, headers: {}, body: '{"error":{"type":"invalid_request_error"}}' },
+            'https://claude.ai/cdn-cgi/trace': { status: 200, headers: {}, body: 'loc=US\n' },
+            'https://gemini.google.com/app': { status: 200, headers: {}, body: 'ok ,2,1,200,"USA" end' },
+            'https://api.ip.sb/geoip': { status: 200, headers: {}, body: '{"ip":"198.51.100.1","country_code":"US","isp":"ExampleISP"}' },
+            'https://www.netflix.com/title/81280792': { status: 200, headers: { 'x-originating-url': 'https://www.netflix.com/title/81280792' }, body: 'ok' },
+            'https://www.youtube.com/premium': { status: 200, headers: {}, body: '"INNERTUBE_CONTEXT_GL":"US"' },
+            'https://www.disneyplus.com/': { status: 200, headers: { 'physical-location': 'US' }, body: '' },
+          };
+
+          async function runScript(file) {
+            const code = fs.readFileSync(file, 'utf8');
+            return await new Promise((resolve, reject) => {
+              const handle = (opts, cb) => {
+                const entry = mockBodies[opts.url] || { status: 404, headers: {}, body: '' };
+                setTimeout(() => cb(null, { status: entry.status, headers: entry.headers }, entry.body), 5);
+              };
+              const ctx = {
+                $httpClient: { get: handle, head: handle },
+                $done: (out) => resolve(out),
+                $environment: { params: { node: 'US-Test' } },
+                setTimeout,
+                clearTimeout,
+                console,
+              };
+              try {
+                vm.runInNewContext(code, ctx);
+              } catch (err) {
+                reject(err);
+              }
+            });
+          }
+
+          (async () => {
+            for (const f of ['dist/scripts/ai-unlock-check.js', 'dist/scripts/media-unlock-check.js']) {
+              const res = await runScript(f);
+              assert(res && typeof res.title === 'string' && res.title.length > 0, f + ' missing title');
+              assert(typeof res.content === 'string' && res.content.length > 0, f + ' missing content');
+              assert(typeof res.icon === 'string' && typeof res['icon-color'] === 'string', f + ' missing icon fields');
+            }
+          })();
+          """
+          r_stub = subprocess.run(["node", "-e", probe_stub], capture_output=True, text=True)
+          if r_stub.returncode != 0:
+              print(r_stub.stdout)
+              print(r_stub.stderr)
+              raise SystemExit("unlock-check stub execution failed")
           PY
 
       - name: Commit and push dist if changed

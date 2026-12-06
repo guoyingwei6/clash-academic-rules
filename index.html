@@ -1060,12 +1060,19 @@
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="pcdn-telemetry-ruleset-url-text">复制</button>
               </div>
-              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+              <div class="url-item">
                 <div class="url-item-meta">
                   <span class="url-label">iPhone 可选模块 · 高频 App 去开屏与信息流广告 (.sgmodule，轻量零脚本，需在 iPhone 开启 HTTPS 解密并信任证书)</span>
                   <span class="url-value" id="ios-adblock-module-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="ios-adblock-module-url-text">复制</button>
+              </div>
+              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+                <div class="url-item-meta">
+                  <span class="url-label">可选通用模块 · AI 与流媒体解锁检测面板 (.sgmodule，iPhone / Mac 通用，免 HTTPS 解密)</span>
+                  <span class="url-value" id="unlock-check-module-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="unlock-check-module-url-text">复制</button>
               </div>
             </div>
 
@@ -1191,6 +1198,7 @@
       var ANTI_PCDN_MODULE_FILE = 'dist/modules/anti-pcdn.sgmodule';
       var PCDN_TELEMETRY_RULESET_FILE = 'dist/rulesets/car-pcdn-telemetry.yaml';
       var IOS_ADBLOCK_MODULE_FILE = 'dist/modules/ios-app-adblock.sgmodule';
+      var UNLOCK_CHECK_MODULE_FILE = 'dist/modules/unlock-check.sgmodule';
       var DYNAMIC_ICONS = {
         '优先自建': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/guard.svg',
         '家宽': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/openwrt.svg',
@@ -1246,6 +1254,7 @@
         antiPcdnModuleUrlText: document.getElementById('anti-pcdn-module-url-text'),
         pcdnTelemetryRulesetUrlText: document.getElementById('pcdn-telemetry-ruleset-url-text'),
         iosAdblockModuleUrlText: document.getElementById('ios-adblock-module-url-text'),
+        unlockCheckModuleUrlText: document.getElementById('unlock-check-module-url-text'),
         clashDeeplink: document.getElementById('clash-deeplink'),
         hakoDeeplink: document.getElementById('hako-deeplink'),
         srDeeplink: document.getElementById('sr-deeplink'),
@@ -1366,6 +1375,7 @@
         var antiPcdnModuleUrl = base + '/' + ANTI_PCDN_MODULE_FILE;
         var pcdnTelemetryRulesetUrl = base + '/' + PCDN_TELEMETRY_RULESET_FILE;
         var iosAdblockModuleUrl = base + '/' + IOS_ADBLOCK_MODULE_FILE;
+        var unlockCheckModuleUrl = base + '/' + UNLOCK_CHECK_MODULE_FILE;
         var primaryUrl = getCurrentTargetUrl();
         var encodedRule = encodeURIComponent(ruleUrl);
         var srSchemeUrl = 'shadowrocket://config/add/' + srConfUrl;
@@ -1379,6 +1389,7 @@
         els.antiPcdnModuleUrlText.textContent = antiPcdnModuleUrl;
         els.pcdnTelemetryRulesetUrlText.textContent = pcdnTelemetryRulesetUrl;
         els.iosAdblockModuleUrlText.textContent = iosAdblockModuleUrl;
+        els.unlockCheckModuleUrlText.textContent = unlockCheckModuleUrl;
         els.clashDeeplink.href = 'clash://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';
         els.hakoDeeplink.href = 'hako://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';
         els.srDeeplink.href = srSchemeUrl;

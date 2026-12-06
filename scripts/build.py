@@ -31,14 +31,19 @@ SR_CONF_PATH = ROOT / SR_CONF_REL
 SR_RULESETS_DIR = DIST_DIR / "shadowrocket" / "rulesets"
 MODULES_DIR = DIST_DIR / "modules"
 CUSTOM_MODULES_DIR = CUSTOM_DIR / "modules"
+CUSTOM_SCRIPTS_DIR = CUSTOM_DIR / "scripts"
+SCRIPTS_DIR = DIST_DIR / "scripts"
 PCDN_TELEMETRY_RULESET_NAME = "car-pcdn-telemetry"
 ANTI_PCDN_MODULE_REL = "dist/modules/anti-pcdn.sgmodule"
 ANTI_PCDN_MODULE_PATH = ROOT / ANTI_PCDN_MODULE_REL
 IOS_ADBLOCK_MODULE_REL = "dist/modules/ios-app-adblock.sgmodule"
 IOS_ADBLOCK_MODULE_PATH = ROOT / IOS_ADBLOCK_MODULE_REL
+UNLOCK_CHECK_MODULE_REL = "dist/modules/unlock-check.sgmodule"
+UNLOCK_CHECK_MODULE_PATH = ROOT / UNLOCK_CHECK_MODULE_REL
 BUNDLE_PATH = DIST_DIR / "rules-bundle.json"
 PAGES_RULESET_BASE = "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets"
 PAGES_SR_RULESET_BASE = "https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket/rulesets"
+PAGES_SCRIPT_BASE = "https://guoyingwei6.github.io/clash-academic-rules/dist/scripts"
 
 BUILTIN_POLICIES = {"DIRECT", "REJECT", "REJECT-DROP", "PASS", "COMPATIBLE"}
 CORE_PROTECTED_GROUPS = {"节点选择", "自动选择", "全局直连", "漏网之鱼"}
@@ -99,6 +104,17 @@ ALLOWED_URL_HOSTS = {
     "www.google.com",
     "github.com",
     "guoyingwei6.github.io",
+}
+
+ALLOWED_PROBE_URL_HOSTS = {
+    "chatgpt.com",
+    "api.openai.com",
+    "claude.ai",
+    "gemini.google.com",
+    "api.ip.sb",
+    "www.netflix.com",
+    "www.youtube.com",
+    "www.disneyplus.com",
 }
 
 GENERIC_SECRET_MARKERS = (
@@ -526,8 +542,11 @@ def compile_rules(raw_rules: list[str], removed_groups: set[str]) -> tuple[list[
     return compiled, dedup_dropped
 
 
-def scan_output_safety(label: str, text: str) -> None:
+def scan_output_safety(
+    label: str, text: str, *, extra_allowed_hosts: set[str] | None = None
+) -> None:
     """Enforce strict IPv4, URL host allowlists and generic secret checks on build outputs."""
+    allowed_hosts = ALLOWED_URL_HOSTS | extra_allowed_hosts if extra_allowed_hosts else ALLOWED_URL_HOSTS
     for ip_literal in _IPV4_RE.findall(text):
         if ip_literal not in ALLOWED_IPV4_LITERALS:
             raise SystemExit(
@@ -536,7 +555,7 @@ def scan_output_safety(label: str, text: str) -> None:
 
     for url_str in _URL_RE.findall(text):
         host = (urlparse(url_str).hostname or "").lower()
-        if host not in ALLOWED_URL_HOSTS:
+        if host not in allowed_hosts:
             raise SystemExit(
                 f"[build] 隐私与安全扫描失败 ({label}): 检测到未在白名单内的 URL 域名 {host!r} ({url_str!r})"
             )
@@ -1672,19 +1691,11 @@ def compile_pcdn_telemetry_rulesets() -> tuple[str, str, int]:
     return rendered_yaml, rendered_list, len(parsed)
 
 
-def compile_ios_adblock_module(date_str: str) -> tuple[str, int]:
-    """Compile custom/modules/ios-app-adblock.sgmodule.in with syntax, regex, and MITM allowlist checks."""
-    tpl_path = CUSTOM_MODULES_DIR / "ios-app-adblock.sgmodule.in"
-    if not tpl_path.exists():
-        raise SystemExit(f"[build] 缺失 iOS 模块模板: {tpl_path}")
-
-    rendered = tpl_path.read_text(encoding="utf-8-sig").replace("{date}", date_str).rstrip() + "\n"
-    if not rendered.startswith("#!name="):
-        raise SystemExit("[build] ios-app-adblock.sgmodule 必须以 #!name= 开头")
-
+def parse_ini_sections(text: str) -> dict[str, list[str]]:
+    """Parse INI-like [Section] lines ignoring blank lines and # comments."""
     sections: dict[str, list[str]] = {}
     current_sec: str | None = None
-    for raw_line in rendered.splitlines():
+    for raw_line in text.splitlines():
         line = raw_line.strip()
         if not line or line.startswith("#"):
             continue
@@ -1695,6 +1706,20 @@ def compile_ios_adblock_module(date_str: str) -> tuple[str, int]:
             continue
         if current_sec is not None:
             sections[current_sec].append(line)
+    return sections
+
+
+def compile_ios_adblock_module(date_str: str) -> tuple[str, int]:
+    """Compile custom/modules/ios-app-adblock.sgmodule.in with syntax, regex, and MITM allowlist checks."""
+    tpl_path = CUSTOM_MODULES_DIR / "ios-app-adblock.sgmodule.in"
+    if not tpl_path.exists():
+        raise SystemExit(f"[build] 缺失 iOS 模块模板: {tpl_path}")
+
+    rendered = tpl_path.read_text(encoding="utf-8-sig").replace("{date}", date_str).rstrip() + "\n"
+    if not rendered.startswith("#!name="):
+        raise SystemExit("[build] ios-app-adblock.sgmodule 必须以 #!name= 开头")
+
+    sections = parse_ini_sections(rendered)
 
     for forbidden in ("Rule", "Script"):
         if forbidden in sections:
@@ -1761,6 +1786,83 @@ def compile_ios_adblock_module(date_str: str) -> tuple[str, int]:
 
     scan_output_safety(IOS_ADBLOCK_MODULE_REL, rendered)
     return rendered, rewrite_count
+
+
+def _parse_module_kv_entry(line: str, context: str) -> tuple[str, dict[str, str]]:
+    """Parse `name = k1=v1, k2=v2` module line."""
+    if "=" not in line:
+        raise SystemExit(f"[build] {context} 缺少 '=': {line!r}")
+    name, rhs = [p.strip() for p in line.split("=", 1)]
+    if not name:
+        raise SystemExit(f"[build] {context} 名称为空: {line!r}")
+    params: dict[str, str] = {}
+    for item in rhs.split(","):
+        if "=" not in item:
+            raise SystemExit(f"[build] {context} 参数格式无效 {item!r}: {line!r}")
+        k, v = [p.strip() for p in item.split("=", 1)]
+        params[k.lower()] = v
+    return name, params
+
+
+def compile_unlock_check_module(date_str: str) -> tuple[str, dict[str, str]]:
+    """Compile cross-platform zero-MITM unlock-check .sgmodule and self-hosted probe scripts."""
+    tpl_path = CUSTOM_MODULES_DIR / "unlock-check.sgmodule.in"
+    if not tpl_path.exists():
+        raise SystemExit(f"[build] 缺失解锁检测模块模板: {tpl_path}")
+
+    rendered = tpl_path.read_text(encoding="utf-8-sig").replace("{date}", date_str).rstrip() + "\n"
+    if not rendered.startswith("#!name="):
+        raise SystemExit("[build] unlock-check.sgmodule 必须以 #!name= 开头")
+    if "#!system=" in rendered.lower():
+        raise SystemExit("[build] unlock-check.sgmodule 为跨端模块，不得包含 #!system=")
+
+    sections = parse_ini_sections(rendered)
+    for forbidden in ("Rule", "MITM", "URL Rewrite", "Body Rewrite", "Map Local"):
+        if forbidden in sections:
+            raise SystemExit(f"[build] unlock-check.sgmodule 不得包含 [{forbidden}] 段")
+    for required in ("Panel", "Script"):
+        if not sections.get(required):
+            raise SystemExit(f"[build] unlock-check.sgmodule 缺少非空 [{required}] 段")
+
+    for sec_lines in sections.values():
+        for ln in sec_lines:
+            low = ln.lower()
+            if "cron" in low or "update-interval" in low:
+                raise SystemExit(f"[build] unlock-check.sgmodule 不得包含定时参数: {ln!r}")
+
+    scripts_cfg: dict[str, dict[str, str]] = {}
+    compiled_scripts: dict[str, str] = {}
+    for line in sections["Script"]:
+        sname, params = _parse_module_kv_entry(line, "unlock-check [Script]")
+        if params.get("type", "").lower() != "generic":
+            raise SystemExit(f"[build] unlock-check [Script] {sname!r} 必须为 type=generic")
+        spath = params.get("script-path", "")
+        prefix = PAGES_SCRIPT_BASE + "/"
+        if not spath.startswith(prefix) or not spath.endswith(".js"):
+            raise SystemExit(f"[build] unlock-check [Script] {sname!r} script-path 无效: {spath!r}")
+        fname = spath[len(prefix) :]
+        if "/" in fname:
+            raise SystemExit(f"[build] unlock-check [Script] {sname!r} 不允许嵌套脚本路径: {fname!r}")
+        src_js = CUSTOM_SCRIPTS_DIR / fname
+        if not src_js.exists():
+            raise SystemExit(f"[build] 缺失脚本源文件: {src_js}")
+        js_text = src_js.read_text(encoding="utf-8-sig").rstrip() + "\n"
+        scan_output_safety(
+            f"dist/scripts/{fname}", js_text, extra_allowed_hosts=ALLOWED_PROBE_URL_HOSTS
+        )
+        scripts_cfg[sname] = params
+        compiled_scripts[fname] = js_text
+
+    for line in sections["Panel"]:
+        pname, params = _parse_module_kv_entry(line, "unlock-check [Panel]")
+        target_script = params.get("script-name", "")
+        if target_script not in scripts_cfg:
+            raise SystemExit(
+                f"[build] unlock-check [Panel] {pname!r} 引用未知脚本: {target_script!r}"
+            )
+
+    scan_output_safety(UNLOCK_CHECK_MODULE_REL, rendered)
+    return rendered, compiled_scripts
 
 
 def build_all() -> None:
@@ -1836,9 +1938,19 @@ def build_all() -> None:
 
     anti_pcdn_module, anti_pcdn_count = compile_anti_pcdn_module(date_str)
     ios_adblock_module, ios_adblock_count = compile_ios_adblock_module(date_str)
+    unlock_check_module, unlock_scripts = compile_unlock_check_module(date_str)
+    SCRIPTS_DIR.mkdir(parents=True, exist_ok=True)
+    expected_scripts = set(unlock_scripts.keys())
+    for existing_js in SCRIPTS_DIR.glob("*.js"):
+        if existing_js.name not in expected_scripts:
+            existing_js.unlink()
+    for fname, js_body in unlock_scripts.items():
+        atomic_write(SCRIPTS_DIR / fname, js_body)
+
     MODULES_DIR.mkdir(parents=True, exist_ok=True)
     atomic_write(ANTI_PCDN_MODULE_PATH, anti_pcdn_module)
     atomic_write(IOS_ADBLOCK_MODULE_PATH, ios_adblock_module)
+    atomic_write(UNLOCK_CHECK_MODULE_PATH, unlock_check_module)
 
     constants = groups_cfg.get("constants") or {}
     bundle = {
@@ -1873,7 +1985,11 @@ def build_all() -> None:
     print(
         f"[build] shadowrocket: {SR_CONF_REL} + {len(sr_rulesets)} rulesets -> {SR_RULESETS_DIR.relative_to(ROOT)}/"
     )
-    print(f"[build] module: {ANTI_PCDN_MODULE_REL} (rules={anti_pcdn_count}), {IOS_ADBLOCK_MODULE_REL} (rewrites={ios_adblock_count})")
+    print(
+        f"[build] module: {ANTI_PCDN_MODULE_REL} (rules={anti_pcdn_count}), "
+        f"{IOS_ADBLOCK_MODULE_REL} (rewrites={ios_adblock_count}), "
+        f"{UNLOCK_CHECK_MODULE_REL} (scripts={len(unlock_scripts)})"
+    )
     print(f"[build] optional ruleset: {PCDN_TELEMETRY_RULESET_NAME} (entries={pcdn_tel_count})")
     print(f"[build] bundle: {BUNDLE_PATH.relative_to(ROOT)} (generatedAt={date_str})")
 
