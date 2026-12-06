@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: pip install --no-cache-dir pyyaml
 
-      - name: Build clash-academic-rules.yaml, rulesets, and rules-bundle.json
+      - name: Build Clash, Verge/Party, Shadowrocket, and bundle artifacts
         run: python scripts/build.py
 
       - name: Download Mihomo binary for validation
@@ -44,7 +44,7 @@ jobs:
           chmod +x /tmp/mihomo-bin/mihomo
           /tmp/mihomo-bin/mihomo -v
 
-      - name: Validate with mihomo -t, check_config.py, and hako-override.js
+      - name: Validate with mihomo -t, check_config.py, overrides, and Shadowrocket
         run: |
           python3 - <<'PY'
           import copy
@@ -164,8 +164,11 @@ jobs:
 
             if (label === 'override-airport-only') {
               assert.strictEqual(out.tun.enable, true, 'tun must remain untouched');
+              assert.strictEqual(groups.length, 23, 'pure airport must have 23 groups');
               assert(!names.includes('优先自建') && !names.includes('家宽') && !names.includes('家宽中转'));
               assert.strictEqual(byName(groups, '自动选择')['include-all'], true);
+              assert.strictEqual(byName(groups, '机场家宽')['include-all'], true);
+              assert(!ctx.AUTO_EXCLUDE_REGEX.includes('免费'), '免费 nodes must not be excluded');
             } else if (label === 'override-airport-plus-vps') {
               assert(names.includes('优先自建') && !names.includes('家宽') && !names.includes('家宽中转'));
               assert.strictEqual(names.indexOf('优先自建'), names.indexOf('节点选择') + 1);
@@ -173,6 +176,7 @@ jobs:
               assert.strictEqual(byName(groups, '节点选择').proxies[0], '优先自建');
               assert.strictEqual(byName(groups, '自动选择')['include-all'], undefined);
               assert.strictEqual(byName(groups, '自动选择')['include-all-providers'], true);
+              assert.strictEqual(byName(groups, '机场家宽')['include-all-providers'], true);
               assert.strictEqual(byName(groups, '自定义测速')['exclude-filter'], ctx.AUTO_EXCLUDE_REGEX);
             } else if (label === 'override-airport-vps-residential') {
               assert(!names.includes('🚇 家宽中转'), 'stale transit group must be removed');
@@ -195,6 +199,8 @@ jobs:
               assert.deepStrictEqual(byName(groups, '漏网之鱼').proxies.slice(0, 4), ['自动选择', '节点选择', '优先自建', '家宽']);
               assert.strictEqual(byName(groups, '自动选择')['include-all'], undefined);
               assert.strictEqual(byName(groups, '自动选择')['include-all-providers'], true);
+              assert.strictEqual(byName(groups, '机场家宽')['include-all'], undefined);
+              assert.strictEqual(byName(groups, '机场家宽')['include-all-providers'], true);
             }
             results[label] = out;
           }
@@ -226,6 +232,141 @@ jobs:
           r3 = subprocess.run(["python3", "scripts/check_config.py", "examples/my-nodes.example.yaml"])
           if r3.returncode == 0:
               raise SystemExit("check_config.py should fail on placeholder example template")
+
+          clash_cases = [
+              (
+                  "clash-override-single-airport",
+                  {
+                      "tun": {"enable": True},
+                      "proxies": [
+                          {"name": "🇭🇰 HK-01", "type": "ss", "server": "198.51.100.1", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+                          {"name": "🇺🇸 US-01", "type": "ss", "server": "198.51.100.2", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+                          {"name": "ikuuu | 🇯🇵 免费-日本 1", "type": "ss", "server": "198.51.100.5", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+                          {"name": "🇬🇧 UK-01", "type": "ss", "server": "198.51.100.6", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+                          {"name": "宝可梦 | 🇭🇰 香港家宽 01 | 3x", "type": "ss", "server": "198.51.100.8", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+                          {"name": "官网: example.com", "type": "ss", "server": "198.51.100.9", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+                      ],
+                  },
+              ),
+              (
+                  "clash-override-single-airport-chained",
+                  {
+                      "proxies": [
+                          {"name": "🇭🇰 HK-01", "type": "ss", "server": "198.51.100.1", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+                          {"name": "宝可梦 | 🇭🇰 香港家宽 01 | 3x", "type": "ss", "server": "198.51.100.8", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+                          {"name": "MyChainedRes", "type": "socks5", "server": "198.51.100.4", "port": 1080, "username": "u", "password": "p", "udp": True, "dialer-proxy": "自动选择"},
+                      ],
+                  },
+              ),
+              (
+                  "clash-override-providers-vps-res",
+                  {
+                      "proxy-providers": copy.deepcopy(provider_block),
+                      "proxies": [
+                          {"name": "MyCustomVPS", "type": "ss", "server": "198.51.100.3", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+                          {"name": "🇺🇸 家宽落地", "type": "socks5", "server": "198.51.100.4", "port": 1080, "username": "u", "password": "p", "udp": True, "dialer-proxy": "自动选择"},
+                      ],
+                  },
+              ),
+          ]
+
+          clash_driver = r"""
+          const assert = require('assert');
+          const fs = require('fs');
+          const vm = require('vm');
+
+          const code = fs.readFileSync('dist/clash-override.js', 'utf8');
+          const payload = JSON.parse(fs.readFileSync(0, 'utf8'));
+          const isoPools = ['自动选择', '香港节点', '台湾节点', '日本节点', '新加坡节点', '韩国节点', '美国节点', '其他地区', '机场家宽'];
+
+          function byName(groups, name) {
+            return groups.find((g) => g && g.name === name);
+          }
+
+          const results = {};
+          for (const [label, inputCfg] of payload) {
+            const ctx = {};
+            vm.runInNewContext(code, ctx);
+            const first = JSON.stringify(ctx.main(JSON.parse(JSON.stringify(inputCfg)), label));
+            const out = JSON.parse(JSON.stringify(ctx.main(JSON.parse(first), label)));
+            assert.strictEqual(JSON.stringify(out), first, 'clash-override.js must be idempotent for ' + label);
+
+            const groups = out['proxy-groups'];
+            const names = groups.map((g) => g.name);
+
+            if (label === 'clash-override-single-airport') {
+              assert.strictEqual(out.tun.enable, true);
+              assert.strictEqual(groups.length, 23);
+              assert(!names.includes('优先自建') && !names.includes('家宽') && !names.includes('家宽中转'));
+              assert.strictEqual(out.proxies[4]['dialer-proxy'], undefined);
+              assert.strictEqual(byName(groups, '自动选择')['include-all'], true);
+              assert.strictEqual(byName(groups, '机场家宽')['include-all'], true);
+            } else if (label === 'clash-override-single-airport-chained') {
+              assert.strictEqual(groups.length, 25);
+              assert(!names.includes('优先自建'));
+              assert.deepStrictEqual(byName(groups, '家宽').proxies, ['MyChainedRes']);
+              assert.strictEqual(out.proxies[2]['dialer-proxy'], '家宽中转');
+              for (const pname of isoPools) {
+                assert(String(byName(groups, pname)['exclude-filter'] || '').includes('MyChainedRes'), pname + ' must exclude MyChainedRes');
+              }
+            } else if (label === 'clash-override-providers-vps-res') {
+              assert.strictEqual(groups.length, 26);
+              assert(names.includes('优先自建') && names.includes('家宽') && names.includes('家宽中转'));
+              assert.strictEqual(byName(groups, '家宽中转').proxies.length, 8);
+              for (const pname of isoPools) {
+                assert.strictEqual(byName(groups, pname)['include-all'], undefined);
+                assert.strictEqual(byName(groups, pname)['include-all-providers'], true);
+              }
+            }
+            results[label] = out;
+          }
+          process.stdout.write(JSON.stringify(results));
+          """
+          clash_res = subprocess.run(
+              ["node", "-e", clash_driver],
+              input=json.dumps(clash_cases, ensure_ascii=False),
+              text=True,
+              capture_output=True,
+          )
+          if clash_res.returncode != 0:
+              print(clash_res.stdout)
+              print(clash_res.stderr)
+              raise SystemExit("clash-override.js node validation failed")
+
+          for label, out_cfg in json.loads(clash_res.stdout).items():
+              out_yaml = yaml.safe_dump(out_cfg, allow_unicode=True, sort_keys=False, default_flow_style=False, width=4096)
+              tmp_cfg = Path(workdir) / f"{label}.yaml"
+              tmp_cfg.write_text(out_yaml, encoding="utf-8")
+              r1 = subprocess.run([mihomo, "-t", "-d", workdir, "-f", str(tmp_cfg)])
+              if r1.returncode != 0:
+                  raise SystemExit(f"mihomo -t failed for clash-override scenario: {label}")
+              r2 = subprocess.run(["python3", "scripts/check_config.py", str(tmp_cfg)])
+              if r2.returncode != 0:
+                  raise SystemExit(f"check_config.py failed for clash-override scenario: {label}")
+
+          sr_lists = list(Path("dist/shadowrocket/rulesets").glob("*.list"))
+          if len(sr_lists) < 6:
+              raise SystemExit(f"Expected >= 6 Shadowrocket .list files, got {len(sr_lists)}")
+          for srf in sr_lists:
+              lines = [ln.strip() for ln in srf.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.strip().startswith("#")]
+              if not lines:
+                  raise SystemExit(f"Empty Shadowrocket ruleset: {srf}")
+              if any(ln.startswith("PROCESS-NAME,") for ln in lines):
+                  raise SystemExit(f"PROCESS-NAME found in Shadowrocket ruleset: {srf}")
+
+          sr_conf = Path("dist/shadowrocket-academic.conf").read_text(encoding="utf-8")
+          import re as _re
+          sr_filters = {}
+          for ln in sr_conf.splitlines():
+              if "policy-regex-filter=" in ln and "=" in ln:
+                  gname, rhs = [x.strip() for x in ln.split("=", 1)]
+                  sr_filters[gname] = _re.compile(rhs.split("policy-regex-filter=", 1)[1])
+          assert sr_filters["自动选择"].search("ikuuu | 🇯🇵 免费-日本 1"), "免费 node must match 自动选择"
+          assert sr_filters["日本节点"].search("ikuuu | 🇯🇵 免费-日本 1"), "免费 node must match 日本节点"
+          assert not any(rx.search("宝可梦 | 剩余流量：0") for rx in sr_filters.values()), "info line must match zero groups"
+          assert sr_filters["机场家宽"].search("宝可梦 | 🇭🇰【亚洲】香港家宽 01 | 专线【3x】"), "机场家宽 must match 香港家宽"
+          assert not sr_filters["自动选择"].search("宝可梦 | 🇭🇰【亚洲】香港家宽 01 | 专线【3x】"), "自动选择 must exclude 家宽"
+          assert not sr_filters["香港节点"].search("宝可梦 | 🇭🇰【亚洲】香港家宽 01 | 专线【3x】"), "香港节点 must exclude 家宽"
           PY
 
       - name: Commit and push dist if changed

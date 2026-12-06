@@ -1,6 +1,6 @@
-# Clash Academic Rules · 学术直连与 AI 增强分流规则（v2.2）
+# Clash Academic Rules · 学术直连与 AI 增强分流规则（v2.3）
 
-面向科研、AI 工具与日常高频场景的通用模块化 Clash / Mihomo（Clash Meta）纯规则仓库。公共仓库只维护纯文字策略组骨架、规则集与通用 DNS/Sniffer 配置（不耦合任何个人订阅、自建服务器或特殊节点命名规范），同时支持客户端零门槛直接导入，以及本机按需动态组装自建与家宽链式节点。
+面向科研、AI 工具与日常高频场景的通用模块化分流规则仓库，现已支持 **Clash.app (Hako)**、**Clash Verge Rev / Mihomo Party / FlClash** 与 **Shadowrocket (iOS 小火箭)** 多端同源兼容。公共仓库只维护纯文字策略组骨架、规则集与通用 DNS/Sniffer 配置（不耦合任何个人订阅、自建服务器或隐私参数），同时支持零门槛直接导入与本机按需动态组装自建/家宽链式节点。
 
 **作者：Yingwei Guo ([@guoyingwei6](https://github.com/guoyingwei6))**  
 **在线发布页与本地配置合成：[https://guoyingwei6.github.io/clash-academic-rules/](https://guoyingwei6.github.io/clash-academic-rules/)**
@@ -34,60 +34,55 @@
 
 1. **学术三层分流（核心特色）** — 把 `Google Scholar` + 21 条 `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 从学术直连集合中前置剥离并走代理（`car-academic-proxy`）；剔除与 MetaCubeX 重合及父子冗余后保留 22 条生信与科研增量域（`car-academic-extra`）+ 每日更新的 `MetaCubeX scholar-cn/!cn` + 4 条 `Zotero` / `EndNote` 进程（`car-academic-process`），全部汇入独立 **`学术直连`** 组，校内默认 `DIRECT` 保机构订阅权限，校外可一键切代理。
 2. **AI 全域覆盖（核心特色）** — 剔除与 `category-ai-!cn` 重合项及父子冗余后，将 30 条独占 AI / Apple Intelligence / Claude MCP / Antigravity / NotebookLM 增量域名（`car-ai-domains`）与 14 条桌面 AI 进程（`car-ai-process`）拆分为独立规则集（配合 `MetaCubeX category-ai-!cn`），刻意剔除 `sentry` / `datadog` / `stripe` 等宽泛第三方域名，防止普通流量挤占 AI 节点额度；本机配好家宽/链式节点后自动把 `家宽` 置为 `AI` 首选。
-3. **纯分层策略组 + `其他地区` 兜底** — 公开模板采用纯文字 22 组命名与统一 `clash-verge-rev` SVG 图标：12 个手动 `select` 组（`节点选择`、各专项、`漏网之鱼`等）保持纯分层引用，不再开启 `include-all` 平铺 100+ 机场单节点；仅 `自动选择`、6 大地区测速组与 `其他地区` 8 个底层节点池开启 `include-all: true` + `exclude-type: Direct`，过滤中英文官网/剩余流量/过期/低倍率提示（**保留 `ISP` 与 `测试`**），自动测速池额外跳过 `家宽/住宅/落地/residential`，其余欧亚节点自动汇入 **`其他地区`**。
-4. **本机按需动态组装（零隐私、纯机场零空组）** — 公共仓库绝不预置 `优先自建`、`家宽`、`家宽中转` 等空组；无论使用 Clash.app（Hako）配套脚本 `dist/hako-override.js` 还是网页工作台 Tab 2，都会在**用户本机**按静态节点（`proxies`）的存在情况实时按需组装并隔离底层机场池（详见下方专项章节）。
-5. **全量 `RULE-SET` 封装与零重叠校验** — 全面使用每日自动构建的 27 个上游规则集（`MetaCubeX` / `Cats-Team AdRules` `.mrs` 与 `Loyalsoldier`）+ 9 个零重叠自托管分流集（`dist/rulesets/car-*.yaml`，共 36 个 `rule-providers`），22 个公共策略组，将 `rules:` 压缩为 45 条；构建时自动拦截重复、父子域名/通配/CIDR 重叠与孤立策略组，严格遵循「纯域名/进程前置 → 精准海外代理侧 QUIC 阻断 → 纯 IP 置底 + `no-resolve`」。
+3. **纯分层策略组 + `其他地区` 与手动 `机场家宽`** — 公开模板采用纯文字 23 组命名与统一 `clash-verge-rev` SVG 图标：14 个手动 `select` 组（`节点选择`、各专项、`广告过滤`、`全局直连`、`漏网之鱼`）保持纯分层引用，不开启 `include-all` 平铺机场单节点；仅 9 个底层节点池开启 `include-all: true` + `exclude-type: Direct`：`自动选择`、6 大地区测速组与 `其他地区` 自动排除信息提示（保留 `免费` 与普通 `ISP`/`测试`）并跳过 `家宽/住宅/落地/residential` 防止高倍率节点消耗自动测速流量；新增手动 `select` 组 **`机场家宽`** 专门收录机场订阅里的家宽/住宅节点（与本机静态 `家宽` 彻底隔离）。
+4. **多端同源兼容与本机动态组装（零隐私、纯机场零空组）** — 单一数据源 `custom/` 同时编译 **Clash.app (Hako)**（`clash-academic-rules.yaml` + `hako-override.js`）、**Clash Verge Rev / Mihomo Party**（`clash-override.js`）与 **Shadowrocket 小火箭**（`shadowrocket-academic.conf` + `car-*.list`），**FlClash / CMFA** 可通过网页工作台 Tab 2 本地合并生成完整 YAML。无论何种端，均在本机按静态节点动态组装 `优先自建`、`家宽`、`家宽中转`（纯机场保持零私有空组）。
+5. **全量 `RULE-SET` 封装与零重叠校验** — 全面使用每日自动构建的 27 个上游规则集（`MetaCubeX` / `Cats-Team AdRules` `.mrs` 与 `Loyalsoldier`）+ 9 个零重叠自托管分流集（`dist/rulesets/car-*.yaml`，共 36 个 `rule-providers`；Shadowrocket 同步生成 6 个古典 `.list`），23 个公共策略组，将 Clash `rules:` 压缩为 45 条；构建时自动拦截重复、父子域名/通配/CIDR 重叠与孤立策略组。
 6. **分层 DNS（`direct-nameserver`）与 QUIC/TUN 预设** — `fake-ip`（`198.18.0.1/16`、`store-fake-ip`、含 `+.ts.net` 豁免）+ `direct-nameserver-follow-policy: true`，`private`/`ts.net`/`edu.cn` 独占 `system` 避免公网 DoH `NXDOMAIN` 竞速，国内 `geosite:cn` 走国内 DoH、海外走境外 DoH；Sniffer 支持 HTTP/TLS/QUIC 嗅探；TUN 默认关闭（按需在客户端开启），已预设旁路 RFC1918 内网及 Tailscale（`100.64.0.0/10` + `ts.net`）。
 
 ---
 
-## 规则地址与客户端用法
+## 多客户端入口与用法（打开发布页可一键切换）
 
 在线发布页与本地合成工具：[https://guoyingwei6.github.io/clash-academic-rules/](https://guoyingwei6.github.io/clash-academic-rules/)
 
-- **GitHub Pages（推荐）**：`https://guoyingwei6.github.io/clash-academic-rules/dist/clash-academic-rules.yaml`
-- **GitHub Raw**：`https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main/dist/clash-academic-rules.yaml`
-- **Clash.app（Hako）配套覆写脚本（推荐同时填入）**：`https://guoyingwei6.github.io/clash-academic-rules/dist/hako-override.js`
-- **协议直链（按独立 Profile 导入，不含节点）**：
-  - `clash://install-config?url=https%3A%2F%2Fguoyingwei6.github.io%2Fclash-academic-rules%2Fdist%2Fclash-academic-rules.yaml&name=Clash-Academic-Rules`
-  - `hako://install-config?url=https%3A%2F%2Fguoyingwei6.github.io%2Fclash-academic-rules%2Fdist%2Fclash-academic-rules.yaml&name=Clash-Academic-Rules`
+| 客户端 | 推荐方式 / 产物链接（Pages） | 使用要点 |
+|---|---|---|
+| **Clash.app (Hako)** | 纯规则：`https://guoyingwei6.github.io/clash-academic-rules/dist/clash-academic-rules.yaml`<br>覆写脚本：`https://guoyingwei6.github.io/clash-academic-rules/dist/hako-override.js` | 1. 「规则库 → 通过链接导入」填入纯规则；<br>2. 「配置」绑定个人「节点库」与该规则方案；<br>3. 「覆写脚本 → 添加脚本（链接）」填入 `hako-override.js`；后续点「规则库更新 + 覆写脚本全部更新」再重载。如需隐藏组图标，在代理页把 `Type Icons` 设为 `None`。 |
+| **Clash Verge Rev / Mihomo Party** | 通用覆写脚本：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/clash-override.js` | **Verge Rev** 在「订阅」右键编辑/全局扩展脚本（JavaScript）填入；**Mihomo Party** 在「覆写 → 远程覆写」填入并启用。完整注入 23 组与 45 条规则，保留原订阅节点与 TUN，单机场绝不误建 `优先自建`。 |
+| **Shadowrocket（iOS 小火箭）** | 远程配置：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket-academic.conf`<br>一键拉起：`shadowrocket://config/add/https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket-academic.conf` | 先在首页导入机场/自建节点，再通过发布页「导入到 Shadowrocket」或在「配置 → + → 从 URL 下载」添加并启用；复刻 23 组科研/AI 策略、「免费」节点参与测速、手动 `机场家宽`、公共 DoH 与代理侧 QUIC 阻断（`[MITM]` 默认关闭）。 |
+| **FlClash / CMFA (Android)** | 网页 **「本地合并节点」（Tab 2）** | 不支持远程 JS 覆写，直接在发布页 Tab 2 输入订阅（及可选自建/家宽 YAML）在本地浏览器合成完整 `clash-custom.yaml` 导入。 |
 
 > [!NOTE]
-> 上述直链提供的是**纯规则模板**（不含节点、默认关闭 TUN）：
-> - **Clash.app（Hako）推荐用法**：
->   1. 复制 GitHub Pages 规则链接，进入 **「规则库 → 添加规则方案 → 通过链接导入规则方案」**；
->   2. 到 **「配置 → 节点来源和规则方案」** 绑定你的 **「节点库」**（订阅与可选静态自建/家宽节点）和该规则方案；
->   3. 进入该配置的 **「覆写脚本 → 添加脚本 → 链接」**，填入上面的 `hako-override.js` 地址：脚本会在本机自动补全完整 `dns`、`sniffer`（HTTP/TLS/QUIC）与 `url-test` 过滤正则，并**按你本地静态节点动态组装 `优先自建` / `家宽` / `家宽中转`**（刻意不触碰你的 `tun` 设置）；若想隐藏左侧图标，可在代理页显示设置将 `Type Icons` 切换为 `None`；
->   4. **后续一键更新**：当仓库规则或脚本更新时，在 Hako 中点击 **「规则库 → 更新」** 以及配置内的 **「覆写脚本 → 全部更新」** 并重载配置即可，你的「节点库」与「自定义规则」不会被覆盖。
-> - **Clash Verge Rev / Mihomo Party / FlClash**：请使用网页端 **「本地合并节点」（Tab 2）** 在浏览器本机合成后导出 `clash-custom.yaml`（导入客户端后按需手动开启 TUN）。
-> - **本地添加个人例外规则**：若需要额外的个人直连/代理域名，无需修改公共规则；在 Clash.app 的 **「配置 → 自定义规则」** 本地添加即可，规则方案自动更新时不会被覆盖。
+> - **备用 GitHub Raw 地址**（发布页「更多选项」也可一键切换）：`https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main/dist/<文件名>`。
+> - **本地添加个人例外规则**：在 Clash.app 的 **「配置 → 自定义规则」** 本地添加即可，规则方案自动更新时不会被覆盖。
 
 ---
 
-## 分层策略组架构与本机按需动态组装（v2.2 核心机制）
+## 分层策略组架构与本机按需动态组装（v2.3 核心机制）
 
 ### 1. 公开分层骨架与零隐私边界
 
-- **纯文字策略组 + 统一矢量图标（为什么去 Emoji 而保留 `icon`）**：公共仓库 `dist/clash-academic-rules.yaml` 只维护 22 个纯文字策略组（去掉所有组名 Emoji 前缀：`节点选择`、`自动选择`、`学术直连`、`AI`、`谷歌服务`、`YouTube`、`电报消息`、`TikTok`、`X(Twitter)`、`微软服务`、`苹果服务`、`邮件`、`香港节点`、`台湾节点`、`日本节点`、`新加坡节点`、`韩国节点`、`美国节点`、`其他地区`、`广告过滤`、`全局直连`、`漏网之鱼`），并统一配备 `clash-verge-rev` 同源 SVG `icon:`。这样做一方面消除「部分组带 Emoji、部分组不带」以及「图标 + Emoji 重复叠加」的混乱；另一方面在 Clash.app（Hako）代理页显示设置中可通过 `Type Icons`（`Standard` / `Icon Only` / `None`）一键切换或隐藏 SVG 图标，而写死在分组名里的 Emoji 客户端无法关闭。
-- **手动 `select` 组不平铺 100+ 机场单节点**：12 个手动 `select` 组不再开启 `include-all: true`，面板上只保留清晰的下级分组与策略出口（仅 8 个底层节点池 `自动选择`、6 大地区组、`其他地区` 开启 `include-all: true` + `exclude-type: Direct`）。
+- **纯文字策略组 + 统一矢量图标（为什么去 Emoji 而保留 `icon`）**：公共仓库 `dist/clash-academic-rules.yaml` 维护 23 个纯文字策略组（`节点选择`、`自动选择`、`学术直连`、`AI`、`谷歌服务`、`YouTube`、`电报消息`、`TikTok`、`X(Twitter)`、`微软服务`、`苹果服务`、`邮件`、`香港节点`、`台湾节点`、`日本节点`、`新加坡节点`、`韩国节点`、`美国节点`、`其他地区`、`机场家宽`、`广告过滤`、`全局直连`、`漏网之鱼`），并统一配备 `clash-verge-rev` 同源 SVG `icon:`。在 Clash.app（Hako）代理页显示设置中可通过 `Type Icons`（`Standard` / `Icon Only` / `None`）一键切换或隐藏 SVG 图标。
+- **手动组不平铺 100+ 机场单节点 + 手动 `机场家宽` 隔离**：仅有 9 个底层池开启 `include-all: true` + `exclude-type: Direct`：`自动选择`、6 大地区测速组与 `其他地区` 自动排除信息提示并跳过 `家宽/住宅/落地/residential`（避免 3x/6x 高倍率节点消耗测速与常规流量）；**`机场家宽`** 专门匹配 `家宽|住宅|落地|residential` 且不自动测速，想切换机场家宽时可直接在 `AI` / `节点选择` / `TikTok` 等手动选择，并且当本机有静态 `家宽` 时会与 `机场家宽` 完全隔离。
 - **总控联动分层速览**（动态组仅在本机存在对应静态节点时按需出现）：
   ```text
   节点选择 (select) ─▶ [优先自建 (fallback，有自建时首位)] ─▶ 自建节点... ─(故障回退)─▶ 自动选择 (纯机场)
-                    ├─▶ 自动选择 / 6 大地区 / 其他地区 (底层机场池)
+                    ├─▶ 自动选择 / 6 大地区 / 其他地区 / 机场家宽 (订阅池)
                     └─▶ 全局直连
-  AI (select)       ─▶ [家宽 (select，有家宽/链式节点时首位)] ─(dialer-proxy)─▶ 家宽中转 (select: 自动选择 / 6 大地区 / 其他地区)
+  AI (select)       ─▶ [家宽 (select，有静态家宽/链式节点时首位)] ─(dialer-proxy)─▶ 家宽中转 (select: 自动选择 / 6 大地区 / 其他地区)
+                    └─▶ 节点选择 / 机场家宽 (手动直连专线)
   ```
-- **绝对隐私边界**：GitHub 仓库和 `dist/` 产物里**零个人 IP、零域名、零订阅链接、零特殊节点命名、零预置私有分组**。所有静态节点识别、链式属性对齐与动态组拼装均只在**用户本机**执行——Clash.app 通过 `dist/hako-override.js` 在内核加载配置时就地组装，其他客户端通过网页工作台 Tab 2 在浏览器内存中本地合成。
+- **绝对隐私边界**：GitHub 仓库和 `dist/` 产物里**零个人 IP、零域名、零订阅链接、零特殊节点命名、零预置私有分组**。所有静态节点识别、链式属性对齐与动态组拼装均只在**用户本机**执行。
 
 ### 2. 三种用户场景下的本机自动识别与动态组装
 
-`dist/hako-override.js`（Hako 覆写脚本）与网页工作台 Tab 2 本地合并器采用**完全一致**的识别与组装规则（以 `config.proxies` 静态节点列表与 `proxy-providers` 订阅存在情况为输入）：
+`dist/hako-override.js`、`dist/clash-override.js`（当存在 `proxy-providers` 时）与网页工作台 Tab 2 本地合并器采用**完全一致**的识别与组装规则（以 `config.proxies` 与 `proxy-providers` 存在情况为输入）：
 
-| 用户场景 | 本地节点特征识别 | 本机动态生成的策略组 | 核心策略组顺位联动 | 底层 8 池防回环机制 |
+| 用户场景 | 本地节点特征识别 | 本机动态生成的策略组 | 核心策略组顺位联动 | 底层 9 池防回环与隔离机制 |
 |---|---|---|---|---|
-| **1. 纯机场用户** | 无静态 `proxies`（或仅信息/`direct` 节点） | **0 个私有组、0 个空组**（保持 22 个公共组） | `节点选择` 默认 `自动选择`；`AI` 默认 `节点选择` | 保持公共 `include-all: true`（仅存在订阅节点） |
-| **2. 机场 + 自建 VPS** | 存在普通静态自建节点（无 `dialer-proxy` 且名称不含 `家宽/住宅/落地/residential`） | 自动生成 **`优先自建`**（`type: fallback`，图标 `guard.svg`）：成员为 `[...自建节点, 自动选择]`（无机场时仅含自建节点） | `优先自建` 自动置入 **`节点选择` 首位**；并插入 `AI`、7 大常规专项组、`学术直连`、`微软服务`、`漏网之鱼` 的 `节点选择` 之后 | 若同时有订阅，8 个底层池自动去掉 `include-all` / `include-all-proxies`（保留既有 `use` 或改为 `include-all-providers: true`），保持纯机场池 |
-| **3. 机场 + 自建 + 家宽/链式落地** | 任一静态节点携带非空 `dialer-proxy`，或名称匹配 `家宽\|住宅\|落地\|residential`（忽略大小写） | 自动生成 **`家宽`**（`type: select`，`openwrt.svg`）与 **`家宽中转`**（`type: select`，`warp.svg`，成员为 `自动选择` + 6 地区组 + `其他地区`）；若有直连自建则同时生成 `优先自建` | **`家宽` 自动置入 `AI` 首位**，并在 `节点选择` 插至 `自动选择` 后、在 7 大常规专项与 `漏网之鱼` 插至 `节点选择`/`优先自建` 后；`家宽` 节点 `dialer-proxy` 自动对齐为 `"家宽中转"` | 有订阅时 8 池去除 `include-all` / `include-all-proxies`（保留 `use` 或设 `include-all-providers: true`）；若无订阅仅靠直连自建中转家宽，8 池 `exclude-filter` 自动追加排除家宽节点名，彻底杜绝 `dialer-proxy` 自循环 |
+| **1. 纯机场用户** | 无静态 `proxies`（或 `clash-override.js` 单机场无 `dialer-proxy`） | **0 个私有组、0 个空组**（保持 23 个公共组） | `节点选择` 默认 `自动选择`；`AI` 默认 `节点选择`（含手动 `机场家宽` 可选） | 保持公共 `include-all: true`；`机场家宽` 仅收录机场家宽节点 |
+| **2. 机场 + 自建 VPS** | 存在普通静态自建节点（无 `dialer-proxy` 且名称不含 `家宽/住宅/落地/residential`） | 自动生成 **`优先自建`**（`type: fallback`，图标 `guard.svg`）：成员为 `[...自建节点, 自动选择]`（无机场时仅含自建节点） | `优先自建` 自动置入 **`节点选择` 首位**；并插入 `AI`、7 大常规专项组、`学术直连`、`微软服务`、`漏网之鱼` 的 `节点选择` 之后 | 若同时有订阅，9 个底层池（含 `机场家宽`）自动切换为 `include-all-providers: true`（或保留既有 `use`），只读订阅不混入静态节点 |
+| **3. 机场 + 自建 + 家宽/链式落地** | 任一静态节点携带非空 `dialer-proxy`，或多订阅下名称匹配 `家宽\|住宅\|落地\|residential` | 自动生成 **`家宽`**（`type: select`，`openwrt.svg`）与 **`家宽中转`**（`type: select`，`warp.svg`，成员为 8 个非家宽基础池）；若有直连自建则同时生成 `优先自建` | **`家宽` 自动置入 `AI` 首位**，并插入 `节点选择`（`自动选择` 后）、7 大常规专项与 `漏网之鱼`（`节点选择`/`优先自建` 后）；`家宽` 节点 `dialer-proxy` 自动对齐为 `"家宽中转"` | 有订阅时 9 池切换为 `include-all-providers: true`（静默隔离静态 `家宽` 与订阅 `机场家宽`）；无订阅仅靠静态中转时，9 池 `exclude-filter` 自动追加排除静态家宽节点名，彻底杜绝回环 |
 
 #### 场景详解与关键设计细节
 
@@ -155,7 +150,7 @@ proxies:
 ## 导入后 3 步快速验收清单
 
 1. **核对分层策略组与按需组装结果**：
-   - 确认 `自动选择`、6 大地区组（`香港节点`、`台湾节点`、`日本节点`、`新加坡节点`、`韩国节点`、`美国节点`）与 `其他地区` 能正常加载机场节点，且官网/流量提示节点已被过滤（`ISP` / `测试` 节点保持可见），手动 `select` 组保持简洁分层不刷屏；
+   - 确认 `自动选择`、6 大地区组（`香港节点`、`台湾节点`、`日本节点`、`新加坡节点`、`韩国节点`、`美国节点`）、`其他地区` 与手动 `机场家宽` 能正常加载节点（「免费」节点正常参与测速，官网/流量提示已过滤），手动 `select` 组保持简洁分层不刷屏；
    - **纯机场用户**：确认面板无空组、无多余私有组；
    - **含静态节点用户**：有自建 VPS 时确认 `节点选择` 首位出现 `优先自建`；有家宽/链式节点时确认 `AI` 首位出现 `家宽`，且 `家宽中转` 仅包含机场测速/地区组而不包含家宽节点自身。
 2. **验证学术三层与 AI 路由**：访问 `nature.com` / `ieeexplore.ieee.org` 应命中 `学术直连`（默认 `DIRECT`，可一键切代理或 `优先自建`），访问 `scholar.google.com` 应命中 `谷歌服务`；访问 Claude / ChatGPT / Gemini / Hugging Face 应命中 `AI`。

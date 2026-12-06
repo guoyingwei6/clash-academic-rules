@@ -3,13 +3,16 @@
 ## 架构
 
 - `custom/` — 模块化规则与配置源文件，修改后 push 会触发 CI 自动重新编译
-- `scripts/build.py` — 构建脚本，将 `custom/` 编译为 `dist/clash-academic-rules.yaml`、`dist/rulesets/car-*.yaml`（9 个零重叠自托管分流集）与 `dist/rules-bundle.json`，并内置重复与父子域名重叠拦截校验
+- `scripts/build.py` — 单一源码构建脚本，将 `custom/` 同步编译为 `dist/clash-academic-rules.yaml`、`dist/rulesets/car-*.yaml`（9 个自托管分流集）、`dist/hako-override.js`、`dist/clash-override.js`、`dist/shadowrocket-academic.conf`、`dist/shadowrocket/rulesets/car-*.list`（6 个古典 `.list`）与 `dist/rules-bundle.json`，并内置重复、父子重叠与安全扫描校验
 - `scripts/check_config.py` — 零联网本地校验脚本，检测占位符、节点与订阅格式、策略组与 `dialer-proxy` 引用及规则有效性
 - `dist/` — 构建产物目录（由 `scripts/build.py` / CI 自动生成，不要手动编辑）
-  - `dist/clash-academic-rules.yaml` — 单一通用纯规则文件（纯分层策略组骨架，仅 8 个底层节点池开启 `include-all`，12 个手动 `select` 组不平铺单节点；36 个 `rule-providers` + 45 条 `rules`）
-  - `dist/rulesets/car-*.yaml` — 9 个自维护规则编译产物（由 GitHub Pages 托管，供 `rule-providers` 引用）
-  - `dist/hako-override.js` — Clash.app (Hako) 配套零隐私覆写脚本（注入 `dns` / `sniffer` / 通用参数且不触碰 `tun`；按本地 `proxies` 动态组装 `优先自建` / `家宽` / `家宽中转` 并隔离 8 个底层池防回环，为未配置 `exclude-filter` 的本地 `url-test` 组补全过滤）
-  - `dist/rules-bundle.json` — 供 `index.html` 纯前端本地合成器读取的静态产物清单（含 `yaml`、`stats`、`groups` 与 `constants`，支撑浏览器侧一致的按需动态组装）
+  - `dist/clash-academic-rules.yaml` — 单一通用纯规则文件（23 组纯文字策略组骨架，仅 9 个底层池开启 `include-all`，手动 `select` 组不平铺单节点；36 个 `rule-providers` + 45 条 `rules`）
+  - `dist/rulesets/car-*.yaml` — 9 个 Clash 自维护规则编译产物（由 GitHub Pages 托管，供 `rule-providers` 引用）
+  - `dist/hako-override.js` — Clash.app (Hako) 配套零隐私覆写脚本（注入 `dns` / `sniffer` / 通用参数且不触碰 `tun`；按本地 `proxies` 动态组装 `优先自建` / `家宽` / `家宽中转` 并隔离 9 个底层池防回环）
+  - `dist/clash-override.js` — Clash Verge Rev / Mihomo Party 通用 JS 覆写脚本（完整注入 23 组与 45 条规则，自动识别单机场 vs `proxy-providers` + 静态自建/家宽结构）
+  - `dist/shadowrocket-academic.conf` — iOS Shadowrocket（小火箭）远程配置（从 `custom/` 同源编译 23 组策略、`[Rule]`、`[Host]`、`[URL Rewrite]` 与公共 DoH）
+  - `dist/shadowrocket/rulesets/car-*.list` — 6 个 Shadowrocket 古典规则集产物（自动剔除 `PROCESS-NAME`）
+  - `dist/rules-bundle.json` — 供 `index.html` 纯前端本地合成器读取的静态产物清单（含 `yaml`、`stats`、`groups` 与 `constants`）
 - `examples/` — 脱敏后的本地节点与个人扩展覆写示例（含 `REPLACE_WITH_YOUR_` 占位符）
 - `agent/` — AI Agent 一键引导配置 Prompt（`install.prompt.md`）与技能说明（`SKILL.md`）
 - `docs/assets/` — README 与工作台共用的深/浅双主题全景路由 SVG
@@ -24,7 +27,7 @@
 | `general.yaml` | 通用内核参数、`keep-alive`、`store-fake-ip`、`sniffer`（HTTP/TLS/QUIC）嗅探与 `tun` 预设（默认关闭 `tun.enable: false`，预设 RFC1918 与 Tailscale 旁路） |
 | `dns.yaml` | `fake-ip`（含 `+.ts.net` 豁免与去重白名单）、`direct-nameserver-follow-policy`、内网/`ts.net`/`edu.cn` 独占 `system` 与国内外 DoH 隔离分流 |
 | `rule-providers.yaml` | MetaCubeX（`.mrs`）、Cats-Team AdRules（`.mrs`）与 Loyalsoldier 共 27 个每日更新规则集合声明 |
-| `groups.yaml` | 22 个纯文字通用策略组定义（含「学术直连」与「其他地区」，统一采用 `clash-verge-rev` SVG 图标）；12 个手动 `select` 组保持纯分层引用不平铺单节点，仅「自动选择」、6 大地区测速组与「其他地区」8 个底层池开启 `include-all` + `exclude-type: Direct`（测速池自动跳过 `家宽/住宅/落地/residential`） |
+| `groups.yaml` | 23 个纯文字通用策略组定义（含「学术直连」「其他地区」「机场家宽」，统一采用 `clash-verge-rev` SVG 图标）；仅 9 个底层池（8 个常规测速/地区池 + 1 个手动 `机场家宽`）开启 `include-all` + `exclude-type: Direct`（常规池保留 `免费` 并跳过 `家宽/住宅/落地/residential`；`机场家宽` 专门收录机场家宽节点） |
 | `remove_groups.conf` | 需要从输出配置中移除的低频策略组清单（一行一个） |
 | `rules/direct-core.txt` | 11 条前置核心直连规则（极光推送、内网/CGNAT CIDR、五大银行、iCost；已剔除被 `tencent`/`private-domain` 覆盖项） |
 | `rules/academic-proxy.txt` | 21 条受限文献检索与学术镜像域名（`Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib`，走 `节点选择`） |

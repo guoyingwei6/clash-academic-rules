@@ -287,6 +287,59 @@
       padding-bottom: clamp(52px, 7vw, 80px);
     }
 
+    .client-picker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .client-picker-label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .client-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .client-picker label {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .client-picker input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .client-picker span {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .client-picker input:checked + span {
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
     .import-action-panel {
       display: flex;
       align-items: center;
@@ -378,6 +431,7 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      text-decoration: none;
       transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
     }
 
@@ -833,10 +887,15 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
+      .client-picker { width: 100%; }
+      .client-picker label { flex: 1 1 auto; text-align: center; }
+      .client-picker span { width: 100%; padding: 6px 8px; }
       .import-action-panel,
       .import-action-sub { align-items: stretch; }
       .btn-primary,
-      #copy-override-url-btn { width: 100%; }
+      #copy-override-url-btn,
+      #sr-deeplink-btn,
+      #goto-merge-btn { width: 100%; }
       .copy-strip { justify-content: space-between; }
       .export-buttons { width: 100%; }
     }
@@ -893,6 +952,24 @@
 
       <!-- Tab 1: Pure Ruleset Import -->
       <div id="panel-import" role="tabpanel" aria-labelledby="tab-import">
+        <div class="client-picker-row">
+          <span class="client-picker-label">选择客户端</span>
+          <div class="client-picker" role="radiogroup" aria-label="选择代理客户端">
+            <label>
+              <input type="radio" name="import-client" value="hako" checked>
+              <span>Clash.app (Hako)</span>
+            </label>
+            <label>
+              <input type="radio" name="import-client" value="clash">
+              <span>Clash Verge · Mihomo Party</span>
+            </label>
+            <label>
+              <input type="radio" name="import-client" value="shadowrocket">
+              <span>Shadowrocket (小火箭)</span>
+            </label>
+          </div>
+        </div>
+
         <div class="import-action-panel">
           <div class="copy-strip">
             <span class="url-chip-text" id="primary-file-name"></span>
@@ -902,21 +979,24 @@
 
         <div class="import-action-sub">
           <div class="copy-strip">
-            <span class="import-sub-tag">Hako 覆写脚本</span>
+            <span class="import-sub-tag" id="import-sub-tag">Hako 覆写脚本</span>
             <span class="url-chip-text" id="primary-override-name"></span>
           </div>
           <button type="button" class="btn-quiet" id="copy-override-url-btn">复制覆写脚本</button>
+          <button type="button" class="btn-quiet hidden" id="goto-merge-btn">前往本地合并节点</button>
+          <a class="btn-quiet hidden" id="sr-deeplink-btn" href="#">导入到 Shadowrocket</a>
         </div>
 
-        <p class="plain-note">本链接仅提供纯规则（不含节点、默认关闭 TUN）：手动 <code>select</code> 策略组采用纯分层引用，不会用 100+ 机场单节点刷屏。<strong>Clash.app（Hako）</strong> 请在「规则库 → 添加规则方案 → 通过链接导入」粘贴上方纯规则链接，到「配置」绑定个人「节点库」，再到「覆写脚本 → 添加脚本 → 链接」填入 Hako 覆写脚本（自动补齐 DNS / QUIC 嗅探，并按本地静态节点按需组装「优先自建」「家宽」「家宽中转」，纯机场用户零私有空组）；后续更新时在「规则库 → 更新」与「覆写脚本 → 全部更新」点刷新再重载配置即可（如需隐藏分组 SVG 图标，在代理页显示设置把 Type Icons 设为 None）。其他客户端（Clash Verge Rev / Mihomo Party / FlClash）请切到「本地合并节点」。</p>
+        <p class="plain-note" id="client-import-note"></p>
 
         <details class="disclosure">
-          <summary>更多选项：切换 GitHub Raw 源与协议直链（clash:// / hako://）</summary>
+          <summary>更多选项：切换 GitHub Raw 源、全端链接与协议直链</summary>
           <div class="disclosure-body">
             <div class="disclosure-row">
               <div class="inline-actions" style="margin-top:0;">
                 <a class="link-inline" id="clash-deeplink" href="#">clash:// 协议导入</a>
                 <a class="link-inline" id="hako-deeplink" href="#">hako:// 协议导入</a>
+                <a class="link-inline" id="sr-deeplink" href="#">shadowrocket:// 协议导入</a>
               </div>
               <div class="segmented-sm" role="radiogroup" aria-label="选择拉取源">
                 <label>
@@ -933,28 +1013,42 @@
             <div class="url-list">
               <div class="url-item">
                 <div class="url-item-meta">
-                  <span class="url-label">GitHub Pages（推荐）</span>
+                  <span class="url-label">Clash.app (Hako) · 纯规则方案 (GitHub Pages)</span>
                   <span class="url-value" id="pages-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="pages-url-text">复制</button>
               </div>
               <div class="url-item">
                 <div class="url-item-meta">
-                  <span class="url-label">GitHub Raw</span>
+                  <span class="url-label">Clash.app (Hako) · 纯规则方案 (GitHub Raw)</span>
                   <span class="url-value" id="raw-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="raw-url-text">复制</button>
               </div>
-              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+              <div class="url-item">
                 <div class="url-item-meta">
-                  <span class="url-label">Hako 覆写脚本（补齐 DNS / QUIC 嗅探，按静态节点动态组装优先自建/家宽）</span>
+                  <span class="url-label">Clash.app (Hako) · 通用覆写脚本（补齐 DNS / QUIC 嗅探，按静态节点组装优先自建/家宽）</span>
                   <span class="url-value" id="hako-override-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="hako-override-url-text">复制</button>
               </div>
+              <div class="url-item">
+                <div class="url-item-meta">
+                  <span class="url-label">Clash Verge Rev / Mihomo Party · 通用覆写脚本（单机场免拆组 + 多端完整规则注入）</span>
+                  <span class="url-value" id="clash-override-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="clash-override-url-text">复制</button>
+              </div>
+              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+                <div class="url-item-meta">
+                  <span class="url-label">Shadowrocket (小火箭) · 远程配置（23 组科研/AI 策略 + 公共 DoH + 代理 QUIC 阻断）</span>
+                  <span class="url-value" id="sr-conf-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="sr-conf-url-text">复制</button>
+              </div>
             </div>
 
-            <p class="plain-note">注意：clash:// 与 hako://install-config 会以独立配置（Profile）导入且不含节点，仅适用于支持从配置复制规则的客户端。</p>
+            <p class="plain-note">注意：clash:// 与 hako://install-config 会以独立配置（Profile）导入且不含节点，仅适用于支持从配置复制规则的客户端；Shadowrocket 请先在首页导入节点再一键安装配置。</p>
 
             <p class="plain-note" id="bundle-date-meta">规则构建日期：读取中...</p>
           </div>
@@ -989,7 +1083,7 @@
               class="textarea"
               spellcheck="false"
               placeholder="- name: My-Custom-VPS&#10;  type: vless&#10;  server: vps.example.com&#10;  port: 443&#10;&#10;- name: My-Chained-Exit&#10;  type: socks5&#10;  server: exit.example.com&#10;  port: 1080&#10;  dialer-proxy: &quot;家宽中转&quot;"></textarea>
-            <p class="plain-note" id="custom-nodes-status">支持任意节点命名：纯机场保持 22 组零空组；普通自建自动生成「优先自建」并置入「节点选择」首位；带 dialer-proxy 或命中家宽/住宅/落地/residential 关键词的节点自动生成「家宽」与「家宽中转」（自动对齐 dialer-proxy 为 "家宽中转" 并置入「AI」首位）。</p>
+            <p class="plain-note" id="custom-nodes-status">支持任意节点命名：纯机场保持 23 组零空组（含手动「机场家宽」）；普通自建自动生成「优先自建」并置入「节点选择」首位；带 dialer-proxy 或命中家宽/住宅/落地/residential 关键词的节点自动生成「家宽」与「家宽中转」（自动对齐 dialer-proxy 为 "家宽中转" 并置入「AI」首位，与「机场家宽」完全隔离）。</p>
           </div>
         </details>
 
@@ -1042,7 +1136,7 @@
       <div class="verify-grid">
         <div class="verify-col">
           <h3>检查节点与测速</h3>
-          <p>导入后确认「自动选择」、6 大地区组（香港/台湾/日本/新加坡/韩国/美国节点）与「其他地区」有正常延迟，且官网/流量提示已过滤（保留 ISP/测试节点）；纯机场用户无多余私有空组。</p>
+          <p>导入后确认「自动选择」、6 大地区组、「其他地区」与手动「机场家宽」节点分布正确（「免费」节点正常参与测速，官网/流量提示已过滤）；纯机场用户无多余私有空组。</p>
         </div>
         <div class="verify-col">
           <h3>核对学术三层与 AI 分流</h3>
@@ -1069,19 +1163,28 @@
       var RAW_BASE = 'https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main';
       var RULE_FILE = 'dist/clash-academic-rules.yaml';
       var HAKO_OVERRIDE_FILE = 'dist/hako-override.js';
+      var CLASH_OVERRIDE_FILE = 'dist/clash-override.js';
+      var SR_CONF_FILE = 'dist/shadowrocket-academic.conf';
       var DYNAMIC_ICONS = {
         '优先自建': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/guard.svg',
         '家宽': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/openwrt.svg',
         '家宽中转': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/warp.svg'
       };
       var POOL_GROUP_NAMES = ['自动选择', '香港节点', '台湾节点', '日本节点', '新加坡节点', '韩国节点', '美国节点', '其他地区'];
-      var POOL_GROUP_SET = {};
-      POOL_GROUP_NAMES.forEach(function (n) { POOL_GROUP_SET[n] = true; });
+      var PROVIDER_ISOLATED_GROUP_NAMES = POOL_GROUP_NAMES.concat(['机场家宽']);
+      var PROVIDER_ISOLATED_SET = {};
+      PROVIDER_ISOLATED_GROUP_NAMES.forEach(function (n) { PROVIDER_ISOLATED_SET[n] = true; });
       var RESIDENTIAL_NAME_RE = /家宽|住宅|落地|residential/i;
-      var DEFAULT_CUSTOM_NODES_HINT = '支持任意节点命名：纯机场保持 22 组零空组；普通自建自动生成「优先自建」并置入「节点选择」首位；带 dialer-proxy 或命中家宽/住宅/落地/residential 关键词的节点自动生成「家宽」与「家宽中转」（自动对齐 dialer-proxy 为 "家宽中转" 并置入「AI」首位）。';
+      var DEFAULT_CUSTOM_NODES_HINT = '支持任意节点命名：纯机场保持 23 组零空组（含手动「机场家宽」）；普通自建自动生成「优先自建」并置入「节点选择」首位；带 dialer-proxy 或命中家宽/住宅/落地/residential 关键词的节点自动生成「家宽」与「家宽中转」（自动对齐 dialer-proxy 为 "家宽中转" 并置入「AI」首位，与「机场家宽」完全隔离）。';
+      var CLIENT_NOTES = {
+        hako: '本链接仅提供纯规则（不含节点、默认关闭 TUN）：手动 <code>select</code> 策略组采用纯分层引用，不会用 100+ 机场单节点刷屏。<strong>Clash.app（Hako）</strong> 请在「规则库 → 添加规则方案 → 通过链接导入」粘贴上方纯规则链接，到「配置」绑定个人「节点库」，再到「覆写脚本 → 添加脚本 → 链接」填入 Hako 覆写脚本（自动补齐 DNS / QUIC 嗅探，按本机静态节点动态组装「优先自建」「家宽」「家宽中转」，并将「机场家宽」与本机静态节点隔离）；后续更新点「规则库 → 更新」与「覆写脚本 → 全部更新」并重载配置即可。如需隐藏分组 SVG 图标，在代理页显示设置把 Type Icons 设为 None。',
+        clash: '<strong>Clash Verge Rev</strong> 请在「订阅」右键订阅配置 → 编辑或设为全局扩展脚本（JavaScript），粘贴上方脚本链接；<strong>Mihomo Party（Clash Party）</strong> 请在「覆写 → 新建远程覆写（JavaScript）」填入上方链接并启用。脚本完整注入 23 组科研/AI 分层策略组、45 条规则、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关；单机场订阅保持零私有空组（绝不误建「优先自建」），有 <code>proxy-providers</code> + 本机静态节点时自动组装「优先自建」「家宽」「家宽中转」。<strong>FlClash / CMFA</strong> 不支持远程 JS 覆写，请点击下方「前往本地合并节点」导出完整 YAML。',
+        shadowrocket: '<strong>Shadowrocket（小火箭）</strong> 请先在首页导入自己的机场或自建节点，再点击上方「导入到 Shadowrocket」或「配置 → + → 从 URL 下载」安装远程配置并切换使用。配置由 <code>custom/</code> 单一源码同源编译，完整复刻 23 组科研直连 / AI / 专项服务 / 手动「机场家宽」分组、「免费」节点参与测速、公共加密 DoH（直连域名自动走系统 DNS）与代理侧 QUIC 阻断，不含任何个人隐私或 CA 证书（<code>[MITM]</code> 默认关闭）。'
+      };
 
       var state = {
         activeTab: 'import',
+        importClient: 'hako',
         importSource: 'pages',
         bundle: null,
         providers: [
@@ -1103,13 +1206,20 @@
         bundleDateMeta: document.getElementById('bundle-date-meta'),
         primaryFileName: document.getElementById('primary-file-name'),
         copyPrimaryUrlBtn: document.getElementById('copy-primary-url-btn'),
+        importSubTag: document.getElementById('import-sub-tag'),
         primaryOverrideName: document.getElementById('primary-override-name'),
         copyOverrideUrlBtn: document.getElementById('copy-override-url-btn'),
+        gotoMergeBtn: document.getElementById('goto-merge-btn'),
+        srDeeplinkBtn: document.getElementById('sr-deeplink-btn'),
+        clientImportNote: document.getElementById('client-import-note'),
         pagesUrlText: document.getElementById('pages-url-text'),
         rawUrlText: document.getElementById('raw-url-text'),
         hakoOverrideUrlText: document.getElementById('hako-override-url-text'),
+        clashOverrideUrlText: document.getElementById('clash-override-url-text'),
+        srConfUrlText: document.getElementById('sr-conf-url-text'),
         clashDeeplink: document.getElementById('clash-deeplink'),
         hakoDeeplink: document.getElementById('hako-deeplink'),
+        srDeeplink: document.getElementById('sr-deeplink'),
         bundleErrorBanner: document.getElementById('bundle-error-banner'),
         bundleErrorDetail: document.getElementById('bundle-error-detail'),
         manualBundleInput: document.getElementById('manual-bundle-input'),
@@ -1197,29 +1307,82 @@
         document.body.removeChild(ta);
       }
 
+      function getActiveBase() {
+        return state.importSource === 'raw' ? RAW_BASE : PAGES_BASE;
+      }
+
       function getCurrentTargetUrl() {
-        return state.importSource === 'raw' ? (RAW_BASE + '/' + RULE_FILE) : (PAGES_BASE + '/' + RULE_FILE);
+        var base = getActiveBase();
+        if (state.importClient === 'clash') {
+          return base + '/' + CLASH_OVERRIDE_FILE;
+        }
+        if (state.importClient === 'shadowrocket') {
+          return base + '/' + SR_CONF_FILE;
+        }
+        return base + '/' + RULE_FILE;
       }
 
       function getCurrentOverrideUrl() {
-        return (state.importSource === 'raw' ? RAW_BASE : PAGES_BASE) + '/' + HAKO_OVERRIDE_FILE;
+        return getActiveBase() + '/' + HAKO_OVERRIDE_FILE;
       }
 
       function renderImportSection() {
+        var base = getActiveBase();
         var pagesUrl = PAGES_BASE + '/' + RULE_FILE;
         var rawUrl = RAW_BASE + '/' + RULE_FILE;
-        var targetUrl = getCurrentTargetUrl();
-        var overrideUrl = getCurrentOverrideUrl();
-        var encoded = encodeURIComponent(targetUrl);
+        var ruleUrl = base + '/' + RULE_FILE;
+        var hakoOverrideUrl = base + '/' + HAKO_OVERRIDE_FILE;
+        var clashOverrideUrl = base + '/' + CLASH_OVERRIDE_FILE;
+        var srConfUrl = base + '/' + SR_CONF_FILE;
+        var primaryUrl = getCurrentTargetUrl();
+        var encodedRule = encodeURIComponent(ruleUrl);
+        var srSchemeUrl = 'shadowrocket://config/add/' + srConfUrl;
 
-        els.primaryFileName.textContent = targetUrl;
-        els.primaryOverrideName.textContent = overrideUrl;
+        els.primaryFileName.textContent = primaryUrl;
         els.pagesUrlText.textContent = pagesUrl;
         els.rawUrlText.textContent = rawUrl;
-        els.hakoOverrideUrlText.textContent = overrideUrl;
-        els.clashDeeplink.href = 'clash://install-config?url=' + encoded + '&name=Clash-Academic-Rules';
-        els.hakoDeeplink.href = 'hako://install-config?url=' + encoded + '&name=Clash-Academic-Rules';
+        els.hakoOverrideUrlText.textContent = hakoOverrideUrl;
+        els.clashOverrideUrlText.textContent = clashOverrideUrl;
+        els.srConfUrlText.textContent = srConfUrl;
+        els.clashDeeplink.href = 'clash://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';
+        els.hakoDeeplink.href = 'hako://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';
+        els.srDeeplink.href = srSchemeUrl;
+        els.srDeeplinkBtn.href = srSchemeUrl;
+
+        if (state.importClient === 'hako') {
+          els.copyPrimaryUrlBtn.textContent = '复制纯规则链接';
+          els.importSubTag.textContent = 'Hako 覆写脚本';
+          els.primaryOverrideName.textContent = hakoOverrideUrl;
+          els.copyOverrideUrlBtn.classList.remove('hidden');
+          els.gotoMergeBtn.classList.add('hidden');
+          els.srDeeplinkBtn.classList.add('hidden');
+        } else if (state.importClient === 'clash') {
+          els.copyPrimaryUrlBtn.textContent = '复制覆写脚本链接';
+          els.importSubTag.textContent = 'FlClash / CMFA';
+          els.primaryOverrideName.textContent = '不支持远程 JS 覆写，请使用本地合并导出完整 YAML';
+          els.copyOverrideUrlBtn.classList.add('hidden');
+          els.gotoMergeBtn.classList.remove('hidden');
+          els.srDeeplinkBtn.classList.add('hidden');
+        } else {
+          els.copyPrimaryUrlBtn.textContent = '复制小火箭配置链接';
+          els.importSubTag.textContent = 'iOS 一键导入';
+          els.primaryOverrideName.textContent = '在 iPhone / iPad Safari 中点击右侧按钮即可拉起 Shadowrocket';
+          els.copyOverrideUrlBtn.classList.add('hidden');
+          els.gotoMergeBtn.classList.add('hidden');
+          els.srDeeplinkBtn.classList.remove('hidden');
+        }
+
+        els.clientImportNote.innerHTML = CLIENT_NOTES[state.importClient] || CLIENT_NOTES.hako;
       }
+
+      document.querySelectorAll('input[name="import-client"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          if (this.checked) {
+            state.importClient = this.value;
+            renderImportSection();
+          }
+        });
+      });
 
       document.querySelectorAll('input[name="import-source"]').forEach(function (radio) {
         radio.addEventListener('change', function () {
@@ -1236,6 +1399,10 @@
 
       els.copyOverrideUrlBtn.addEventListener('click', function () {
         copyText(getCurrentOverrideUrl(), this);
+      });
+
+      els.gotoMergeBtn.addEventListener('click', function () {
+        setActiveTab('generate');
       });
 
       document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
@@ -1921,7 +2088,7 @@
             grp.proxies = insertMembersAfter(grp.proxies, '节点选择', ['优先自建']);
           }
 
-          if (POOL_GROUP_SET[grp.name]) {
+          if (PROVIDER_ISOLATED_SET[grp.name]) {
             if (hasProviders && (directNames.length > 0 || resNames.length > 0)) {
               delete grp['include-all'];
               delete grp['include-all-proxies'];
@@ -2230,7 +2397,7 @@
 
         var finalGroupsCount = Array.isArray(state.bundle.groups)
           ? state.bundle.groups.length
-          : ((state.bundle.stats && state.bundle.stats.groups) || 22);
+          : ((state.bundle.stats && state.bundle.stats.groups) || 23);
         var finalProxyItems = parsedCustom.items;
 
         if (!hasCustomNodeError && parsedCustom.items.length > 0) {
@@ -2259,12 +2426,12 @@
             if (dyn.poolMode === 'providers-only') {
               checks.push({
                 level: 'ok',
-                text: '8 个底层测速/地区池已切换为 include-all-providers: true（纯机场池防回环）'
+                text: '9 个底层池（8 个常规测速/地区池 + 机场家宽）已切换为 include-all-providers: true（隔离静态节点防回环）'
               });
             } else if (dyn.poolMode === 'exclude-residential') {
               checks.push({
                 level: 'ok',
-                text: '8 个底层池已从 exclude-filter 排除家宽节点，避免纯静态链式回环'
+                text: '9 个底层池已从 exclude-filter 排除静态家宽节点，避免纯静态链式回环'
               });
             }
             if (dyn.residentialCount > 0 && !dyn.hasUpstream) {
