@@ -299,6 +299,26 @@
       border: 1px solid var(--border);
     }
 
+    .import-action-sub {
+      margin-top: 10px;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      border-radius: var(--radius);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .import-sub-tag {
+      flex-shrink: 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -813,8 +833,10 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
-      .import-action-panel { align-items: stretch; }
-      .btn-primary { width: 100%; }
+      .import-action-panel,
+      .import-action-sub { align-items: stretch; }
+      .btn-primary,
+      #copy-override-url-btn { width: 100%; }
       .copy-strip { justify-content: space-between; }
       .export-buttons { width: 100%; }
     }
@@ -878,10 +900,18 @@
           <button type="button" class="btn-primary" id="copy-primary-url-btn">复制纯规则链接</button>
         </div>
 
-        <p class="plain-note">本链接仅提供纯规则（不含节点、默认关闭 TUN）：手动 <code>select</code> 策略组采用纯分层引用，不会用 100+ 机场单节点刷屏。<strong>Clash.app（Hako）</strong> 请进入「规则库 → 添加规则方案 → 通过链接导入规则方案」粘贴使用，再到「配置」搭配你的「节点库」来源，并在「覆写脚本 → 链接」填入下方配套脚本（自动补齐 DNS / QUIC 嗅探，并按本地静态节点按需组装「优先自建」「家宽」「家宽中转」，纯机场用户零私有空组）；其他客户端（Clash Verge Rev / Mihomo Party / FlClash）请切到「本地合并节点」。</p>
+        <div class="import-action-sub">
+          <div class="copy-strip">
+            <span class="import-sub-tag">Hako 覆写脚本</span>
+            <span class="url-chip-text" id="primary-override-name"></span>
+          </div>
+          <button type="button" class="btn-quiet" id="copy-override-url-btn">复制覆写脚本</button>
+        </div>
+
+        <p class="plain-note">本链接仅提供纯规则（不含节点、默认关闭 TUN）：手动 <code>select</code> 策略组采用纯分层引用，不会用 100+ 机场单节点刷屏。<strong>Clash.app（Hako）</strong> 请在「规则库 → 添加规则方案 → 通过链接导入」粘贴上方纯规则链接，到「配置」绑定个人「节点库」，再到「覆写脚本 → 添加脚本 → 链接」填入 Hako 覆写脚本（自动补齐 DNS / QUIC 嗅探，并按本地静态节点按需组装「优先自建」「家宽」「家宽中转」，纯机场用户零私有空组）；后续更新时在「规则库 → 更新」与「覆写脚本 → 全部更新」点刷新再重载配置即可（如需隐藏分组 SVG 图标，在代理页显示设置把 Type Icons 设为 None）。其他客户端（Clash Verge Rev / Mihomo Party / FlClash）请切到「本地合并节点」。</p>
 
         <details class="disclosure">
-          <summary>更多选项：切换 GitHub Raw 源、Hako 覆写脚本与协议直链（clash:// / hako://）</summary>
+          <summary>更多选项：切换 GitHub Raw 源与协议直链（clash:// / hako://）</summary>
           <div class="disclosure-body">
             <div class="disclosure-row">
               <div class="inline-actions" style="margin-top:0;">
@@ -1073,6 +1103,8 @@
         bundleDateMeta: document.getElementById('bundle-date-meta'),
         primaryFileName: document.getElementById('primary-file-name'),
         copyPrimaryUrlBtn: document.getElementById('copy-primary-url-btn'),
+        primaryOverrideName: document.getElementById('primary-override-name'),
+        copyOverrideUrlBtn: document.getElementById('copy-override-url-btn'),
         pagesUrlText: document.getElementById('pages-url-text'),
         rawUrlText: document.getElementById('raw-url-text'),
         hakoOverrideUrlText: document.getElementById('hako-override-url-text'),
@@ -1169,15 +1201,22 @@
         return state.importSource === 'raw' ? (RAW_BASE + '/' + RULE_FILE) : (PAGES_BASE + '/' + RULE_FILE);
       }
 
+      function getCurrentOverrideUrl() {
+        return (state.importSource === 'raw' ? RAW_BASE : PAGES_BASE) + '/' + HAKO_OVERRIDE_FILE;
+      }
+
       function renderImportSection() {
         var pagesUrl = PAGES_BASE + '/' + RULE_FILE;
         var rawUrl = RAW_BASE + '/' + RULE_FILE;
-        var encoded = encodeURIComponent(getCurrentTargetUrl());
+        var targetUrl = getCurrentTargetUrl();
+        var overrideUrl = getCurrentOverrideUrl();
+        var encoded = encodeURIComponent(targetUrl);
 
-        els.primaryFileName.textContent = getCurrentTargetUrl();
+        els.primaryFileName.textContent = targetUrl;
+        els.primaryOverrideName.textContent = overrideUrl;
         els.pagesUrlText.textContent = pagesUrl;
         els.rawUrlText.textContent = rawUrl;
-        els.hakoOverrideUrlText.textContent = (state.importSource === 'raw' ? RAW_BASE : PAGES_BASE) + '/' + HAKO_OVERRIDE_FILE;
+        els.hakoOverrideUrlText.textContent = overrideUrl;
         els.clashDeeplink.href = 'clash://install-config?url=' + encoded + '&name=Clash-Academic-Rules';
         els.hakoDeeplink.href = 'hako://install-config?url=' + encoded + '&name=Clash-Academic-Rules';
       }
@@ -1193,6 +1232,10 @@
 
       els.copyPrimaryUrlBtn.addEventListener('click', function () {
         copyText(getCurrentTargetUrl(), this);
+      });
+
+      els.copyOverrideUrlBtn.addEventListener('click', function () {
+        copyText(getCurrentOverrideUrl(), this);
       });
 
       document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
