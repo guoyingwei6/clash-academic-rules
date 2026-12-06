@@ -73,18 +73,17 @@
 
 ### 上游精选模块每日自托管镜像（防删库备份）
 
-本仓库通过 `scripts/sync_upstream_modules.py` 每日 UTC+8 18:30 自动拉取以下 6 个上游模块及其引用的全部外部 `script-path` 脚本与 `[Map Local]` 资源（重写为本仓库 `guoyingwei6.github.io` 自托管链接）；若上游仓库删库或拉取失败，CI 自动保留上一份可用快照不覆盖。
+本仓库通过 `scripts/sync_upstream_modules.py` 每日 UTC+8 18:30 自动拉取以下 5 个上游模块及其引用的全部外部 `script-path` 脚本与 `[Map Local]` 资源（重写为本仓库 `guoyingwei6.github.io` 自托管链接）；若上游仓库删库或拉取失败，CI 自动保留上一份可用快照不覆盖。
 
 | 模块 | 自托管 Pages 链接（可直接导入） | 上游仓库 / 协议 | HTTPS 解密 | 建议启用端与说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| YouTube / YT Music 增强 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/youtube-enhance.sgmodule | [Maasea/sgmodule](https://github.com/Maasea/sgmodule) (Apache-2.0) | 需要 | iPhone / Mac 均可；去广告、后台播放、画中画；与 `dualsubs-youtube` 二选一勿同时开启 |
-| YouTube 中英双语字幕 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/dualsubs-youtube.sgmodule | [DualSubs/YouTube](https://github.com/DualSubs/YouTube) (Apache-2.0) | 需要 | 建议 iPhone 为主（含 `[Rule]`）；与 `youtube-enhance` 二选一，勿同时开启 |
+| YouTube / YT Music 增强 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/youtube-enhance.sgmodule | [Maasea/sgmodule](https://github.com/Maasea/sgmodule) (Apache-2.0) | 需要 | iPhone / Mac 均可；去广告、后台播放、画中画；可在参数中启用单语中文翻译 |
 | Spotify 中英双语歌词 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/dualsubs-spotify.sgmodule | [DualSubs/Spotify](https://github.com/DualSubs/Spotify) (Apache-2.0) | 需要 | iPhone / Mac 均可；含歌词脚本与设置面板映射自托管备份 |
 | 微信外链安全拦截跳过 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/fries-wechat.sgmodule | [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) (GPL-3.0) | 需要 | iPhone 为主；打开第三方外链自动跳过微信拦截提示页 |
 | 国行 Apple 天气恢复 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/iringo-weatherkit.sgmodule | [NSRingo/WeatherKit](https://github.com/NSRingo/WeatherKit) (Apache-2.0) | 需要 | 建议 iPhone 为主（含 `[Rule]`）；恢复空气质量与降水预报等完整数据 |
 | 拦截国内 App HTTPDNS | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/httpdns-block.sgmodule | [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) (GPL-3.0) | 需要 | 仅建议 iPhone 试用（含大量 `[Rule]`，Mac 若影响直连或开发工具请关闭） |
 
-> 注意：上述 6 个镜像模块均会改写对应站点的 HTTPS 请求并依赖客户端开启 HTTPS 解密与信任根证书；`youtube-enhance` 与 `dualsubs-youtube` 都会修改 `youtubei.googleapis.com` 响应，切勿同时启用。
+> 注意：上述 5 个镜像模块均会改写对应站点的 HTTPS 请求并依赖客户端开启 HTTPS 解密与信任根证书。
 
 ### 自动更新周期
 
@@ -214,6 +213,6 @@ python3 scripts/check_config.py <你的合并配置文件.yaml>
 - [LOWERTOP / Shadowrocket](https://github.com/LOWERTOP/Shadowrocket) — 代理侧 QUIC 与国内金融直连防误杀思路参考
 - [fmz200 / wool_scripts](https://github.com/fmz200/wool_scripts) — 纯声明式 iOS 去广告重写规则参考
 - [Maasea / sgmodule](https://github.com/Maasea/sgmodule) — YouTube / YouTube Music 增强模块上游（Apache-2.0）
-- [DualSubs](https://github.com/DualSubs) — YouTube 双语字幕与 Spotify 双语歌词模块上游（Apache-2.0）
+- [DualSubs](https://github.com/DualSubs) — Spotify 双语歌词模块上游（Apache-2.0）
 - [VirgilClyne / GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) — 微信外链跳转与 HTTPDNS 拦截模块上游（GPL-3.0）
 - [NSRingo / WeatherKit](https://github.com/NSRingo/WeatherKit) — Apple 天气功能增强模块上游（Apache-2.0）

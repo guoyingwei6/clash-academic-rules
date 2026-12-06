@@ -17,7 +17,7 @@
   - `dist/modules/ios-app-adblock.sgmodule` — iPhone 端可选高频 App 去开屏与信息流广告模块（`#!system=ios`，纯声明式重写、零外部 JS、19 域名 MITM 白名单）
   - `dist/modules/unlock-check.sgmodule` — 跨端可选 AI 与流媒体解锁检测面板模块（iPhone / Mac 通用，免 HTTPS 解密、零后台常驻、不含规则改写）
   - `dist/scripts/ai-unlock-check.js`、`dist/scripts/media-unlock-check.js` — `unlock-check.sgmodule` 配套自托管探测脚本（`$httpClient` / `$done` 兼容 JavaScriptCore）
-  - `dist/modules/vendor/*.sgmodule` 与 `dist/modules/vendor/<slug>/` — 6 个精选上游模块的完全自托管每日镜像及配套 `script-path` 脚本 / `[Map Local]` 资源
+  - `dist/modules/vendor/*.sgmodule` 与 `dist/modules/vendor/<slug>/` — 5 个精选上游模块的完全自托管每日镜像及配套 `script-path` 脚本 / `[Map Local]` 资源
   - `dist/rules-bundle.json` — 供 `index.html` 纯前端本地合成器读取的静态产物清单（含 `yaml`、`stats`、`groups` 与 `constants`）
 - `examples/` — 脱敏后的本地节点与个人扩展覆写示例（含 `REPLACE_WITH_YOUR_` 占位符）
 - `agent/` — AI Agent 一键引导配置 Prompt（`install.prompt.md`）与技能说明（`SKILL.md`）
@@ -50,7 +50,7 @@
 | `modules/unlock-check.sgmodule.in` | 跨端 AI 与流媒体解锁检测面板模块模板（免 HTTPS 解密、零定时任务，编译为 `dist/modules/unlock-check.sgmodule`） |
 | `scripts/ai-unlock-check.js` | AI 解锁检测脚本（出口 IP + ChatGPT / Claude / Gemini，输出至 `dist/scripts/`） |
 | `scripts/media-unlock-check.js` | 流媒体与出口 IP 检测脚本（出口 IP/ISP + Netflix / YouTube / Disney+，输出至 `dist/scripts/`） |
-| `modules/upstream-mirrors.yaml` | 6 个上游精选模块镜像清单（由 `scripts/sync_upstream_modules.py` 每日同步并生成 `dist/modules/vendor/`） |
+| `modules/upstream-mirrors.yaml` | 5 个上游精选模块镜像清单（由 `scripts/sync_upstream_modules.py` 每日同步并生成 `dist/modules/vendor/`） |
 | `rules/rule-order.txt` | 全局规则拼装顺序模板（通过 `@ruleset` 指令编译为 36 个 `RULE-SET` + 9 条内联规则共 45 条） |
 
 ## 重要注意事项

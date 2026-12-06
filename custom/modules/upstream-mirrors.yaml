@@ -6,13 +6,6 @@ mirrors:
     url: https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule
     requires_mitm: true
     has_rules: false
-  - slug: dualsubs-youtube
-    name: YouTube 中英双语字幕（与 YouTube 增强二选一）
-    repo: DualSubs/YouTube
-    license: Apache-2.0
-    url: https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.sgmodule
-    requires_mitm: true
-    has_rules: true
   - slug: dualsubs-spotify
     name: Spotify 中英双语歌词
     repo: DualSubs/Spotify
