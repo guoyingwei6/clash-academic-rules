@@ -31,6 +31,9 @@ jobs:
       - name: Build Clash, Verge/Party, Shadowrocket, and bundle artifacts
         run: python scripts/build.py
 
+      - name: Sync upstream vendor modules (preserve snapshot on upstream failure)
+        run: python scripts/sync_upstream_modules.py
+
       - name: Download Mihomo binary for validation
         env:
           GH_TOKEN: ${{ github.token }}
@@ -478,6 +481,46 @@ jobs:
               print(r_stub.stdout)
               print(r_stub.stderr)
               raise SystemExit("unlock-check stub execution failed")
+
+          import re as _re
+          manifest = yaml.safe_load(Path("custom/modules/upstream-mirrors.yaml").read_text(encoding="utf-8")) or {}
+          mirrors = manifest.get("mirrors") or []
+          if not mirrors:
+              raise SystemExit("custom/modules/upstream-mirrors.yaml is empty")
+          vendor_root = Path("dist/modules/vendor")
+          sp_re = _re.compile(r"script-path\s*=\s*(https?://[^\s,]+)")
+          ml_re = _re.compile(r'data-type\s*=\s*file\b.*?data\s*=\s*"(https?://[^"]+)"')
+          checked_assets = set()
+          for entry in mirrors:
+              slug = entry["slug"]
+              sg_path = vendor_root / f"{slug}.sgmodule"
+              if not sg_path.is_file():
+                  raise SystemExit(f"Missing vendor module: {sg_path}")
+              sg_text = sg_path.read_text(encoding="utf-8")
+              if not sg_text.lstrip().startswith("#!"):
+                  raise SystemExit(f"Vendor module missing #! header: {sg_path}")
+              expected_prefix = f"https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/{slug}/"
+              for ln_no, line in enumerate(sg_text.splitlines(), 1):
+                  if line.lstrip().startswith("#"):
+                      continue
+                  for pat in (sp_re, ml_re):
+                      for m in pat.finditer(line):
+                          url = m.group(1)
+                          if not url.startswith(expected_prefix):
+                              raise SystemExit(f"External non-mirrored asset in {sg_path}:{ln_no}: {url}")
+                          asset_rel = url[len(expected_prefix):]
+                          asset_path = vendor_root / slug / asset_rel
+                          if not asset_path.is_file() or asset_path.stat().st_size == 0:
+                              raise SystemExit(f"Missing or empty mirrored asset {asset_path} referenced at {sg_path}:{ln_no}")
+                          if asset_path not in checked_assets:
+                              checked_assets.add(asset_path)
+                              if asset_path.suffix.lower() == ".js":
+                                  r_js = subprocess.run(["node", "--check", str(asset_path)], capture_output=True, text=True)
+                                  if r_js.returncode != 0:
+                                      raise SystemExit(f"node --check failed for {asset_path}: {r_js.stderr}")
+                              elif asset_path.suffix.lower() == ".json":
+                                  json.loads(asset_path.read_text(encoding="utf-8"))
+          print(f"Verified {len(mirrors)} upstream vendor modules and {len(checked_assets)} assets")
           PY
 
       - name: Commit and push dist if changed

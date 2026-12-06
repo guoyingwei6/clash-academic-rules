@@ -1060,12 +1060,54 @@
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="ios-adblock-module-url-text">复制</button>
               </div>
-              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+              <div class="url-item">
                 <div class="url-item-meta">
                   <span class="url-label">可选通用模块 · AI 与流媒体解锁检测面板 (.sgmodule，iPhone / Mac 通用，免 HTTPS 解密)</span>
                   <span class="url-value" id="unlock-check-module-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="unlock-check-module-url-text">复制</button>
+              </div>
+              <div class="url-item">
+                <div class="url-item-meta">
+                  <span class="url-label">精选镜像模块 · YouTube / YT Music 增强 (.sgmodule，含脚本自托管备份，需 HTTPS 解密，与字幕模块二选一)</span>
+                  <span class="url-value" id="vendor-youtube-enhance-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="vendor-youtube-enhance-url-text">复制</button>
+              </div>
+              <div class="url-item">
+                <div class="url-item-meta">
+                  <span class="url-label">精选镜像模块 · YouTube 中英双语字幕 (.sgmodule，含脚本自托管备份，需 HTTPS 解密，与增强模块二选一)</span>
+                  <span class="url-value" id="vendor-dualsubs-youtube-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="vendor-dualsubs-youtube-url-text">复制</button>
+              </div>
+              <div class="url-item">
+                <div class="url-item-meta">
+                  <span class="url-label">精选镜像模块 · Spotify 中英双语歌词 (.sgmodule，含脚本自托管备份，需 HTTPS 解密)</span>
+                  <span class="url-value" id="vendor-dualsubs-spotify-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="vendor-dualsubs-spotify-url-text">复制</button>
+              </div>
+              <div class="url-item">
+                <div class="url-item-meta">
+                  <span class="url-label">精选镜像模块 · 微信外链安全拦截跳过 (.sgmodule，含脚本自托管备份，需 HTTPS 解密)</span>
+                  <span class="url-value" id="vendor-fries-wechat-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="vendor-fries-wechat-url-text">复制</button>
+              </div>
+              <div class="url-item">
+                <div class="url-item-meta">
+                  <span class="url-label">精选镜像模块 · 国行 Apple 天气完整恢复 (.sgmodule，含脚本自托管备份，需 HTTPS 解密)</span>
+                  <span class="url-value" id="vendor-iringo-weatherkit-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="vendor-iringo-weatherkit-url-text">复制</button>
+              </div>
+              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+                <div class="url-item-meta">
+                  <span class="url-label">精选镜像模块 · 国内 App HTTPDNS 拦截 (.sgmodule，防删库备份，建议仅 iPhone 试用，需 HTTPS 解密)</span>
+                  <span class="url-value" id="vendor-httpdns-block-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="vendor-httpdns-block-url-text">复制</button>
               </div>
             </div>
 
@@ -1074,6 +1116,8 @@
             <p class="plain-note">自动更新：36 个规则集每 24 小时由内核静默拉新，仓库每日 18:30 (UTC+8) 定时重建并同步 Pages；仅在策略组结构或覆写脚本更新时，需在客户端点一次刷新或开启客户端定时更新。</p>
 
             <p class="plain-note">模块说明：<code>unlock-check.sgmodule</code> 在 iPhone / Mac Clash.app 与 Shadowrocket 均可用，免 HTTPS 解密、零后台常驻（导入后点进模块详情 Panels 刷新，按当前生效路由探测解锁）；<code>ios-app-adblock.sgmodule</code> 仅限 iPhone 使用，需在手机端开启 HTTPS 解密并完成系统根证书信任。</p>
+
+            <p class="plain-note">精选镜像说明：镜像模块每天 18:30 自动同步上游且连同配套脚本一起托管在本仓库，上游失效时自动保留最后一份可用备份；<code>youtube-enhance</code> 与 <code>dualsubs-youtube</code> 二选一勿同时开启。</p>
 
             <p class="plain-note" id="bundle-date-meta">规则构建日期：读取中...</p>
           </div>
@@ -1193,6 +1237,12 @@
       var ANTI_PCDN_MODULE_FILE = 'dist/modules/anti-pcdn.sgmodule';
       var IOS_ADBLOCK_MODULE_FILE = 'dist/modules/ios-app-adblock.sgmodule';
       var UNLOCK_CHECK_MODULE_FILE = 'dist/modules/unlock-check.sgmodule';
+      var VENDOR_YOUTUBE_ENHANCE_FILE = 'dist/modules/vendor/youtube-enhance.sgmodule';
+      var VENDOR_DUALSUBS_YOUTUBE_FILE = 'dist/modules/vendor/dualsubs-youtube.sgmodule';
+      var VENDOR_DUALSUBS_SPOTIFY_FILE = 'dist/modules/vendor/dualsubs-spotify.sgmodule';
+      var VENDOR_FRIES_WECHAT_FILE = 'dist/modules/vendor/fries-wechat.sgmodule';
+      var VENDOR_IRINGO_WEATHERKIT_FILE = 'dist/modules/vendor/iringo-weatherkit.sgmodule';
+      var VENDOR_HTTPDNS_BLOCK_FILE = 'dist/modules/vendor/httpdns-block.sgmodule';
       var DYNAMIC_ICONS = {
         '优先自建': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/guard.svg',
         '家宽': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/openwrt.svg',
@@ -1248,6 +1298,12 @@
         antiPcdnModuleUrlText: document.getElementById('anti-pcdn-module-url-text'),
         iosAdblockModuleUrlText: document.getElementById('ios-adblock-module-url-text'),
         unlockCheckModuleUrlText: document.getElementById('unlock-check-module-url-text'),
+        vendorYoutubeEnhanceUrlText: document.getElementById('vendor-youtube-enhance-url-text'),
+        vendorDualsubsYoutubeUrlText: document.getElementById('vendor-dualsubs-youtube-url-text'),
+        vendorDualsubsSpotifyUrlText: document.getElementById('vendor-dualsubs-spotify-url-text'),
+        vendorFriesWechatUrlText: document.getElementById('vendor-fries-wechat-url-text'),
+        vendorIringoWeatherkitUrlText: document.getElementById('vendor-iringo-weatherkit-url-text'),
+        vendorHttpdnsBlockUrlText: document.getElementById('vendor-httpdns-block-url-text'),
         clashDeeplink: document.getElementById('clash-deeplink'),
         hakoDeeplink: document.getElementById('hako-deeplink'),
         srDeeplink: document.getElementById('sr-deeplink'),
@@ -1368,6 +1424,12 @@
         var antiPcdnModuleUrl = base + '/' + ANTI_PCDN_MODULE_FILE;
         var iosAdblockModuleUrl = base + '/' + IOS_ADBLOCK_MODULE_FILE;
         var unlockCheckModuleUrl = base + '/' + UNLOCK_CHECK_MODULE_FILE;
+        var vendorYoutubeEnhanceUrl = base + '/' + VENDOR_YOUTUBE_ENHANCE_FILE;
+        var vendorDualsubsYoutubeUrl = base + '/' + VENDOR_DUALSUBS_YOUTUBE_FILE;
+        var vendorDualsubsSpotifyUrl = base + '/' + VENDOR_DUALSUBS_SPOTIFY_FILE;
+        var vendorFriesWechatUrl = base + '/' + VENDOR_FRIES_WECHAT_FILE;
+        var vendorIringoWeatherkitUrl = base + '/' + VENDOR_IRINGO_WEATHERKIT_FILE;
+        var vendorHttpdnsBlockUrl = base + '/' + VENDOR_HTTPDNS_BLOCK_FILE;
         var primaryUrl = getCurrentTargetUrl();
         var encodedRule = encodeURIComponent(ruleUrl);
         var srSchemeUrl = 'shadowrocket://config/add/' + srConfUrl;
@@ -1381,6 +1443,12 @@
         els.antiPcdnModuleUrlText.textContent = antiPcdnModuleUrl;
         els.iosAdblockModuleUrlText.textContent = iosAdblockModuleUrl;
         els.unlockCheckModuleUrlText.textContent = unlockCheckModuleUrl;
+        els.vendorYoutubeEnhanceUrlText.textContent = vendorYoutubeEnhanceUrl;
+        els.vendorDualsubsYoutubeUrlText.textContent = vendorDualsubsYoutubeUrl;
+        els.vendorDualsubsSpotifyUrlText.textContent = vendorDualsubsSpotifyUrl;
+        els.vendorFriesWechatUrlText.textContent = vendorFriesWechatUrl;
+        els.vendorIringoWeatherkitUrlText.textContent = vendorIringoWeatherkitUrl;
+        els.vendorHttpdnsBlockUrlText.textContent = vendorHttpdnsBlockUrl;
         els.clashDeeplink.href = 'clash://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';
         els.hakoDeeplink.href = 'hako://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';
         els.srDeeplink.href = srSchemeUrl;

@@ -5,6 +5,7 @@
 - `custom/` — 模块化规则与配置源文件，修改后 push 会触发 CI 自动重新编译
 - `scripts/build.py` — 单一源码构建脚本，将 `custom/` 同步编译为 `dist/clash-academic-rules.yaml`、`dist/rulesets/car-*.yaml`（9 个自托管分流集）、`dist/hako-override.js`、`dist/clash-override.js`、`dist/shadowrocket-academic.conf`、`dist/shadowrocket/rulesets/car-*.list`（6 个古典 `.list`）、3 个可选模块 `dist/modules/*.sgmodule`、`dist/scripts/*.js` 探针脚本与 `dist/rules-bundle.json`，并内置重复、父子重叠与安全扫描校验
 - `scripts/check_config.py` — 零联网本地校验脚本，检测占位符、节点与订阅格式、策略组与 `dialer-proxy` 引用及规则有效性
+- `scripts/sync_upstream_modules.py` — 上游精选 `.sgmodule` 与配套 `.js`/`.json` 资源每日镜像同步脚本，读取 `custom/modules/upstream-mirrors.yaml` 并输出至 `dist/modules/vendor/`（上游失效时保留上一份可用快照，不注入动态日期戳，禁用 SHA256）
 - `dist/` — 构建产物目录（由 `scripts/build.py` / CI 自动生成，不要手动编辑）
   - `dist/clash-academic-rules.yaml` — 单一通用纯规则文件（23 组纯文字策略组骨架，仅 9 个底层池开启 `include-all`，手动 `select` 组不平铺单节点；36 个 `rule-providers` + 45 条 `rules`）
   - `dist/rulesets/car-*.yaml` — 9 个 Clash 自维护规则编译产物（由 GitHub Pages 托管，供 `rule-providers` 引用）
@@ -16,6 +17,7 @@
   - `dist/modules/ios-app-adblock.sgmodule` — iPhone 端可选高频 App 去开屏与信息流广告模块（`#!system=ios`，纯声明式重写、零外部 JS、19 域名 MITM 白名单）
   - `dist/modules/unlock-check.sgmodule` — 跨端可选 AI 与流媒体解锁检测面板模块（iPhone / Mac 通用，免 HTTPS 解密、零后台常驻、不含规则改写）
   - `dist/scripts/ai-unlock-check.js`、`dist/scripts/media-unlock-check.js` — `unlock-check.sgmodule` 配套自托管探测脚本（`$httpClient` / `$done` 兼容 JavaScriptCore）
+  - `dist/modules/vendor/*.sgmodule` 与 `dist/modules/vendor/<slug>/` — 6 个精选上游模块的完全自托管每日镜像及配套 `script-path` 脚本 / `[Map Local]` 资源
   - `dist/rules-bundle.json` — 供 `index.html` 纯前端本地合成器读取的静态产物清单（含 `yaml`、`stats`、`groups` 与 `constants`）
 - `examples/` — 脱敏后的本地节点与个人扩展覆写示例（含 `REPLACE_WITH_YOUR_` 占位符）
 - `agent/` — AI Agent 一键引导配置 Prompt（`install.prompt.md`）与技能说明（`SKILL.md`）
@@ -48,6 +50,7 @@
 | `modules/unlock-check.sgmodule.in` | 跨端 AI 与流媒体解锁检测面板模块模板（免 HTTPS 解密、零定时任务，编译为 `dist/modules/unlock-check.sgmodule`） |
 | `scripts/ai-unlock-check.js` | AI 解锁检测脚本（出口 IP + ChatGPT / Claude / Gemini，输出至 `dist/scripts/`） |
 | `scripts/media-unlock-check.js` | 流媒体与出口 IP 检测脚本（出口 IP/ISP + Netflix / YouTube / Disney+，输出至 `dist/scripts/`） |
+| `modules/upstream-mirrors.yaml` | 6 个上游精选模块镜像清单（由 `scripts/sync_upstream_modules.py` 每日同步并生成 `dist/modules/vendor/`） |
 | `rules/rule-order.txt` | 全局规则拼装顺序模板（通过 `@ruleset` 指令编译为 36 个 `RULE-SET` + 9 条内联规则共 45 条） |
 
 ## 重要注意事项

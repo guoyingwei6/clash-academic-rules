@@ -1,0 +1,43 @@
+mirrors:
+  - slug: youtube-enhance
+    name: YouTube / YT Music 增强（去广告、后台播放、画中画）
+    repo: Maasea/sgmodule
+    license: Apache-2.0
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule
+    requires_mitm: true
+    has_rules: false
+  - slug: dualsubs-youtube
+    name: YouTube 中英双语字幕（与 YouTube 增强二选一）
+    repo: DualSubs/YouTube
+    license: Apache-2.0
+    url: https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.sgmodule
+    requires_mitm: true
+    has_rules: true
+  - slug: dualsubs-spotify
+    name: Spotify 中英双语歌词
+    repo: DualSubs/Spotify
+    license: Apache-2.0
+    url: https://github.com/DualSubs/Spotify/releases/latest/download/DualSubs.Spotify.sgmodule
+    requires_mitm: true
+    has_rules: false
+  - slug: fries-wechat
+    name: 微信外链安全拦截页自动跳过
+    repo: VirgilClyne/GetSomeFries
+    license: GPL-3.0
+    url: https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/modules/Fries.WeChat.sgmodule
+    requires_mitm: true
+    has_rules: false
+  - slug: iringo-weatherkit
+    name: 国行 Apple 天气完整功能恢复（WeatherKit 本机脚本版）
+    repo: NSRingo/WeatherKit
+    license: Apache-2.0
+    url: https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.sgmodule
+    requires_mitm: true
+    has_rules: true
+  - slug: httpdns-block
+    name: 拦截国内 App HTTPDNS（建议仅 iPhone 试用）
+    repo: VirgilClyne/GetSomeFries
+    license: GPL-3.0
+    url: https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/sgmodule/HTTPDNS.Block.sgmodule
+    requires_mitm: true
+    has_rules: true
