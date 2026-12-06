@@ -169,6 +169,18 @@ jobs:
               assert.strictEqual(out.tun.enable, true, 'tun must remain untouched');
               assert.strictEqual(groups.length, 23, 'pure airport must have 23 groups');
               assert(!names.includes('优先自建') && !names.includes('家宽') && !names.includes('家宽中转'));
+              assert(!names.includes('韩国节点'), '韩国节点 must be merged into 其他地区');
+              assert(names.includes('地区选择'), '地区选择 must exist');
+              assert.strictEqual(byName(groups, '地区选择').hidden, false, '地区选择 must stay visible');
+              assert.deepStrictEqual(byName(groups, '地区选择').proxies, ['香港节点', '台湾节点', '日本节点', '新加坡节点', '美国节点', '其他地区']);
+              for (const rg of ['香港节点', '台湾节点', '日本节点', '新加坡节点', '美国节点', '其他地区']) {
+                assert.strictEqual(byName(groups, rg).hidden, true, rg + ' must be hidden');
+                assert.strictEqual(byName(groups, rg).type, 'url-test', rg + ' must be url-test');
+              }
+              assert.strictEqual(byName(groups, '广告过滤').hidden, false, '广告过滤 must stay visible');
+              assert.strictEqual(byName(groups, '全局直连').hidden, false, '全局直连 must stay visible');
+              assert(byName(groups, '节点选择').proxies.includes('地区选择') && !byName(groups, '节点选择').proxies.includes('香港节点'));
+              assert(byName(groups, 'AI').proxies.includes('地区选择') && !byName(groups, 'AI').proxies.includes('香港节点'));
               assert.strictEqual(byName(groups, '自动选择')['include-all'], true);
               assert.strictEqual(byName(groups, '机场家宽')['include-all'], true);
               assert(!ctx.AUTO_EXCLUDE_REGEX.includes('免费'), '免费 nodes must not be excluded');
@@ -188,7 +200,7 @@ jobs:
               assert.strictEqual(names.indexOf('家宽'), names.indexOf('自动选择') + 1);
               assert.strictEqual(names.indexOf('家宽中转'), names.indexOf('家宽') + 1);
               assert.deepStrictEqual(byName(groups, '家宽').proxies, ['🇺🇸 家宽落地', 'MyChainedExit']);
-              assert.deepStrictEqual(byName(groups, '家宽中转').proxies, ['自动选择', '香港节点', '台湾节点', '日本节点', '新加坡节点', '韩国节点', '美国节点', '其他地区']);
+              assert.deepStrictEqual(byName(groups, '家宽中转').proxies, ['自动选择', '香港节点', '台湾节点', '日本节点', '新加坡节点', '美国节点', '其他地区']);
               assert.strictEqual(out.proxies[1]['dialer-proxy'], '家宽中转');
               assert.strictEqual(out.proxies[2]['dialer-proxy'], '家宽中转');
               assert.deepStrictEqual(byName(groups, '节点选择').proxies.slice(0, 3), ['优先自建', '自动选择', '家宽']);
@@ -281,7 +293,7 @@ jobs:
 
           const code = fs.readFileSync('dist/clash-override.js', 'utf8');
           const payload = JSON.parse(fs.readFileSync(0, 'utf8'));
-          const isoPools = ['自动选择', '香港节点', '台湾节点', '日本节点', '新加坡节点', '韩国节点', '美国节点', '其他地区', '机场家宽'];
+          const isoPools = ['自动选择', '香港节点', '台湾节点', '日本节点', '新加坡节点', '美国节点', '其他地区', '机场家宽'];
 
           function byName(groups, name) {
             return groups.find((g) => g && g.name === name);
@@ -317,7 +329,7 @@ jobs:
               assert.strictEqual(groups.length, 26);
               assert(names.includes('优先自建') && names.includes('家宽') && names.includes('家宽中转'));
               assert(!byName(groups, '优先自建').proxies.includes('自动选择'));
-              assert.strictEqual(byName(groups, '家宽中转').proxies.length, 8);
+              assert.strictEqual(byName(groups, '家宽中转').proxies.length, 7);
               for (const pname of isoPools) {
                 assert.strictEqual(byName(groups, pname)['include-all'], undefined);
                 assert.strictEqual(byName(groups, pname)['include-all-providers'], true);
@@ -372,6 +384,8 @@ jobs:
           assert sr_filters["机场家宽"].search("宝可梦 | 🇭🇰【亚洲】香港家宽 01 | 专线【3x】"), "机场家宽 must match 香港家宽"
           assert not sr_filters["自动选择"].search("宝可梦 | 🇭🇰【亚洲】香港家宽 01 | 专线【3x】"), "自动选择 must exclude 家宽"
           assert not sr_filters["香港节点"].search("宝可梦 | 🇭🇰【亚洲】香港家宽 01 | 专线【3x】"), "香港节点 must exclude 家宽"
+          assert "韩国节点" not in sr_filters, "韩国节点 must be removed"
+          assert sr_filters["其他地区"].search("宝可梦 | 🇰🇷 首尔 01"), "Korea node must match 其他地区"
 
           mod_path = Path("dist/modules/anti-pcdn.sgmodule")
           if not mod_path.exists():

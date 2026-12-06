@@ -169,13 +169,13 @@ var ICON_RESIDENTIAL_TRANSIT = 'https://fastly.jsdelivr.net/gh/clash-verge-rev/c
 var STANDARD_GROUP_NAMES = [
   '节点选择', '自动选择', '学术直连', 'AI', '谷歌服务', 'YouTube',
   '电报消息', 'TikTok', 'X(Twitter)', '微软服务', '苹果服务', '邮件',
-  '香港节点', '台湾节点', '日本节点', '新加坡节点', '韩国节点', '美国节点',
-  '其他地区', '机场家宽', '广告过滤', '全局直连', '漏网之鱼'
+  '地区选择', '机场家宽', '广告过滤', '全局直连', '漏网之鱼',
+  '香港节点', '台湾节点', '日本节点', '新加坡节点', '美国节点', '其他地区'
 ];
 var DYNAMIC_GROUP_NAMES = ['优先自建', '家宽', '家宽中转'];
 var POOL_GROUP_NAMES = [
   '自动选择', '香港节点', '台湾节点', '日本节点',
-  '新加坡节点', '韩国节点', '美国节点', '其他地区'
+  '新加坡节点', '美国节点', '其他地区'
 ];
 var PROVIDER_ISOLATED_GROUP_NAMES = POOL_GROUP_NAMES.concat(['机场家宽']);
 var SERVICE_GROUP_NAMES = [

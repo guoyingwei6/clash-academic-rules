@@ -6,7 +6,7 @@
 //    可完整注入 23 组学术/AI 分层策略组、45 条规则、rule-providers、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关。
 // 2. 自动适配两种常见结构：
 //    - 单机场订阅（无 proxy-providers，所有机场节点都在 proxies）：保持纯分层 23 组零私有空组，绝不误建「优先自建」；仅当节点显式携带 dialer-proxy 时才生成「家宽」与「家宽中转」并隔离底层池。
-//    - 多订阅（proxy-providers）+ 本机静态自建/家宽：按需动态生成「优先自建」「家宽」「家宽中转」，并将 9 个底层订阅池切换为 include-all-providers: true 隔离静态节点。
+//    - 多订阅（proxy-providers）+ 本机静态自建/家宽：按需动态生成「优先自建」「家宽」「家宽中转」，并将 8 个底层订阅池切换为 include-all-providers: true 隔离静态节点。
 
 var OVERRIDE_MODE = "clash";
 
@@ -168,13 +168,13 @@ var ICON_RESIDENTIAL_TRANSIT = 'https://fastly.jsdelivr.net/gh/clash-verge-rev/c
 var STANDARD_GROUP_NAMES = [
   '节点选择', '自动选择', '学术直连', 'AI', '谷歌服务', 'YouTube',
   '电报消息', 'TikTok', 'X(Twitter)', '微软服务', '苹果服务', '邮件',
-  '香港节点', '台湾节点', '日本节点', '新加坡节点', '韩国节点', '美国节点',
-  '其他地区', '机场家宽', '广告过滤', '全局直连', '漏网之鱼'
+  '地区选择', '机场家宽', '广告过滤', '全局直连', '漏网之鱼',
+  '香港节点', '台湾节点', '日本节点', '新加坡节点', '美国节点', '其他地区'
 ];
 var DYNAMIC_GROUP_NAMES = ['优先自建', '家宽', '家宽中转'];
 var POOL_GROUP_NAMES = [
   '自动选择', '香港节点', '台湾节点', '日本节点',
-  '新加坡节点', '韩国节点', '美国节点', '其他地区'
+  '新加坡节点', '美国节点', '其他地区'
 ];
 var PROVIDER_ISOLATED_GROUP_NAMES = POOL_GROUP_NAMES.concat(['机场家宽']);
 var SERVICE_GROUP_NAMES = [
@@ -191,13 +191,7 @@ var BASE_PROXY_GROUPS = [
     "hidden": false,
     "proxies": [
       "自动选择",
-      "香港节点",
-      "台湾节点",
-      "日本节点",
-      "新加坡节点",
-      "韩国节点",
-      "美国节点",
-      "其他地区",
+      "地区选择",
       "机场家宽",
       "全局直连"
     ]
@@ -226,13 +220,7 @@ var BASE_PROXY_GROUPS = [
       "DIRECT",
       "节点选择",
       "自动选择",
-      "香港节点",
-      "台湾节点",
-      "日本节点",
-      "新加坡节点",
-      "韩国节点",
-      "美国节点",
-      "其他地区"
+      "地区选择"
     ]
   },
   {
@@ -243,13 +231,7 @@ var BASE_PROXY_GROUPS = [
     "proxies": [
       "节点选择",
       "自动选择",
-      "美国节点",
-      "日本节点",
-      "新加坡节点",
-      "台湾节点",
-      "韩国节点",
-      "香港节点",
-      "其他地区",
+      "地区选择",
       "机场家宽",
       "全局直连"
     ]
@@ -262,13 +244,7 @@ var BASE_PROXY_GROUPS = [
     "proxies": [
       "节点选择",
       "自动选择",
-      "香港节点",
-      "台湾节点",
-      "日本节点",
-      "新加坡节点",
-      "韩国节点",
-      "美国节点",
-      "其他地区",
+      "地区选择",
       "机场家宽",
       "全局直连"
     ]
@@ -281,13 +257,7 @@ var BASE_PROXY_GROUPS = [
     "proxies": [
       "节点选择",
       "自动选择",
-      "香港节点",
-      "台湾节点",
-      "日本节点",
-      "新加坡节点",
-      "韩国节点",
-      "美国节点",
-      "其他地区",
+      "地区选择",
       "机场家宽",
       "全局直连"
     ]
@@ -300,13 +270,7 @@ var BASE_PROXY_GROUPS = [
     "proxies": [
       "节点选择",
       "自动选择",
-      "香港节点",
-      "台湾节点",
-      "日本节点",
-      "新加坡节点",
-      "韩国节点",
-      "美国节点",
-      "其他地区",
+      "地区选择",
       "机场家宽",
       "全局直连"
     ]
@@ -319,13 +283,7 @@ var BASE_PROXY_GROUPS = [
     "proxies": [
       "节点选择",
       "自动选择",
-      "日本节点",
-      "美国节点",
-      "新加坡节点",
-      "台湾节点",
-      "韩国节点",
-      "香港节点",
-      "其他地区",
+      "地区选择",
       "机场家宽",
       "全局直连"
     ]
@@ -338,13 +296,7 @@ var BASE_PROXY_GROUPS = [
     "proxies": [
       "节点选择",
       "自动选择",
-      "香港节点",
-      "台湾节点",
-      "日本节点",
-      "新加坡节点",
-      "韩国节点",
-      "美国节点",
-      "其他地区",
+      "地区选择",
       "机场家宽",
       "全局直连"
     ]
@@ -358,13 +310,7 @@ var BASE_PROXY_GROUPS = [
       "全局直连",
       "节点选择",
       "自动选择",
-      "香港节点",
-      "台湾节点",
-      "日本节点",
-      "新加坡节点",
-      "韩国节点",
-      "美国节点",
-      "其他地区"
+      "地区选择"
     ]
   },
   {
@@ -375,13 +321,7 @@ var BASE_PROXY_GROUPS = [
     "proxies": [
       "节点选择",
       "自动选择",
-      "香港节点",
-      "台湾节点",
-      "日本节点",
-      "新加坡节点",
-      "韩国节点",
-      "美国节点",
-      "其他地区",
+      "地区选择",
       "机场家宽",
       "全局直连"
     ]
@@ -394,121 +334,24 @@ var BASE_PROXY_GROUPS = [
     "proxies": [
       "节点选择",
       "自动选择",
-      "香港节点",
-      "台湾节点",
-      "日本节点",
-      "新加坡节点",
-      "韩国节点",
-      "美国节点",
-      "其他地区",
+      "地区选择",
       "机场家宽",
       "全局直连"
     ]
   },
   {
-    "name": "香港节点",
-    "type": "url-test",
-    "url": "https://www.gstatic.com/generate_204",
-    "interval": 300,
-    "timeout": 3000,
-    "lazy": true,
-    "max-failed-times": 3,
-    "include-all": true,
-    "tolerance": 50,
-    "filter": "(?i)🇭🇰|港|hong\\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)",
-    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
-    "exclude-type": "Direct",
-    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/hk.svg",
-    "hidden": false
-  },
-  {
-    "name": "台湾节点",
-    "type": "url-test",
-    "url": "https://www.gstatic.com/generate_204",
-    "interval": 300,
-    "timeout": 3000,
-    "lazy": true,
-    "max-failed-times": 3,
-    "include-all": true,
-    "tolerance": 50,
-    "filter": "(?i)🇹🇼|台湾|台灣|台北|臺北|台中|臺中|台南|臺南|高雄|新北|彰化|tai\\s*wan|taipei|(?:^|[^a-z])twn?(?:[^a-z]|$)",
-    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
-    "exclude-type": "Direct",
-    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/tw.svg",
-    "hidden": false
-  },
-  {
-    "name": "日本节点",
-    "type": "url-test",
-    "url": "https://www.gstatic.com/generate_204",
-    "interval": 300,
-    "timeout": 3000,
-    "lazy": true,
-    "max-failed-times": 3,
-    "include-all": true,
-    "tolerance": 50,
-    "filter": "(?i)🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)",
-    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
-    "exclude-type": "Direct",
-    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/jp.svg",
-    "hidden": false
-  },
-  {
-    "name": "新加坡节点",
-    "type": "url-test",
-    "url": "https://www.gstatic.com/generate_204",
-    "interval": 300,
-    "timeout": 3000,
-    "lazy": true,
-    "max-failed-times": 3,
-    "include-all": true,
-    "tolerance": 50,
-    "filter": "(?i)🇸🇬|新加坡|狮城|坡县|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)",
-    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
-    "exclude-type": "Direct",
-    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/sg.svg",
-    "hidden": false
-  },
-  {
-    "name": "韩国节点",
-    "type": "url-test",
-    "url": "https://www.gstatic.com/generate_204",
-    "interval": 300,
-    "timeout": 3000,
-    "lazy": true,
-    "max-failed-times": 3,
-    "include-all": true,
-    "tolerance": 50,
-    "filter": "(?i)🇰🇷|韩|首尔|春川|korea|seoul|(?:^|[^a-z])(?:kr|kor)(?:[^a-z]|$)",
-    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
-    "exclude-type": "Direct",
-    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/kr.svg",
-    "hidden": false
-  },
-  {
-    "name": "美国节点",
-    "type": "url-test",
-    "url": "https://www.gstatic.com/generate_204",
-    "interval": 300,
-    "timeout": 3000,
-    "lazy": true,
-    "max-failed-times": 3,
-    "include-all": true,
-    "tolerance": 50,
-    "filter": "(?i)🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)",
-    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
-    "exclude-type": "Direct",
-    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/us.svg",
-    "hidden": false
-  },
-  {
-    "name": "其他地区",
+    "name": "地区选择",
     "type": "select",
-    "include-all": true,
-    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|🇭🇰|港|hong\\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)|🇹🇼|台湾|台灣|台北|臺北|台中|臺中|台南|臺南|高雄|新北|彰化|tai\\s*wan|taipei|(?:^|[^a-z])twn?(?:[^a-z]|$)|🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)|🇸🇬|新加坡|狮城|坡县|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)|🇰🇷|韩|首尔|春川|korea|seoul|(?:^|[^a-z])(?:kr|kor)(?:[^a-z]|$)|🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)|家宽|住宅|落地|residential",
-    "exclude-type": "Direct",
-    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/unknown.svg",
-    "hidden": false
+    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/globe.svg",
+    "hidden": false,
+    "proxies": [
+      "香港节点",
+      "台湾节点",
+      "日本节点",
+      "新加坡节点",
+      "美国节点",
+      "其他地区"
+    ]
   },
   {
     "name": "机场家宽",
@@ -548,17 +391,106 @@ var BASE_PROXY_GROUPS = [
     "proxies": [
       "自动选择",
       "节点选择",
-      "香港节点",
-      "台湾节点",
-      "日本节点",
-      "新加坡节点",
-      "韩国节点",
-      "美国节点",
-      "其他地区",
+      "地区选择",
       "机场家宽",
       "全局直连",
       "DIRECT"
     ]
+  },
+  {
+    "name": "香港节点",
+    "type": "url-test",
+    "url": "https://www.gstatic.com/generate_204",
+    "interval": 300,
+    "timeout": 3000,
+    "lazy": true,
+    "max-failed-times": 3,
+    "include-all": true,
+    "tolerance": 50,
+    "filter": "(?i)🇭🇰|港|hong\\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)",
+    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
+    "exclude-type": "Direct",
+    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/hk.svg",
+    "hidden": true
+  },
+  {
+    "name": "台湾节点",
+    "type": "url-test",
+    "url": "https://www.gstatic.com/generate_204",
+    "interval": 300,
+    "timeout": 3000,
+    "lazy": true,
+    "max-failed-times": 3,
+    "include-all": true,
+    "tolerance": 50,
+    "filter": "(?i)🇹🇼|台湾|台灣|台北|臺北|台中|臺中|台南|臺南|高雄|新北|彰化|tai\\s*wan|taipei|(?:^|[^a-z])twn?(?:[^a-z]|$)",
+    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
+    "exclude-type": "Direct",
+    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/tw.svg",
+    "hidden": true
+  },
+  {
+    "name": "日本节点",
+    "type": "url-test",
+    "url": "https://www.gstatic.com/generate_204",
+    "interval": 300,
+    "timeout": 3000,
+    "lazy": true,
+    "max-failed-times": 3,
+    "include-all": true,
+    "tolerance": 50,
+    "filter": "(?i)🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)",
+    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
+    "exclude-type": "Direct",
+    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/jp.svg",
+    "hidden": true
+  },
+  {
+    "name": "新加坡节点",
+    "type": "url-test",
+    "url": "https://www.gstatic.com/generate_204",
+    "interval": 300,
+    "timeout": 3000,
+    "lazy": true,
+    "max-failed-times": 3,
+    "include-all": true,
+    "tolerance": 50,
+    "filter": "(?i)🇸🇬|新加坡|狮城|坡县|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)",
+    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
+    "exclude-type": "Direct",
+    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/sg.svg",
+    "hidden": true
+  },
+  {
+    "name": "美国节点",
+    "type": "url-test",
+    "url": "https://www.gstatic.com/generate_204",
+    "interval": 300,
+    "timeout": 3000,
+    "lazy": true,
+    "max-failed-times": 3,
+    "include-all": true,
+    "tolerance": 50,
+    "filter": "(?i)🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)",
+    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
+    "exclude-type": "Direct",
+    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/us.svg",
+    "hidden": true
+  },
+  {
+    "name": "其他地区",
+    "type": "url-test",
+    "url": "https://www.gstatic.com/generate_204",
+    "interval": 300,
+    "timeout": 3000,
+    "lazy": true,
+    "max-failed-times": 3,
+    "include-all": true,
+    "tolerance": 80,
+    "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|🇭🇰|港|hong\\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)|🇹🇼|台湾|台灣|台北|臺北|台中|臺中|台南|臺南|高雄|新北|彰化|tai\\s*wan|taipei|(?:^|[^a-z])twn?(?:[^a-z]|$)|🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)|🇸🇬|新加坡|狮城|坡县|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)|🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)|家宽|住宅|落地|residential",
+    "exclude-type": "Direct",
+    "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/unknown.svg",
+    "hidden": true
   }
 ];
 

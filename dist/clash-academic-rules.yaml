@@ -6,7 +6,7 @@
 #
 # 使用说明：
 # 1. 本文件为纯规则与策略组骨架，不包含任何机场订阅 URL 或节点密钥，请勿单独运行。
-# 2. 纯分层策略组架构：所有 22 个公开策略组采用纯文字命名与统一 SVG 图标；「节点选择」等 12 个手动 select 组不平铺 100+ 机场单节点，仅「自动选择」、6 大地区组与「其他地区」8 个底层节点池开启 include-all 与 exclude-type: Direct（未命中 6 大地区的订阅节点自动汇入「其他地区」）。
+# 2. 纯分层策略组架构：23 个公开策略组采用纯文字命名与统一 SVG 图标（17 个可见 + 6 个隐藏地区 url-test 池，通过「地区选择」统一收口）；仅「自动选择」、6 个隐藏地区池与手动「机场家宽」共 8 个底层池开启 include-all 与 exclude-type: Direct（韩国与欧亚等其余地区节点自动汇入「其他地区」）。
 # 3. 本机按需动态组装：个人静态自建节点与链式家宽节点由 Clash.app (Hako) 配套覆写脚本（dist/hako-override.js）或网页 Tab 2 本地合并器在本机按需动态生成「优先自建」「家宽」「家宽中转」并做池隔离，纯机场用户零私有空组。
 # 4. Clash.app (Hako) 用户请复制链接到「规则库 → 添加规则方案 → 通过链接导入规则方案」并绑定个人节点库与覆写脚本；其他客户端可使用在线工作台本地合成后导出。
 #
@@ -14,7 +14,7 @@
 # - 学术三层分流：Google Scholar + 21 条文献检索镜像自动走代理，22 条生信/开放学术增量域 + category-scholar-cn/!cn + Zotero/EndNote 进程汇入独立「学术直连」组（默认 DIRECT，支持一键切代理）
 # - AI 全域覆盖：30 条零重叠 AI 增量域名（Apple Intelligence / Claude MCP / Antigravity / NotebookLM / Hailuo）+ category-ai-!cn + 14 条桌面 AI 进程（域名与进程拆分自托管）
 # - 国内刚需与防误杀：农行 msmp 防检测 REJECT、Tailscale (100.64.0.0/10 + ts.net)、五大行/极光推送前置直连、Apple/Microsoft/Steam 国内 CDN 直连
-# - 全量 RULE-SET 封装：27 个上游集合（25 个 .mrs + 2 个 Loyalsoldier）+ 9 个零重叠自托管分流集（共 36 个 RULE-SET），22 个策略组，rules 精简为 45 条；精准屏蔽海外代理侧 QUIC (UDP/443)，纯 IP 置底并附带 no-resolve
+# - 全量 RULE-SET 封装：27 个上游集合（25 个 .mrs + 2 个 Loyalsoldier）+ 9 个零重叠自托管分流集（共 36 个 RULE-SET），23 个策略组，rules 精简为 45 条；精准屏蔽海外代理侧 QUIC (UDP/443)，纯 IP 置底并附带 no-resolve
 # - 分层 DNS + QUIC 嗅探：fake-ip（含 +.ts.net 豁免）+ direct-nameserver-follow-policy + 内网/ts.net/edu.cn 独占 system、国内 DoH 与海外 DoH 隔离分流；TUN 默认关闭（按需开启），预设内网与 Tailscale 旁路
 # ============================================================================
 
@@ -159,13 +159,7 @@ proxy-groups:
   hidden: false
   proxies:
   - 自动选择
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 新加坡节点
-  - 韩国节点
-  - 美国节点
-  - 其他地区
+  - 地区选择
   - 机场家宽
   - 全局直连
 - name: 自动选择
@@ -189,13 +183,7 @@ proxy-groups:
   - DIRECT
   - 节点选择
   - 自动选择
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 新加坡节点
-  - 韩国节点
-  - 美国节点
-  - 其他地区
+  - 地区选择
 - name: AI
   type: select
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/chatgpt.svg
@@ -203,13 +191,7 @@ proxy-groups:
   proxies:
   - 节点选择
   - 自动选择
-  - 美国节点
-  - 日本节点
-  - 新加坡节点
-  - 台湾节点
-  - 韩国节点
-  - 香港节点
-  - 其他地区
+  - 地区选择
   - 机场家宽
   - 全局直连
 - name: 谷歌服务
@@ -219,13 +201,7 @@ proxy-groups:
   proxies:
   - 节点选择
   - 自动选择
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 新加坡节点
-  - 韩国节点
-  - 美国节点
-  - 其他地区
+  - 地区选择
   - 机场家宽
   - 全局直连
 - name: YouTube
@@ -235,13 +211,7 @@ proxy-groups:
   proxies:
   - 节点选择
   - 自动选择
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 新加坡节点
-  - 韩国节点
-  - 美国节点
-  - 其他地区
+  - 地区选择
   - 机场家宽
   - 全局直连
 - name: 电报消息
@@ -251,13 +221,7 @@ proxy-groups:
   proxies:
   - 节点选择
   - 自动选择
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 新加坡节点
-  - 韩国节点
-  - 美国节点
-  - 其他地区
+  - 地区选择
   - 机场家宽
   - 全局直连
 - name: TikTok
@@ -267,13 +231,7 @@ proxy-groups:
   proxies:
   - 节点选择
   - 自动选择
-  - 日本节点
-  - 美国节点
-  - 新加坡节点
-  - 台湾节点
-  - 韩国节点
-  - 香港节点
-  - 其他地区
+  - 地区选择
   - 机场家宽
   - 全局直连
 - name: X(Twitter)
@@ -283,13 +241,7 @@ proxy-groups:
   proxies:
   - 节点选择
   - 自动选择
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 新加坡节点
-  - 韩国节点
-  - 美国节点
-  - 其他地区
+  - 地区选择
   - 机场家宽
   - 全局直连
 - name: 微软服务
@@ -300,13 +252,7 @@ proxy-groups:
   - 全局直连
   - 节点选择
   - 自动选择
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 新加坡节点
-  - 韩国节点
-  - 美国节点
-  - 其他地区
+  - 地区选择
 - name: 苹果服务
   type: select
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/apple.svg
@@ -314,13 +260,7 @@ proxy-groups:
   proxies:
   - 节点选择
   - 自动选择
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 新加坡节点
-  - 韩国节点
-  - 美国节点
-  - 其他地区
+  - 地区选择
   - 机场家宽
   - 全局直连
 - name: 邮件
@@ -330,106 +270,20 @@ proxy-groups:
   proxies:
   - 节点选择
   - 自动选择
+  - 地区选择
+  - 机场家宽
+  - 全局直连
+- name: 地区选择
+  type: select
+  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/globe.svg
+  hidden: false
+  proxies:
   - 香港节点
   - 台湾节点
   - 日本节点
   - 新加坡节点
-  - 韩国节点
   - 美国节点
   - 其他地区
-  - 机场家宽
-  - 全局直连
-- name: 香港节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 3000
-  lazy: true
-  max-failed-times: 3
-  include-all: true
-  tolerance: 50
-  filter: (?i)🇭🇰|港|hong\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
-  exclude-type: Direct
-  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/hk.svg
-  hidden: false
-- name: 台湾节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 3000
-  lazy: true
-  max-failed-times: 3
-  include-all: true
-  tolerance: 50
-  filter: (?i)🇹🇼|台湾|台灣|台北|臺北|台中|臺中|台南|臺南|高雄|新北|彰化|tai\s*wan|taipei|(?:^|[^a-z])twn?(?:[^a-z]|$)
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
-  exclude-type: Direct
-  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/tw.svg
-  hidden: false
-- name: 日本节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 3000
-  lazy: true
-  max-failed-times: 3
-  include-all: true
-  tolerance: 50
-  filter: (?i)🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
-  exclude-type: Direct
-  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/jp.svg
-  hidden: false
-- name: 新加坡节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 3000
-  lazy: true
-  max-failed-times: 3
-  include-all: true
-  tolerance: 50
-  filter: (?i)🇸🇬|新加坡|狮城|坡县|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
-  exclude-type: Direct
-  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/sg.svg
-  hidden: false
-- name: 韩国节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 3000
-  lazy: true
-  max-failed-times: 3
-  include-all: true
-  tolerance: 50
-  filter: (?i)🇰🇷|韩|首尔|春川|korea|seoul|(?:^|[^a-z])(?:kr|kor)(?:[^a-z]|$)
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
-  exclude-type: Direct
-  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/kr.svg
-  hidden: false
-- name: 美国节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 3000
-  lazy: true
-  max-failed-times: 3
-  include-all: true
-  tolerance: 50
-  filter: (?i)🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
-  exclude-type: Direct
-  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/us.svg
-  hidden: false
-- name: 其他地区
-  type: select
-  include-all: true
-  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|🇭🇰|港|hong\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)|🇹🇼|台湾|台灣|台北|臺北|台中|臺中|台南|臺南|高雄|新北|彰化|tai\s*wan|taipei|(?:^|[^a-z])twn?(?:[^a-z]|$)|🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)|🇸🇬|新加坡|狮城|坡县|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)|🇰🇷|韩|首尔|春川|korea|seoul|(?:^|[^a-z])(?:kr|kor)(?:[^a-z]|$)|🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)|家宽|住宅|落地|residential
-  exclude-type: Direct
-  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/unknown.svg
-  hidden: false
 - name: 机场家宽
   type: select
   include-all: true
@@ -459,16 +313,93 @@ proxy-groups:
   proxies:
   - 自动选择
   - 节点选择
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 新加坡节点
-  - 韩国节点
-  - 美国节点
-  - 其他地区
+  - 地区选择
   - 机场家宽
   - 全局直连
   - DIRECT
+- name: 香港节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  timeout: 3000
+  lazy: true
+  max-failed-times: 3
+  include-all: true
+  tolerance: 50
+  filter: (?i)🇭🇰|港|hong\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
+  exclude-type: Direct
+  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/hk.svg
+  hidden: true
+- name: 台湾节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  timeout: 3000
+  lazy: true
+  max-failed-times: 3
+  include-all: true
+  tolerance: 50
+  filter: (?i)🇹🇼|台湾|台灣|台北|臺北|台中|臺中|台南|臺南|高雄|新北|彰化|tai\s*wan|taipei|(?:^|[^a-z])twn?(?:[^a-z]|$)
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
+  exclude-type: Direct
+  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/tw.svg
+  hidden: true
+- name: 日本节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  timeout: 3000
+  lazy: true
+  max-failed-times: 3
+  include-all: true
+  tolerance: 50
+  filter: (?i)🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
+  exclude-type: Direct
+  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/jp.svg
+  hidden: true
+- name: 新加坡节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  timeout: 3000
+  lazy: true
+  max-failed-times: 3
+  include-all: true
+  tolerance: 50
+  filter: (?i)🇸🇬|新加坡|狮城|坡县|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
+  exclude-type: Direct
+  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/sg.svg
+  hidden: true
+- name: 美国节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  timeout: 3000
+  lazy: true
+  max-failed-times: 3
+  include-all: true
+  tolerance: 50
+  filter: (?i)🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential
+  exclude-type: Direct
+  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/us.svg
+  hidden: true
+- name: 其他地区
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  timeout: 3000
+  lazy: true
+  max-failed-times: 3
+  include-all: true
+  tolerance: 80
+  exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\ball\b|低倍率|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|🇭🇰|港|hong\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)|🇹🇼|台湾|台灣|台北|臺北|台中|臺中|台南|臺南|高雄|新北|彰化|tai\s*wan|taipei|(?:^|[^a-z])twn?(?:[^a-z]|$)|🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)|🇸🇬|新加坡|狮城|坡县|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)|🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)|家宽|住宅|落地|residential
+  exclude-type: Direct
+  icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/unknown.svg
+  hidden: true
 rule-providers:
   adrules:
     type: http

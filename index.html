@@ -1190,7 +1190,7 @@
         <img class="arch-img-dark" src="./docs/assets/routing-architecture-dark.svg" alt="Clash Academic Rules 分流规则与路由全景图（深色主题）" loading="lazy">
         <img class="arch-img-light" src="./docs/assets/routing-architecture-light.svg" alt="Clash Academic Rules 分流规则与路由全景图（浅色主题）" loading="lazy">
         <figcaption class="diagram-caption">
-          <span>随主题自动切换 · 23 组纯分层骨架 + 多端同源 + 本机按需组装</span>
+          <span>随主题自动切换 · 23 组纯分层骨架（17 可见 + 6 隐藏地区池）+ 多端同源 + 本机按需组装</span>
           <a class="link-inline" id="diagram-open-link" href="./docs/assets/routing-architecture-dark.svg" target="_blank" rel="noopener noreferrer" style="border-bottom:none;">在新标签页放大查看</a>
         </figcaption>
       </figure>
@@ -1198,7 +1198,7 @@
       <div class="verify-grid">
         <div class="verify-col">
           <h3>检查节点与测速</h3>
-          <p>导入后确认「自动选择」、6 大地区组、「其他地区」与手动「机场家宽」节点分布正确（「免费」节点正常参与测速，官网/流量提示已过滤）；纯机场用户无多余私有空组。</p>
+          <p>导入后确认「自动选择」、「地区选择」（含 5 大地区 + 其他地区共 6 个隐藏自动测速池，韩国并入其他地区）与手动「机场家宽」节点分布正确（「免费」节点正常参与测速，官网/流量提示已过滤）；纯机场用户无多余私有空组。</p>
         </div>
         <div class="verify-col">
           <h3>核对学术三层与 AI 分流</h3>
@@ -1240,7 +1240,7 @@
         '家宽': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/openwrt.svg',
         '家宽中转': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/warp.svg'
       };
-      var POOL_GROUP_NAMES = ['自动选择', '香港节点', '台湾节点', '日本节点', '新加坡节点', '韩国节点', '美国节点', '其他地区'];
+      var POOL_GROUP_NAMES = ['自动选择', '香港节点', '台湾节点', '日本节点', '新加坡节点', '美国节点', '其他地区'];
       var PROVIDER_ISOLATED_GROUP_NAMES = POOL_GROUP_NAMES.concat(['机场家宽']);
       var PROVIDER_ISOLATED_SET = {};
       PROVIDER_ISOLATED_GROUP_NAMES.forEach(function (n) { PROVIDER_ISOLATED_SET[n] = true; });
@@ -2520,12 +2520,12 @@
             if (dyn.poolMode === 'providers-only') {
               checks.push({
                 level: 'ok',
-                text: '9 个底层池（8 个常规测速/地区池 + 机场家宽）已切换为 include-all-providers: true（隔离静态节点防回环）'
+                text: '8 个底层池（7 个常规测速/地区池 + 机场家宽）已切换为 include-all-providers: true（隔离静态节点防回环）'
               });
             } else if (dyn.poolMode === 'exclude-residential') {
               checks.push({
                 level: 'ok',
-                text: '9 个底层池已从 exclude-filter 排除静态家宽节点，避免纯静态链式回环'
+                text: '8 个底层池已从 exclude-filter 排除静态家宽节点，避免纯静态链式回环'
               });
             }
             if (dyn.residentialCount > 0 && !dyn.hasUpstream) {

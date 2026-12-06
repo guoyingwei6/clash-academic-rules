@@ -479,7 +479,9 @@ def compile_groups(groups_cfg: dict[str, Any], removed_groups: set[str]) -> list
             if field in spec:
                 group[field] = resolve_constant(spec[field], constants)
 
-        if "hidden" in health_defaults:
+        if "hidden" in spec:
+            group["hidden"] = bool(spec["hidden"])
+        elif "hidden" in health_defaults:
             group["hidden"] = health_defaults["hidden"]
 
         proxies = spec.get("proxies")
@@ -735,7 +737,7 @@ def _render_override_js(
 //    可完整注入 23 组学术/AI 分层策略组、45 条规则、rule-providers、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关。
 // 2. 自动适配两种常见结构：
 //    - 单机场订阅（无 proxy-providers，所有机场节点都在 proxies）：保持纯分层 23 组零私有空组，绝不误建「优先自建」；仅当节点显式携带 dialer-proxy 时才生成「家宽」与「家宽中转」并隔离底层池。
-//    - 多订阅（proxy-providers）+ 本机静态自建/家宽：按需动态生成「优先自建」「家宽」「家宽中转」，并将 9 个底层订阅池切换为 include-all-providers: true 隔离静态节点。"""
+//    - 多订阅（proxy-providers）+ 本机静态自建/家宽：按需动态生成「优先自建」「家宽」「家宽中转」，并将 8 个底层订阅池切换为 include-all-providers: true 隔离静态节点。"""
         base_rule_consts = f"""
 var BASE_PROXY_GROUPS = {json.dumps(compiled_groups or [], ensure_ascii=False, indent=2)};
 
@@ -774,13 +776,13 @@ var ICON_RESIDENTIAL_TRANSIT = 'https://fastly.jsdelivr.net/gh/clash-verge-rev/c
 var STANDARD_GROUP_NAMES = [
   '节点选择', '自动选择', '学术直连', 'AI', '谷歌服务', 'YouTube',
   '电报消息', 'TikTok', 'X(Twitter)', '微软服务', '苹果服务', '邮件',
-  '香港节点', '台湾节点', '日本节点', '新加坡节点', '韩国节点', '美国节点',
-  '其他地区', '机场家宽', '广告过滤', '全局直连', '漏网之鱼'
+  '地区选择', '机场家宽', '广告过滤', '全局直连', '漏网之鱼',
+  '香港节点', '台湾节点', '日本节点', '新加坡节点', '美国节点', '其他地区'
 ];
 var DYNAMIC_GROUP_NAMES = ['优先自建', '家宽', '家宽中转'];
 var POOL_GROUP_NAMES = [
   '自动选择', '香港节点', '台湾节点', '日本节点',
-  '新加坡节点', '韩国节点', '美国节点', '其他地区'
+  '新加坡节点', '美国节点', '其他地区'
 ];
 var PROVIDER_ISOLATED_GROUP_NAMES = POOL_GROUP_NAMES.concat(['机场家宽']);
 var SERVICE_GROUP_NAMES = [
