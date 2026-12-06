@@ -60,12 +60,25 @@
 > - **备用 GitHub Raw 地址**（发布页「更多选项」也可一键切换）：`https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main/dist/<文件名>`。
 > - **本地添加个人例外规则**：在 Clash.app 的 **「配置 → 自定义规则」** 本地添加即可，规则方案自动更新时不会被覆盖。
 
+### 可选扩展模块与独立规则集使用说明
+
+- **AI 与流媒体解锁检测面板（`dist/modules/unlock-check.sgmodule`）**：
+  - **支持端与安全性**：iPhone 与 Mac 的 Clash.app 均可用（兼容 Shadowrocket）；**无需开启 HTTPS 解密、无需装证书、不含规则改写、零后台常驻**（不会触发模块 `rules-before` 规则重排，也不会影响 Antigravity / Google 分流）。
+  - **使用入口**：在 Clash.app 进入「配置 → 模块 → 模块链接」导入并启用，然后点进该模块详情 → **Panels（面板）** 区块 → 点击右侧 **刷新 / Refresh** 手动触发检测（`AI 解锁检测` 含出口 IP、ChatGPT、Claude、Gemini；`流媒体与出口检测` 含出口 IP/ISP、Netflix、YouTube、Disney+）。
+  - **Hako 客户端机制边界**：① App 端脚本发出的探测请求走**当前生效的规则分流出口**（`AI 解锁检测` 实际测的是 `AI` 策略组当前所选节点，`流媒体与出口检测` 实际测的是 `YouTube` / `节点选择` 当前所选节点，切换节点后再点刷新即可测新出口）；② 「代理页长按单节点触发脚本」的快捷菜单在 Clash.app 当前仅对 iOS 开放，Mac 端统一在模块详情页 Panels 刷新。
+- **iPhone 高频 App 去开屏与信息流广告（`dist/modules/ios-app-adblock.sgmodule`）**：
+  - **支持端与边界**：声明 `#!system=ios`，**仅限 iPhone 开启**；采用纯声明式 `[URL Rewrite]` / `[Body Rewrite]` / `[Map Local]` 覆盖 B站、知乎、小红书、微信公众号、高德地图、美团、大众点评、百度网盘、网易云音乐共 9 款 App，零外部 JS 脚本、不含 `[Rule]`；`[MITM]` 仅白名单匹配上述 9 款 App 的 19 个广告/信息流子域（不含任何银行、Apple、iCloud、Google 或 AI 域名）。
+  - **启用步骤**：① iPhone Clash.app「配置 → 模块」导入并开启该模块；② 打开 **HTTPS 解密**，生成并安装证书描述文件；③ 到 iOS「设置 → 通用 → 关于本机 → 证书信任设置」开启针对根证书的完全信任；④ 仅在手机侧使用，Mac 端无需开启。
+- **反 PCDN 与软件遥测拦截（`dist/modules/anti-pcdn.sgmodule` / `dist/rulesets/car-pcdn-telemetry.yaml`）**：
+  - 两者均 **无需开启 HTTPS 解密**。若在桌面端遇到开启含 `[Rule]` 的模块经 Hako `rules-before` 影响代理分流，可在 Mac 端保持关闭 `anti-pcdn.sgmodule`，改用独立规则集 `car-pcdn-telemetry.yaml`（58 条 PCDN + 常见软件专用遥测域名）并在「自定义规则」置顶配置 `RULE-SET,car-pcdn-telemetry,REJECT-DROP` 实现静默丢包。
+
 ### 自动更新周期
 
 - **GitHub 仓库与发布页构建**：每次 `push` 到 `main` 会立即触发构建与校验；即使没有提交，每天**北京时间 18:30（UTC 10:30）**也会自动重建一次并同步 GitHub Pages。
 - **36 个 Clash 规则集（27 上游 + 9 自托管）**：全部配置 `interval: 86400`（每 **24 小时**），客户端运行期间会自动静默拉取最新域名/IP 规则，无需手动点更新。
 - **节点测速与 Tab 2 订阅**：健康检查默认 `interval: 300`（**5 分钟**、`lazy: true`），网页 Tab 2 导出的 `proxy-providers` 设为 `interval: 3600`（**1 小时**）。
 - **规则方案 / 覆写脚本 / Shadowrocket `.conf` 本体**：配置文件自身何时重新下载由客户端决定（Hako / Verge / Party / 小火箭均可在对应配置页开启自动更新）；仅当你修改了策略组结构或覆写脚本代码时，在客户端点一次更新即可立即同步。
+- **可选 `.sgmodule` 模块与 `dist/scripts/*.js`**：随仓库构建一并更新并托管于 GitHub Pages，客户端可在对应模块详情页更新同步；其中 `unlock-check.sgmodule` 未配置 `cron` 或 `update-interval`，仅在手动点击面板刷新时运行。
 
 ---
 
@@ -185,3 +198,4 @@ python3 scripts/check_config.py <你的合并配置文件.yaml>
 - [blackmatrix7 / ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) — Shadowrocket 学术、AI 与各专项古典规则集
 - [SukkaW / Surge](https://github.com/SukkaW/Surge)、[powerfullz / override-rules](https://github.com/powerfullz/override-rules) 与 [n0de-sudo / Perfect-Rules](https://github.com/n0de-sudo/Perfect-Rules) — 纯域名优先防泄露架构、AI 域名整理与地区排除思路参考
 - [LOWERTOP / Shadowrocket](https://github.com/LOWERTOP/Shadowrocket) — 代理侧 QUIC 与国内金融直连防误杀思路参考
+- [fmz200 / wool_scripts](https://github.com/fmz200/wool_scripts) — 纯声明式 iOS 去广告重写规则参考

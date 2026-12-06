@@ -444,10 +444,11 @@ jobs:
               raise SystemExit("Missing dist/modules/unlock-check.sgmodule")
           unlock_text = unlock_mod_path.read_text(encoding="utf-8")
           assert unlock_text.startswith("#!name=") and "#!system=" not in unlock_text
+          unlock_lines = [ln.strip() for ln in unlock_text.splitlines() if ln.strip() and not ln.strip().startswith("#")]
           for req_sec in ("[Panel]", "[Script]"):
-              assert req_sec in unlock_text, f"unlock-check missing {req_sec}"
+              assert req_sec in unlock_lines, f"unlock-check missing {req_sec}"
           for ban_sec in ("[Rule]", "[MITM]", "[URL Rewrite]", "[Body Rewrite]", "[Map Local]"):
-              assert ban_sec not in unlock_text, f"unlock-check must not contain {ban_sec}"
+              assert ban_sec not in unlock_lines, f"unlock-check must not contain {ban_sec}"
           for js_name in ("ai-unlock-check.js", "media-unlock-check.js"):
               js_path = Path("dist/scripts") / js_name
               assert js_path.exists(), f"Missing {js_path}"
