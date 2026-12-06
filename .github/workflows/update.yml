@@ -367,6 +367,31 @@ jobs:
           assert sr_filters["机场家宽"].search("宝可梦 | 🇭🇰【亚洲】香港家宽 01 | 专线【3x】"), "机场家宽 must match 香港家宽"
           assert not sr_filters["自动选择"].search("宝可梦 | 🇭🇰【亚洲】香港家宽 01 | 专线【3x】"), "自动选择 must exclude 家宽"
           assert not sr_filters["香港节点"].search("宝可梦 | 🇭🇰【亚洲】香港家宽 01 | 专线【3x】"), "香港节点 must exclude 家宽"
+
+          mod_path = Path("dist/modules/anti-pcdn.sgmodule")
+          if not mod_path.exists():
+              raise SystemExit("Missing dist/modules/anti-pcdn.sgmodule")
+          mod_text = mod_path.read_text(encoding="utf-8")
+          assert mod_text.startswith("#!name="), "module header missing #!name="
+          assert "[Rule]" in mod_text and "[MITM]" not in mod_text and "gjfzpt.cn" not in mod_text
+          mod_rules = [
+              ln.strip() for ln in mod_text.split("[Rule]", 1)[1].splitlines()
+              if ln.strip() and not ln.strip().startswith("#")
+          ]
+          assert len(mod_rules) >= 25 and all(ln.endswith(",REJECT") for ln in mod_rules), "invalid anti-pcdn module rules"
+          mod_test_cfg = {
+              "mode": "rule",
+              "proxies": [{"name": "HK-01", "type": "ss", "server": "198.51.100.1", "port": 443, "cipher": "aes-128-gcm", "password": "test"}],
+              "proxy-groups": [{"name": "PROXY", "type": "select", "proxies": ["HK-01"]}],
+              "rules": mod_rules + ["MATCH,PROXY"],
+          }
+          r_mod = subprocess.run(
+              [mihomo, "-t", "-d", workdir, "-f", "/dev/stdin"],
+              input=yaml.safe_dump(mod_test_cfg, allow_unicode=True, sort_keys=False),
+              text=True,
+          )
+          if r_mod.returncode != 0:
+              raise SystemExit("mihomo -t failed for dist/modules/anti-pcdn.sgmodule rules")
           PY
 
       - name: Commit and push dist if changed

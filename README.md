@@ -51,6 +51,7 @@
 | **Clash Verge Rev / Mihomo Party** | 通用覆写脚本：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/clash-override.js` | **Verge Rev** 在「订阅」右键编辑/全局扩展脚本（JavaScript）填入；**Mihomo Party** 在「覆写 → 远程覆写」填入并启用。完整注入 23 组与 45 条规则，保留原订阅节点与 TUN，单机场绝不误建 `优先自建`。 |
 | **Shadowrocket（iOS 小火箭）** | 远程配置：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket-academic.conf`<br>一键拉起：`shadowrocket://config/add/https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket-academic.conf` | 先在首页导入机场/自建节点，再通过发布页「导入到 Shadowrocket」或在「配置 → + → 从 URL 下载」添加并启用；复刻 23 组科研/AI 策略、「免费」节点参与测速、手动 `机场家宽`、公共 DoH 与代理侧 QUIC 阻断（`[MITM]` 默认关闭）。 |
 | **FlClash / CMFA (Android)** | 网页 **「本地合并节点」（Tab 2）** | 不支持远程 JS 覆写，直接在发布页 Tab 2 输入订阅（及可选自建/家宽 YAML）在本地浏览器合成完整 `clash-custom.yaml` 导入。 |
+| **可选通用模块 · 反 PCDN 拦截** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/anti-pcdn.sgmodule` | Clash.app (Hako)「配置 → 模块 → 模块链接」或 Shadowrocket「模块」粘贴导入并开启即可，拦网心云/派欧云/视频站 PCDN 上传节点；**纯域名/通配规则，无需开启 HTTPS 解密或装证书**，可随 GitHub 自动同步。 |
 
 > [!NOTE]
 > - **备用 GitHub Raw 地址**（发布页「更多选项」也可一键切换）：`https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main/dist/<文件名>`。

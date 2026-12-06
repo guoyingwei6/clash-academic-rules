@@ -1,0 +1,40 @@
+# 反 PCDN / P2P 上传节点拦截（仅拦截明确专用于 PCDN/P2P 的调度与边缘域名，不误伤正常网页/播放）
+# 由 scripts/build.py 编译为全端通用可选模块 dist/modules/anti-pcdn.sgmodule（无需开启 HTTPS 解密）
+
+# --- 专职 PCDN / 边缘计算服务商（网心云 / 星域 / 派欧云 PPIO / 江西节点等）---
+DOMAIN-SUFFIX,xycdn.com
+DOMAIN-SUFFIX,onethingpcs.com
+DOMAIN-SUFFIX,kuiniuca.com
+DOMAIN-SUFFIX,szbdyd.com
+DOMAIN-SUFFIX,pkoplink.com
+DOMAIN-SUFFIX,saxysec.com
+DOMAIN-SUFFIX,uhabo.com
+
+# --- 视频 / 音频 / 直播平台 PCDN 与 P2P 专用子域 ---
+DOMAIN-SUFFIX,mcdn.bilivideo.cn
+DOMAIN-SUFFIX,mcdn.bilivideo.com
+DOMAIN-WILDCARD,*pcdn*.biliapi.net
+DOMAIN-SUFFIX,pcdn.xmcdn.com
+DOMAIN-SUFFIX,tpa-hcdn.iqiyi.com
+DOMAIN-WILDCARD,*pcdn*.youku.com
+DOMAIN,pcdn.yximgs.com
+DOMAIN,p2p.huya.com
+DOMAIN,stun.hitv.com
+DOMAIN-WILDCARD,*p2p*.qq.com
+DOMAIN,p2pupdate.gamedl.qq.com
+DOMAIN,p2pupgrade.gamedl.qq.com
+
+# --- 斗鱼 P2P / STUN 专用子域 ---
+DOMAIN-SUFFIX,stun.douyucdn.cn
+DOMAIN-SUFFIX,stun1.douyucdn.cn
+DOMAIN-SUFFIX,dyp2p-ali.douyucdn.cn
+DOMAIN-SUFFIX,dyp2p-hw.douyucdn.cn
+DOMAIN-SUFFIX,p2p-ali.douyucdn.cn
+DOMAIN-SUFFIX,p2pchunk-hw.douyucdn.cn
+DOMAIN-SUFFIX,p2pchunk-table.douyucdn.cn
+DOMAIN-SUFFIX,p2pchunk-ws.douyucdn.cn
+DOMAIN-SUFFIX,p2perrorlog.douyucdn.cn
+DOMAIN-SUFFIX,p2plive-ali.douyucdn.cn
+DOMAIN-SUFFIX,p2plive-ws.douyucdn.cn
+DOMAIN-SUFFIX,p2plog.douyucdn.cn
+DOMAIN-SUFFIX,p2pvod-ws.douyucdn.cn

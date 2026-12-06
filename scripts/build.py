@@ -29,6 +29,9 @@ CLASH_OVERRIDE_PATH = ROOT / CLASH_OVERRIDE_REL
 SR_CONF_REL = "dist/shadowrocket-academic.conf"
 SR_CONF_PATH = ROOT / SR_CONF_REL
 SR_RULESETS_DIR = DIST_DIR / "shadowrocket" / "rulesets"
+MODULES_DIR = DIST_DIR / "modules"
+ANTI_PCDN_MODULE_REL = "dist/modules/anti-pcdn.sgmodule"
+ANTI_PCDN_MODULE_PATH = ROOT / ANTI_PCDN_MODULE_REL
 BUNDLE_PATH = DIST_DIR / "rules-bundle.json"
 PAGES_RULESET_BASE = "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets"
 PAGES_SR_RULESET_BASE = "https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket/rulesets"
@@ -1584,6 +1587,48 @@ def validate_shadowrocket_conf(conf_text: str, sr_ruleset_names: set[str]) -> No
     scan_output_safety(SR_CONF_REL, conf_text)
 
 
+def compile_anti_pcdn_module(date_str: str) -> tuple[str, int]:
+    """Compile custom/rules/pcdn-reject.txt into a cross-client zero-MITM .sgmodule file."""
+    rel_file = "pcdn-reject.txt"
+    src_path = resolve_rules_subpath(rel_file)
+    parsed: list[tuple[str, str, str | None]] = []
+    overlap_items: list[tuple[str, str, str]] = []
+
+    for line_no, raw_line in enumerate(src_path.read_text(encoding="utf-8-sig").splitlines(), 1):
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        rtype, pattern, opt = parse_ruleset_entry(line, f"{rel_file}:{line_no}")
+        if rtype == "PROCESS-NAME":
+            raise SystemExit(f"[build] {rel_file}:{line_no} 模块不允许使用桌面 PROCESS-NAME: {line!r}")
+        parsed.append((rtype, pattern, opt))
+        overlap_items.append((rtype, pattern, f"{rel_file}:{line_no}"))
+
+    if not parsed:
+        raise SystemExit(f"[build] 模块源文件为空: {rel_file}")
+
+    check_entries_no_overlap(overlap_items, check_cross_target=False)
+
+    rule_lines = [
+        f"{rtype},{pattern},REJECT,{opt}" if opt else f"{rtype},{pattern},REJECT"
+        for rtype, pattern, opt in parsed
+    ]
+    header_lines = [
+        "#!name=反 PCDN 拦截 (Anti-PCDN)",
+        "#!desc=拦截国内视频站、直播与网盘客户端后台 PCDN/P2P 上传节点（纯域名/通配规则，无需开启 HTTPS 解密，不误伤正常播放）",
+        "#!author=guoyingwei6",
+        "#!homepage=https://github.com/guoyingwei6/clash-academic-rules",
+        f"#!date={date_str}",
+        "",
+        "[Rule]",
+    ]
+    rendered = "\n".join(header_lines + rule_lines) + "\n"
+    if "[MITM]" in rendered:
+        raise SystemExit("[build] anti-pcdn.sgmodule 不得包含 [MITM] 段")
+    scan_output_safety(ANTI_PCDN_MODULE_REL, rendered)
+    return rendered, len(parsed)
+
+
 def build_all() -> None:
     """Compile dist/clash-academic-rules.yaml, dist/rulesets/*.yaml, dist/hako-override.js, and dist/rules-bundle.json."""
     date_str = beijing_today()
@@ -1651,6 +1696,10 @@ def build_all() -> None:
     validate_shadowrocket_conf(sr_conf, set(sr_rulesets.keys()))
     atomic_write(SR_CONF_PATH, sr_conf)
 
+    anti_pcdn_module, anti_pcdn_count = compile_anti_pcdn_module(date_str)
+    MODULES_DIR.mkdir(parents=True, exist_ok=True)
+    atomic_write(ANTI_PCDN_MODULE_PATH, anti_pcdn_module)
+
     constants = groups_cfg.get("constants") or {}
     bundle = {
         "generatedAt": date_str,
@@ -1684,6 +1733,7 @@ def build_all() -> None:
     print(
         f"[build] shadowrocket: {SR_CONF_REL} + {len(sr_rulesets)} rulesets -> {SR_RULESETS_DIR.relative_to(ROOT)}/"
     )
+    print(f"[build] module: {ANTI_PCDN_MODULE_REL} (rules={anti_pcdn_count})")
     print(f"[build] bundle: {BUNDLE_PATH.relative_to(ROOT)} (generatedAt={date_str})")
 
 

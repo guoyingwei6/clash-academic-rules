@@ -1039,12 +1039,19 @@
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="clash-override-url-text">复制</button>
               </div>
-              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+              <div class="url-item">
                 <div class="url-item-meta">
                   <span class="url-label">Shadowrocket (小火箭) · 远程配置（23 组科研/AI 策略 + 公共 DoH + 代理 QUIC 阻断）</span>
                   <span class="url-value" id="sr-conf-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="sr-conf-url-text">复制</button>
+              </div>
+              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+                <div class="url-item-meta">
+                  <span class="url-label">可选模块 · 反 PCDN 拦截 (.sgmodule，Clash.app / 小火箭通用，无需开启 HTTPS 解密)</span>
+                  <span class="url-value" id="anti-pcdn-module-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="anti-pcdn-module-url-text">复制</button>
               </div>
             </div>
 
@@ -1167,6 +1174,7 @@
       var HAKO_OVERRIDE_FILE = 'dist/hako-override.js';
       var CLASH_OVERRIDE_FILE = 'dist/clash-override.js';
       var SR_CONF_FILE = 'dist/shadowrocket-academic.conf';
+      var ANTI_PCDN_MODULE_FILE = 'dist/modules/anti-pcdn.sgmodule';
       var DYNAMIC_ICONS = {
         '优先自建': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/guard.svg',
         '家宽': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/openwrt.svg',
@@ -1219,6 +1227,7 @@
         hakoOverrideUrlText: document.getElementById('hako-override-url-text'),
         clashOverrideUrlText: document.getElementById('clash-override-url-text'),
         srConfUrlText: document.getElementById('sr-conf-url-text'),
+        antiPcdnModuleUrlText: document.getElementById('anti-pcdn-module-url-text'),
         clashDeeplink: document.getElementById('clash-deeplink'),
         hakoDeeplink: document.getElementById('hako-deeplink'),
         srDeeplink: document.getElementById('sr-deeplink'),
@@ -1336,6 +1345,7 @@
         var hakoOverrideUrl = base + '/' + HAKO_OVERRIDE_FILE;
         var clashOverrideUrl = base + '/' + CLASH_OVERRIDE_FILE;
         var srConfUrl = base + '/' + SR_CONF_FILE;
+        var antiPcdnModuleUrl = base + '/' + ANTI_PCDN_MODULE_FILE;
         var primaryUrl = getCurrentTargetUrl();
         var encodedRule = encodeURIComponent(ruleUrl);
         var srSchemeUrl = 'shadowrocket://config/add/' + srConfUrl;
@@ -1346,6 +1356,7 @@
         els.hakoOverrideUrlText.textContent = hakoOverrideUrl;
         els.clashOverrideUrlText.textContent = clashOverrideUrl;
         els.srConfUrlText.textContent = srConfUrl;
+        els.antiPcdnModuleUrlText.textContent = antiPcdnModuleUrl;
         els.clashDeeplink.href = 'clash://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';
         els.hakoDeeplink.href = 'hako://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';
         els.srDeeplink.href = srSchemeUrl;

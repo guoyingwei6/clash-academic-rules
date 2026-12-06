@@ -12,6 +12,7 @@
   - `dist/clash-override.js` — Clash Verge Rev / Mihomo Party 通用 JS 覆写脚本（完整注入 23 组与 45 条规则，自动识别单机场 vs `proxy-providers` + 静态自建/家宽结构）
   - `dist/shadowrocket-academic.conf` — iOS Shadowrocket（小火箭）远程配置（从 `custom/` 同源编译 23 组策略、`[Rule]`、`[Host]`、`[URL Rewrite]` 与公共 DoH）
   - `dist/shadowrocket/rulesets/car-*.list` — 6 个 Shadowrocket 古典规则集产物（自动剔除 `PROCESS-NAME`）
+  - `dist/modules/anti-pcdn.sgmodule` — 全端通用可选反 PCDN 拦截模块（Clash.app Hako / Shadowrocket / Surge / Loon 兼容，纯 `[Rule]` 免 HTTPS 解密）
   - `dist/rules-bundle.json` — 供 `index.html` 纯前端本地合成器读取的静态产物清单（含 `yaml`、`stats`、`groups` 与 `constants`）
 - `examples/` — 脱敏后的本地节点与个人扩展覆写示例（含 `REPLACE_WITH_YOUR_` 占位符）
 - `agent/` — AI Agent 一键引导配置 Prompt（`install.prompt.md`）与技能说明（`SKILL.md`）
@@ -38,6 +39,7 @@
 | `rules/direct-extra.txt` | 3 条 Apple 下载分发增量加速域名（已剔除被 `cn-domain` 覆盖项） |
 | `rules/process-direct.txt` | 4 条国内常用桌面客户端进程直连规则（`WeChat` / `OneDrive`） |
 | `rules/proxy-extra.txt` | 5 条出口 IP / DNS 泄露检测增量域名（已剔除与 MetaCubeX 重合项） |
+| `rules/pcdn-reject.txt` | 32 条反 PCDN / P2P 上传节点域名与通配规则（独立编译为 `dist/modules/anti-pcdn.sgmodule`） |
 | `rules/rule-order.txt` | 全局规则拼装顺序模板（通过 `@ruleset` 指令编译为 36 个 `RULE-SET` + 9 条内联规则共 45 条） |
 
 ## 重要注意事项
