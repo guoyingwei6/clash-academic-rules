@@ -392,6 +392,52 @@ jobs:
           )
           if r_mod.returncode != 0:
               raise SystemExit("mihomo -t failed for dist/modules/anti-pcdn.sgmodule rules")
+
+          tel_yaml_path = Path("dist/rulesets/car-pcdn-telemetry.yaml")
+          tel_list_path = Path("dist/shadowrocket/rulesets/car-pcdn-telemetry.list")
+          if not tel_yaml_path.exists() or not tel_list_path.exists():
+              raise SystemExit("Missing car-pcdn-telemetry ruleset artifacts")
+          tel_payload = (yaml.safe_load(tel_yaml_path.read_text(encoding="utf-8")) or {}).get("payload") or []
+          tel_list_lines = [
+              ln.strip() for ln in tel_list_path.read_text(encoding="utf-8").splitlines()
+              if ln.strip() and not ln.strip().startswith("#")
+          ]
+          assert len(tel_payload) >= 50 and tel_payload == tel_list_lines, "car-pcdn-telemetry yaml/list mismatch"
+          assert len(tel_payload) == len(set(tel_payload)), "duplicate entries in car-pcdn-telemetry"
+          tel_test_cfg = {
+              "mode": "rule",
+              "proxies": [{"name": "HK-01", "type": "ss", "server": "198.51.100.1", "port": 443, "cipher": "aes-128-gcm", "password": "test"}],
+              "proxy-groups": [{"name": "PROXY", "type": "select", "proxies": ["HK-01"]}],
+              "rule-providers": {
+                  "car-pcdn-telemetry": {
+                      "type": "file",
+                      "format": "yaml",
+                      "behavior": "classical",
+                      "path": "./ruleset/car/car-pcdn-telemetry.yaml",
+                  }
+              },
+              "rules": ["RULE-SET,car-pcdn-telemetry,REJECT-DROP", "MATCH,PROXY"],
+          }
+          r_tel = subprocess.run(
+              [mihomo, "-t", "-d", workdir, "-f", "/dev/stdin"],
+              input=yaml.safe_dump(tel_test_cfg, allow_unicode=True, sort_keys=False),
+              text=True,
+          )
+          if r_tel.returncode != 0:
+              raise SystemExit("mihomo -t failed for car-pcdn-telemetry REJECT-DROP test")
+
+          ios_mod_path = Path("dist/modules/ios-app-adblock.sgmodule")
+          if not ios_mod_path.exists():
+              raise SystemExit("Missing dist/modules/ios-app-adblock.sgmodule")
+          ios_mod_text = ios_mod_path.read_text(encoding="utf-8")
+          assert ios_mod_text.startswith("#!name=") and "#!system=ios" in ios_mod_text
+          for req_sec in ("[URL Rewrite]", "[Body Rewrite]", "[Map Local]", "[MITM]"):
+              assert req_sec in ios_mod_text, f"ios-app-adblock missing {req_sec}"
+          for ban_sec in ("[Rule]", "[Script]"):
+              assert ban_sec not in ios_mod_text, f"ios-app-adblock must not contain {ban_sec}"
+          mitm_line = next(ln for ln in ios_mod_text.splitlines() if ln.strip().startswith("hostname"))
+          for sensitive in ("google", "apple", "icloud", "abchina", "icbc", "ccb", "cmbchina", "psbc", "openai", "anthropic"):
+              assert sensitive not in mitm_line.lower(), f"sensitive domain {sensitive} in ios-app-adblock MITM"
           PY
 
       - name: Commit and push dist if changed

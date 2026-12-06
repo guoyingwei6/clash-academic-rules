@@ -1,0 +1,36 @@
+# 常见客户端软件遥测 / 埋点上报域名拦截（高确定性专用遥测域，不影响登录、同步、推送与正常使用）
+# 与 pcdn-reject.txt 合并编译为可选独立规则集 dist/rulesets/car-pcdn-telemetry.yaml（推荐搭配 REJECT-DROP）
+
+# --- Adobe 遥测 ---
+DOMAIN,cc-api-data.adobe.io
+DOMAIN,sstats.adobe.com
+DOMAIN,geo2.adobe.com
+
+# --- JetBrains 遥测 ---
+DOMAIN,data.services.jetbrains.com
+DOMAIN,analytics.services.jetbrains.com
+
+# --- Microsoft 诊断遥测（不影响 Office / OneDrive / GitHub / VS Code）---
+DOMAIN,vortex.data.microsoft.com
+DOMAIN,settings-win.data.microsoft.com
+DOMAIN,watson.telemetry.microsoft.com
+DOMAIN,oca.telemetry.microsoft.com
+DOMAIN,sqm.telemetry.microsoft.com
+DOMAIN,telecommand.telemetry.microsoft.com
+
+# --- 国内常见 App 专用日志 / 埋点子域（不封整域以免误伤推送与云控）---
+DOMAIN,alog.umeng.com
+DOMAIN,ulogs.umeng.com
+DOMAIN,errlog.umeng.com
+DOMAIN,plbslog.umeng.com
+DOMAIN,data.bilibili.com
+DOMAIN,log-gw.bilibili.com
+DOMAIN,beacon.gtimg.com
+DOMAIN,oth.eve.mdt.qq.com
+DOMAIN,oth.str.mdt.qq.com
+DOMAIN,h.trace.qq.com
+DOMAIN,log.snssdk.com
+DOMAIN,mon.snssdk.com
+DOMAIN,log-lq.snssdk.com
+DOMAIN,adashx.m.taobao.com
+DOMAIN,h-adashx.ut.taobao.com

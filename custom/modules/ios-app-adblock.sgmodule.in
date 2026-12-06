@@ -1,0 +1,60 @@
+#!name=iOS 高频 App 去开屏与信息流广告（轻量零脚本）
+#!desc=针对 iPhone 上 B站、知乎、小红书、微信公众号、高德、美团、大众点评、百度网盘、网易云音乐的开屏与信息流广告（纯声明式重写，零外部 JS 脚本，需在 iPhone 上开启 HTTPS 解密并信任证书）
+#!author=guoyingwei6
+#!homepage=https://github.com/guoyingwei6/clash-academic-rules
+#!system=ios
+#!date={date}
+
+[URL Rewrite]
+# 知乎：商业横幅 / 推广卡片 / 品牌广告
+^https:\/\/www\.zhihu\.com\/commercial_api\/banners_v3\/mobile_banner - reject
+^https:\/\/www\.zhihu\.com\/api\/v4\/mcn\/v2\/linkcards\? - reject
+^https:\/\/zhstatic\.zhihu\.com\/brand-ad - reject
+# 高德地图：开屏广告与增值推广
+^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt - reject
+^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ - reject
+# 大众点评：开屏配置与首页运营模块广告
+^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/(?:indexopsmodules|loadsplashconfig) - reject
+# 百度网盘：开屏与广告位接口
+^https?:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/adx - reject
+^https?:\/\/pan\.baidu\.com\/rest\/2\.0\/pcs\/ad - reject
+^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao - reject
+^https?:\/\/update\.pan\.baidu\.com\/statistics - reject
+
+[Body Rewrite]
+# B站：开屏广告清零（保留正常启动）
+http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/(list|show|event\/list2)\? '.data |= with_entries(if .key | IN("show", "event_list") then .value = [] else . end)'
+# B站：首页推荐流过滤横幅与推广卡片
+http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\? 'if .data.items then .data.items |= map(select((.banner_item == null) and (.ad_info == null) and (.card_goto == "av") and (.card_type | IN("small_cover_v2", "large_cover_single_v9", "large_cover_v1")))) else . end'
+# B站：竖屏 Story 流过滤视频/直播/图文推广
+http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\/story\? 'if .data.items then .data.items |= map(select((.ad_info == null) and (.card_goto | IN("vertical_ad_av", "vertical_ad_live", "vertical_ad_picture") | not)) | del(.story_cart_icon, .free_flow_toast, .image_infos, .course_info, .game_info)) else . end'
+# 知乎：搜索栏商业推荐词清空
+http-response ^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v2\? "recommend_queries":\{.+\} "recommend_queries":{}
+# 微信公众号：文章底部与文中广告
+http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad advertisement removed
+
+[Map Local]
+# B站：热搜广场 / 顶部活动 / VIP 广告素材 / 直播带货弹窗
+^https:\/\/ap[ip]\.bilibili\.com\/x\/(resource\/(top\/activity|patch\/tab(\/v2)?)|v2\/search\/square|vip\/ads\/materials)\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 知乎：开屏 / 信息流商业横幅 / 回答底栏广告 / 浮窗弹窗
+^https:\/\/api\.zhihu\.com\/commercial_api\/(?:answer\/\d+\/bottom-v2|article\/\d+\/bottom-v2|banners_v3\/app_topstory_banner|launch_v2|real_time_launch_v2) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/api\.zhihu\.com\/ad-style-service\/request data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/api\.zhihu\.com\/distribute\/rhea\/qa_ad_card\/h5\/recommendation\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/api\.zhihu\.com\/(?:bazaar\/float_window|market\/popovers_v2) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 小红书：营销盲盒弹窗 / 广告资源 / 引导横幅
+^https:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/marketing\/box\/trigger\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/guide\/user_banner data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/sns\/(v\d+\/ads\/resource|v\d+\/hey\/\w+\/hey_gallery) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 高德地图：启动初始化广告与广告动图
+^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/optimus-ads\.amap\.com\/uploadimg\/[a-zA-Z0-9]+\.gif data-type=tiny-gif status-code=200
+# 美团：开屏接口与品牌广告图
+^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(loadInfo|openscreen|startpicture)\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg data-type=tiny-gif status-code=200
+# 网易云音乐：开屏与推广图位
+^https?:\/\/p[^4](c)?\.music\.126\.net\/\w+==\/10995\d{13}\.jpg$ data-type=tiny-gif status-code=200
+
+[MITM]
+hostname = %APPEND% app.bilibili.com, api.bilibili.com, api.live.bilibili.com, api.zhihu.com, www.zhihu.com, zhstatic.zhihu.com, edith.xiaohongshu.com, www.xiaohongshu.com, mp.weixin.qq.com, amap-aos-info-nogw.amap.com, m5.amap.com, optimus-ads.amap.com, wmapi.meituan.com, img.meituan.net, mapi.dianping.com, pan.baidu.com, issuecdn.baidupcs.com, update.pan.baidu.com, *.music.126.net

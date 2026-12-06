@@ -395,8 +395,8 @@
   "stats": {
     "groups": 23,
     "providers": 36,
-    "rulesets": 9,
+    "rulesets": 10,
     "rules": 45,
-    "sr_rulesets": 6
+    "sr_rulesets": 7
   }
 }

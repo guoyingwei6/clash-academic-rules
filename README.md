@@ -52,6 +52,8 @@
 | **Shadowrocket（iOS 小火箭）** | 远程配置：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket-academic.conf`<br>一键拉起：`shadowrocket://config/add/https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket-academic.conf` | 先在首页导入机场/自建节点，再通过发布页「导入到 Shadowrocket」或在「配置 → + → 从 URL 下载」添加并启用；复刻 23 组科研/AI 策略、「免费」节点参与测速、手动 `机场家宽`、公共 DoH 与代理侧 QUIC 阻断（`[MITM]` 默认关闭）。 |
 | **FlClash / CMFA (Android)** | 网页 **「本地合并节点」（Tab 2）** | 不支持远程 JS 覆写，直接在发布页 Tab 2 输入订阅（及可选自建/家宽 YAML）在本地浏览器合成完整 `clash-custom.yaml` 导入。 |
 | **可选通用模块 · 反 PCDN 拦截** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/anti-pcdn.sgmodule` | Clash.app (Hako)「配置 → 模块 → 模块链接」或 Shadowrocket「模块」粘贴导入并开启即可，拦网心云/派欧云/视频站 PCDN 上传节点；**纯域名/通配规则，无需开启 HTTPS 解密或装证书**，可随 GitHub 自动同步。 |
+| **可选规则集 · 反 PCDN + 软件遥测 (`REJECT-DROP`)** | 规则集链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets/car-pcdn-telemetry.yaml`<br>Shadowrocket `.list`：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket/rulesets/car-pcdn-telemetry.list` | Clash.app (Hako)「配置 → 规则集」通过链接导入（格式 `YAML`、行为 `classical`），再在「自定义规则」置顶添加 `RULE-SET,car-pcdn-telemetry,REJECT-DROP`；不走模块引擎，静默丢包拦截 PCDN 与客户端遥测。 |
+| **iPhone 可选模块 · 高频 App 去开屏与信息流广告** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/ios-app-adblock.sgmodule` | 仅针对 iOS（`#!system=ios`），用纯声明式 `[URL Rewrite]` / `[Body Rewrite]` / `[Map Local]` 清理 B站、知乎、小红书、微信公众号、高德、美团、大众点评、百度网盘、网易云音乐广告，零外部 JS 脚本；**需在 iPhone 开启 HTTPS 解密并安装信任模块 CA 证书**（不解密银行、Apple、Google 或 AI 域名）。 |
 
 > [!NOTE]
 > - **备用 GitHub Raw 地址**（发布页「更多选项」也可一键切换）：`https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main/dist/<文件名>`。

@@ -1046,12 +1046,26 @@
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="sr-conf-url-text">复制</button>
               </div>
-              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+              <div class="url-item">
                 <div class="url-item-meta">
                   <span class="url-label">可选模块 · 反 PCDN 拦截 (.sgmodule，Clash.app / 小火箭通用，无需开启 HTTPS 解密)</span>
                   <span class="url-value" id="anti-pcdn-module-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="anti-pcdn-module-url-text">复制</button>
+              </div>
+              <div class="url-item">
+                <div class="url-item-meta">
+                  <span class="url-label">可选规则集 · 反 PCDN + 软件遥测静默拦截 (car-pcdn-telemetry.yaml，Clash.app / Mihomo 通用，配合 REJECT-DROP，无需模块)</span>
+                  <span class="url-value" id="pcdn-telemetry-ruleset-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="pcdn-telemetry-ruleset-url-text">复制</button>
+              </div>
+              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+                <div class="url-item-meta">
+                  <span class="url-label">iPhone 可选模块 · 高频 App 去开屏与信息流广告 (.sgmodule，轻量零脚本，需在 iPhone 开启 HTTPS 解密并信任证书)</span>
+                  <span class="url-value" id="ios-adblock-module-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="ios-adblock-module-url-text">复制</button>
               </div>
             </div>
 
@@ -1175,6 +1189,8 @@
       var CLASH_OVERRIDE_FILE = 'dist/clash-override.js';
       var SR_CONF_FILE = 'dist/shadowrocket-academic.conf';
       var ANTI_PCDN_MODULE_FILE = 'dist/modules/anti-pcdn.sgmodule';
+      var PCDN_TELEMETRY_RULESET_FILE = 'dist/rulesets/car-pcdn-telemetry.yaml';
+      var IOS_ADBLOCK_MODULE_FILE = 'dist/modules/ios-app-adblock.sgmodule';
       var DYNAMIC_ICONS = {
         '优先自建': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/guard.svg',
         '家宽': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/openwrt.svg',
@@ -1228,6 +1244,8 @@
         clashOverrideUrlText: document.getElementById('clash-override-url-text'),
         srConfUrlText: document.getElementById('sr-conf-url-text'),
         antiPcdnModuleUrlText: document.getElementById('anti-pcdn-module-url-text'),
+        pcdnTelemetryRulesetUrlText: document.getElementById('pcdn-telemetry-ruleset-url-text'),
+        iosAdblockModuleUrlText: document.getElementById('ios-adblock-module-url-text'),
         clashDeeplink: document.getElementById('clash-deeplink'),
         hakoDeeplink: document.getElementById('hako-deeplink'),
         srDeeplink: document.getElementById('sr-deeplink'),
@@ -1346,6 +1364,8 @@
         var clashOverrideUrl = base + '/' + CLASH_OVERRIDE_FILE;
         var srConfUrl = base + '/' + SR_CONF_FILE;
         var antiPcdnModuleUrl = base + '/' + ANTI_PCDN_MODULE_FILE;
+        var pcdnTelemetryRulesetUrl = base + '/' + PCDN_TELEMETRY_RULESET_FILE;
+        var iosAdblockModuleUrl = base + '/' + IOS_ADBLOCK_MODULE_FILE;
         var primaryUrl = getCurrentTargetUrl();
         var encodedRule = encodeURIComponent(ruleUrl);
         var srSchemeUrl = 'shadowrocket://config/add/' + srConfUrl;
@@ -1357,6 +1377,8 @@
         els.clashOverrideUrlText.textContent = clashOverrideUrl;
         els.srConfUrlText.textContent = srConfUrl;
         els.antiPcdnModuleUrlText.textContent = antiPcdnModuleUrl;
+        els.pcdnTelemetryRulesetUrlText.textContent = pcdnTelemetryRulesetUrl;
+        els.iosAdblockModuleUrlText.textContent = iosAdblockModuleUrl;
         els.clashDeeplink.href = 'clash://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';
         els.hakoDeeplink.href = 'hako://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';
         els.srDeeplink.href = srSchemeUrl;
