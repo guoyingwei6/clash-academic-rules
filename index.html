@@ -1048,21 +1048,21 @@
               </div>
               <div class="url-item">
                 <div class="url-item-meta">
-                  <span class="url-label">可选模块 · 反 PCDN 与软件遥测静默拦截 (.sgmodule，58 条 REJECT-DROP，免 HTTPS 解密，建议 iPhone 启用)</span>
+                  <span class="url-label">可选通用模块 · Anti-PCDN &amp; Telemetry (.sgmodule，58 条 REJECT-DROP，iPhone / Mac 通用，免 HTTPS 解密)</span>
                   <span class="url-value" id="anti-pcdn-module-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="anti-pcdn-module-url-text">复制</button>
               </div>
               <div class="url-item">
                 <div class="url-item-meta">
-                  <span class="url-label">iPhone 可选模块 · 高频 App 去开屏与信息流广告 (.sgmodule，轻量零脚本，需在 iPhone 开启 HTTPS 解密并信任证书)</span>
+                  <span class="url-label">iPhone 可选模块 · iOS App AdBlock Lite (.sgmodule，轻量零脚本去广告，需在 iPhone 开启 HTTPS 解密并信任证书)</span>
                   <span class="url-value" id="ios-adblock-module-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="ios-adblock-module-url-text">复制</button>
               </div>
               <div class="url-item">
                 <div class="url-item-meta">
-                  <span class="url-label">可选通用模块 · AI 与流媒体解锁检测面板 (.sgmodule，iPhone / Mac 通用，免 HTTPS 解密)</span>
+                  <span class="url-label">可选通用模块 · AI &amp; Media Unlock Check (.sgmodule，iPhone / Mac 通用解锁检测面板，免 HTTPS 解密)</span>
                   <span class="url-value" id="unlock-check-module-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="unlock-check-module-url-text">复制</button>
@@ -1108,7 +1108,7 @@
 
             <p class="plain-note">自动更新：36 个规则集每 24 小时由内核静默拉新，仓库每日 18:30 (UTC+8) 定时重建并同步 Pages；仅在策略组结构或覆写脚本更新时，需在客户端点一次刷新或开启客户端定时更新。</p>
 
-            <p class="plain-note">模块说明：<code>unlock-check.sgmodule</code> 在 iPhone / Mac Clash.app 与 Shadowrocket 均可用，免 HTTPS 解密、零后台常驻（导入后点进模块详情 Panels 刷新，按当前生效路由探测解锁）；<code>ios-app-adblock.sgmodule</code> 仅限 iPhone 使用，需在手机端开启 HTTPS 解密并完成系统根证书信任。</p>
+            <p class="plain-note">模块说明：<code>unlock-check.sgmodule</code>（<code>AI &amp; Media Unlock Check</code>）在 iPhone / Mac Clash.app 与 Shadowrocket 均可用，免 HTTPS 解密、零后台常驻（导入后点进模块详情 Panels 刷新，按当前生效路由探测解锁）；<code>ios-app-adblock.sgmodule</code>（<code>iOS App AdBlock Lite</code>）仅限 iPhone 使用，需在手机端开启 HTTPS 解密并完成系统根证书信任。Mac 桌面端建议关闭 HTTPS 解密、仅启用上述 2 个免解密模块即可；其余需 HTTPS 解密的镜像模块建议仅在 iPhone 开启。</p>
 
             <p class="plain-note">精选镜像说明：镜像模块每天 18:30 自动同步上游且连同配套脚本一起托管在本仓库，上游失效时自动保留最后一份可用备份；涉及 HTTPS 解密的模块请结合说明按需在对应设备开启。</p>
 

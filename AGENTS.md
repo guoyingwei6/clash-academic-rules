@@ -13,9 +13,9 @@
   - `dist/clash-override.js` — Clash Verge Rev / Mihomo Party 通用 JS 覆写脚本（完整注入 23 组与 45 条规则，自动识别单机场 vs `proxy-providers` + 静态自建/家宽结构）
   - `dist/shadowrocket-academic.conf` — iOS Shadowrocket（小火箭）远程配置（从 `custom/` 同源编译 23 组策略、`[Rule]`、`[Host]`、`[URL Rewrite]` 与公共 DoH）
   - `dist/shadowrocket/rulesets/car-*.list` — 6 个 Shadowrocket 古典规则集产物（自动剔除 `PROCESS-NAME`）
-  - `dist/modules/anti-pcdn.sgmodule` — 全端通用可选反 PCDN 与软件遥测拦截模块（Clash.app Hako / Shadowrocket / Surge / Loon 兼容，58 条 `REJECT-DROP` 静默丢包，免 HTTPS 解密）
-  - `dist/modules/ios-app-adblock.sgmodule` — iPhone 端可选高频 App 去开屏与信息流广告模块（`#!system=ios`，纯声明式重写、零外部 JS、19 域名 MITM 白名单）
-  - `dist/modules/unlock-check.sgmodule` — 跨端可选 AI 与流媒体解锁检测面板模块（iPhone / Mac 通用，免 HTTPS 解密、零后台常驻、不含规则改写）
+  - `dist/modules/anti-pcdn.sgmodule` — `Anti-PCDN & Telemetry` 全端通用可选反 PCDN 与软件遥测拦截模块（Clash.app Hako / Shadowrocket / Surge / Loon 兼容，58 条 `REJECT-DROP` 静默丢包，免 HTTPS 解密）
+  - `dist/modules/ios-app-adblock.sgmodule` — `iOS App AdBlock Lite` iPhone 端可选高频 App 去开屏与信息流广告模块（`#!system=ios`，纯声明式重写、零外部 JS、19 域名 MITM 白名单）
+  - `dist/modules/unlock-check.sgmodule` — `AI & Media Unlock Check` 跨端可选 AI 与流媒体解锁检测面板模块（iPhone / Mac 通用，免 HTTPS 解密、零后台常驻、不含规则改写）
   - `dist/scripts/ai-unlock-check.js`、`dist/scripts/media-unlock-check.js` — `unlock-check.sgmodule` 配套自托管探测脚本（`$httpClient` / `$done` 兼容 JavaScriptCore）
   - `dist/modules/vendor/*.sgmodule` 与 `dist/modules/vendor/<slug>/` — 5 个精选上游模块的完全自托管每日镜像及配套 `script-path` 脚本 / `[Map Local]` 资源
   - `dist/rules-bundle.json` — 供 `index.html` 纯前端本地合成器读取的静态产物清单（含 `yaml`、`stats`、`groups` 与 `constants`）

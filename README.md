@@ -51,9 +51,9 @@
 | **Clash Verge Rev / Mihomo Party** | 通用覆写脚本：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/clash-override.js` | **Verge Rev** 在「订阅」右键编辑/全局扩展脚本（JavaScript）填入；**Mihomo Party** 在「覆写 → 远程覆写」填入并启用。完整注入 23 组与 45 条规则，保留原订阅节点与 TUN，单机场绝不误建 `优先自建`。 |
 | **Shadowrocket（iOS 小火箭）** | 远程配置：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket-academic.conf`<br>一键拉起：`shadowrocket://config/add/https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket-academic.conf` | 先在首页导入机场/自建节点，再通过发布页「导入到 Shadowrocket」或在「配置 → + → 从 URL 下载」添加并启用；复刻 23 组科研/AI 策略、「免费」节点参与测速、手动 `机场家宽`、公共 DoH 与代理侧 QUIC 阻断（`[MITM]` 默认关闭）。 |
 | **FlClash / CMFA (Android)** | 网页 **「本地合并节点」（Tab 2）** | 不支持远程 JS 覆写，直接在发布页 Tab 2 输入订阅（及可选自建/家宽 YAML）在本地浏览器合成完整 `clash-custom.yaml` 导入。 |
-| **可选模块 · 反 PCDN 与软件遥测静默拦截 (`REJECT-DROP`)** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/anti-pcdn.sgmodule` | Clash.app (Hako)「配置 → 模块 → 模块链接」或 Shadowrocket「模块」导入并开启即可，合并 58 条 PCDN/P2P 与客户端专用遥测域名（`REJECT-DROP` 静默丢包）；**无需开启 HTTPS 解密或装证书**，建议主要在 iPhone 启用（Mac 如遇 `rules-before` 影响代理分流保持关闭）。 |
-| **iPhone 可选模块 · 高频 App 去开屏与信息流广告** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/ios-app-adblock.sgmodule` | 仅针对 iOS（`#!system=ios`），用纯声明式 `[URL Rewrite]` / `[Body Rewrite]` / `[Map Local]` 清理 B站、知乎、小红书、微信公众号、高德、美团、大众点评、百度网盘、网易云音乐广告，零外部 JS 脚本；**需在 iPhone 开启 HTTPS 解密并安装信任模块 CA 证书**（不解密银行、Apple、Google 或 AI 域名）。 |
-| **可选通用模块 · AI 与流媒体解锁检测面板** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/unlock-check.sgmodule` | iPhone / Mac Clash.app 通用（兼容 Shadowrocket），**免 HTTPS 解密、零后台常驻、不含 `[Rule]`**；在「配置 → 模块 → 详情 → Panels」手动点击刷新，按当前生效路由探测出口 IP 与 ChatGPT、Claude、Gemini、Netflix、YouTube、Disney+ 解锁状态。 |
+| **可选模块 · Anti-PCDN & Telemetry (`REJECT-DROP`)** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/anti-pcdn.sgmodule` | Clash.app (Hako)「配置 → 模块 → 模块链接」或 Shadowrocket「模块」导入并开启即可，合并 58 条 PCDN/P2P 与客户端专用遥测域名（`REJECT-DROP` 静默丢包）；**无需开启 HTTPS 解密或装证书**，iPhone / Mac 均可用（若 Mac 桌面端偶发代理工具异常，优先临时关停含 `[Rule]` 的模块排查）。 |
+| **iPhone 可选模块 · iOS App AdBlock Lite** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/ios-app-adblock.sgmodule` | 仅针对 iOS（`#!system=ios`），用纯声明式 `[URL Rewrite]` / `[Body Rewrite]` / `[Map Local]` 清理 B站、知乎、小红书、微信公众号、高德、美团、大众点评、百度网盘、网易云音乐广告，零外部 JS 脚本；**需在 iPhone 开启 HTTPS 解密并安装信任模块 CA 证书**（不解密银行、Apple、Google 或 AI 域名）。 |
+| **可选通用模块 · AI & Media Unlock Check** | 模块链接：<br>`https://guoyingwei6.github.io/clash-academic-rules/dist/modules/unlock-check.sgmodule` | iPhone / Mac Clash.app 通用（兼容 Shadowrocket），**免 HTTPS 解密、零后台常驻、不含 `[Rule]`**；在「配置 → 模块 → 详情 → Panels」手动点击刷新，按当前生效路由探测出口 IP 与 ChatGPT、Claude、Gemini、Netflix、YouTube、Disney+ 解锁状态。 |
 
 > [!NOTE]
 > - **备用 GitHub Raw 地址**（发布页「更多选项」也可一键切换）：`https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main/dist/<文件名>`。
@@ -61,15 +61,15 @@
 
 ### 可选扩展模块使用说明
 
-- **AI 与流媒体解锁检测面板（`dist/modules/unlock-check.sgmodule`）**：
+- **AI & Media Unlock Check（`dist/modules/unlock-check.sgmodule`）**：
   - **支持端与安全性**：iPhone 与 Mac 的 Clash.app 均可用（兼容 Shadowrocket）；**无需开启 HTTPS 解密、无需装证书、不含规则改写、零后台常驻**（不会触发模块 `rules-before` 规则重排，也不会影响 Antigravity / Google 分流）。
   - **使用入口**：在 Clash.app 进入「配置 → 模块 → 模块链接」导入并启用，然后点进该模块详情 → **Panels（面板）** 区块 → 点击右侧 **刷新 / Refresh** 手动触发检测（`AI 解锁检测` 含出口 IP、ChatGPT、Claude、Gemini；`流媒体与出口检测` 含出口 IP/ISP、Netflix、YouTube、Disney+）。
   - **Hako 客户端机制边界**：① App 端脚本发出的探测请求走**当前生效的规则分流出口**（`AI 解锁检测` 实际测的是 `AI` 策略组当前所选节点，`流媒体与出口检测` 实际测的是 `YouTube` / `节点选择` 当前所选节点，切换节点后再点刷新即可测新出口）；② 「代理页长按单节点触发脚本」的快捷菜单在 Clash.app 当前仅对 iOS 开放，Mac 端统一在模块详情页 Panels 刷新。
-- **iPhone 高频 App 去开屏与信息流广告（`dist/modules/ios-app-adblock.sgmodule`）**：
+- **iOS App AdBlock Lite（`dist/modules/ios-app-adblock.sgmodule`）**：
   - **支持端与边界**：声明 `#!system=ios`，**仅限 iPhone 开启**；采用纯声明式 `[URL Rewrite]` / `[Body Rewrite]` / `[Map Local]` 覆盖 B站、知乎、小红书、微信公众号、高德地图、美团、大众点评、百度网盘、网易云音乐共 9 款 App，零外部 JS 脚本、不含 `[Rule]`；`[MITM]` 仅白名单匹配上述 9 款 App 的 19 个广告/信息流子域（不含任何银行、Apple、iCloud、Google 或 AI 域名）。
   - **启用步骤**：① iPhone Clash.app「配置 → 模块」导入并开启该模块；② 打开 **HTTPS 解密**，生成并安装证书描述文件；③ 到 iOS「设置 → 通用 → 关于本机 → 证书信任设置」开启针对根证书的完全信任；④ 仅在手机侧使用，Mac 端无需开启。
-- **反 PCDN 与软件遥测拦截（`dist/modules/anti-pcdn.sgmodule`）**：
-  - 合并 32 条 PCDN/P2P 域名与 26 条客户端专用遥测域名（共 58 条，均使用 `REJECT-DROP` 静默丢包），**无需开启 HTTPS 解密**。建议主要在 iPhone 启用；Mac 桌面端若遇到开启含 `[Rule]` 的模块经 Hako `rules-before` 影响代理分流，保持模块关闭即可。
+- **Anti-PCDN & Telemetry（`dist/modules/anti-pcdn.sgmodule`）**：
+  - 合并 32 条 PCDN/P2P 域名与 26 条客户端专用遥测域名（共 58 条，均使用 `REJECT-DROP` 静默丢包），**无需开启 HTTPS 解密**，iPhone / Mac 均可用。若 Mac 桌面端偶发代理工具异常，优先临时关停含 `[Rule]` 的模块排查即可。
 
 ### 上游精选模块每日自托管镜像（防删库备份）
 
@@ -77,13 +77,26 @@
 
 | 模块 | 自托管 Pages 链接（可直接导入） | 上游仓库 / 协议 | HTTPS 解密 | 建议启用端与说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| YouTube / YT Music 增强 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/youtube-enhance.sgmodule | [Maasea/sgmodule](https://github.com/Maasea/sgmodule) (Apache-2.0) | 需要 | iPhone / Mac 均可；去广告、后台播放、画中画；可在参数中启用单语中文翻译 |
+| YouTube / YT Music 增强 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/youtube-enhance.sgmodule | [Maasea/sgmodule](https://github.com/Maasea/sgmodule) (Apache-2.0) | 需要 | 建议 iPhone 为主（针对 iOS App 接口；Mac 桌面浏览器推荐直接用 uBlock Origin 等扩展），可在参数中启用单语中文翻译 |
 | Spotify 中英双语歌词 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/dualsubs-spotify.sgmodule | [DualSubs/Spotify](https://github.com/DualSubs/Spotify) (Apache-2.0) | 需要 | iPhone / Mac 均可；含歌词脚本与设置面板映射自托管备份 |
 | 微信外链安全拦截跳过 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/fries-wechat.sgmodule | [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) (GPL-3.0) | 需要 | iPhone 为主；打开第三方外链自动跳过微信拦截提示页 |
-| 国行 Apple 天气恢复 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/iringo-weatherkit.sgmodule | [NSRingo/WeatherKit](https://github.com/NSRingo/WeatherKit) (Apache-2.0) | 需要 | 建议 iPhone 为主（含 `[Rule]`）；恢复空气质量与降水预报等完整数据 |
-| 拦截国内 App HTTPDNS | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/httpdns-block.sgmodule | [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) (GPL-3.0) | 需要 | 仅建议 iPhone 试用（含大量 `[Rule]`，Mac 若影响直连或开发工具请关闭） |
+| 国行 Apple 天气恢复 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/iringo-weatherkit.sgmodule | [NSRingo/WeatherKit](https://github.com/NSRingo/WeatherKit) (Apache-2.0) | 需要 | 建议 iPhone 为主（含 `[Rule]`）；主要改善打开天气 App/小组件的数据展示，不依赖且难稳定触发云端 APNs 后台推送 |
+| 拦截国内 App HTTPDNS | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/httpdns-block.sgmodule | [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) (GPL-3.0) | 需要 | 仅建议 iPhone 试用（含大量 `[Rule]`，Mac 若影响直连或开发工具请关闭）；配合去广告/分流的辅助模块，若单开 `iOS App AdBlock Lite` 已干净可按需开启 |
 
 > 注意：上述 5 个镜像模块均会改写对应站点的 HTTPS 请求并依赖客户端开启 HTTPS 解密与信任根证书。
+
+### 分端启用与模块排序建议（iPhone / Mac）
+
+- **Mac 推荐方案**：保持关闭 **HTTPS 解密**、无需安装证书，仅开启 2 个免解密模块即可（1. `Anti-PCDN & Telemetry`、2. `AI & Media Unlock Check`）；其余需 HTTPS 解密的模块留给 iPhone 使用。
+- **iPhone 推荐排序**：现有 3 个自研模块与 5 个镜像模块之间均无 `[Rule]` 或 `[MITM]` 域名重叠，实际先后顺序不冲突；按「底层规则拦截 → 通用去广告 → 系统增强 → 单 App 脚本增强 → 手动面板」分层排方便日后逐个排查：
+  1. `🍟 Fries: 🚫 Block HTTPDNS`（按需选用）
+  2. `Anti-PCDN & Telemetry`
+  3. `iOS App AdBlock Lite`
+  4. ` iRingo: 🌤 WeatherKit`
+  5. `Youtube (Music) Enhance`
+  6. `🍿️ DualSubs: 🎵 Spotify`（按需选用）
+  7. `🍟 Fries: 💬 WeChat`
+  8. `AI & Media Unlock Check`
 
 ### 自动更新周期
 
