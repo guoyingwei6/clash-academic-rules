@@ -6,7 +6,9 @@
 # 2. 替换 REPLACE_WITH_YOUR_* 占位符，按需删掉不需要的区块
 # 3. 与 dist/clash-academic-rules.yaml 合并后，运行 python3 scripts/check_config.py 校验
 #
-# 提示：本规则仓库无任何节点命名要求，任意命名的节点都会自动出现在主要策略组与「⚡️ 自动选择」中。
+# 提示：本规则仓库无任何节点命名要求，采用分层策略组 + 本机按需动态组装。
+# - 普通自建节点：由 hako-override.js 或网页 Tab 2 自动生成「优先自建」fallback 组并置入「节点选择」首位；
+# - 含 dialer-proxy 或家宽/住宅/落地/residential 关键词节点：自动生成「家宽」与「家宽中转」并置入「AI」首位。
 # ============================================================================
 
 # --- 1. 订阅源（可填 1 个或多个，也可省略而仅使用下方静态节点） ---
@@ -28,7 +30,7 @@ proxy-providers:
 
 # --- 2. 可选：任意命名的自建节点与链式出口 ---
 proxies:
-  # 普通自定义节点（无需特殊前缀，导入后会自动出现在「节点选择」「AI」「⚡️ 自动选择」等策略组）
+  # 普通自定义节点（无需特殊前缀；动态组装后自动进入「优先自建」fallback 组并置于「节点选择」首位）
   - name: "My-Custom-VPS"
     type: vless
     server: REPLACE_WITH_YOUR_VPS_IP
@@ -45,8 +47,9 @@ proxies:
       short-id: REPLACE_WITH_YOUR_REALITY_SHORT_ID
       spider-x: /
 
-  # 可选：链式代理落地节点（通过前置中转分组或地区组中转后再出口）
-  # 可在 AI 策略组里手动选中该节点实现双跳出站
+  # 可选：家宽/链式代理落地节点（通过前置中转组出站，动态组装后自动进入「家宽」并置入「AI」首位）
+  # 说明：使用 Hako 配套 hako-override.js 或网页 Tab 2 合并器时，本项会自动生成「家宽中转」select 组（默认「自动选择」，可一键切地区）并自动对齐 dialer-proxy；
+  # 若手工将本文件直接合入原始 dist/clash-academic-rules.yaml 而不走动态组装，请改写为 "自动选择" 或具体地区组名（如 "日本节点"）。
   - name: "My-Chained-Exit"
     type: socks5
     server: REPLACE_WITH_YOUR_EXIT_HOST
@@ -54,4 +57,4 @@ proxies:
     username: REPLACE_WITH_YOUR_EXIT_USERNAME
     password: REPLACE_WITH_YOUR_EXIT_PASSWORD
     udp: true
-    dialer-proxy: "⚡️ 自动选择"
+    dialer-proxy: "家宽中转"

@@ -1,4 +1,4 @@
-# 全局规则拼装管道（v2.1：自维护规则零重叠编译为自托管 RULE-SET，rules 精简为 45 条）
+# 全局规则拼装管道（v2.2：自维护规则零重叠编译为自托管 RULE-SET，rules 精简为 45 条）
 # 语法说明：@ruleset,<provider_name>,<source_file>,<target_policy>,<behavior>
 
 # 1. 前置防检测与核心直连（农行防检测置顶 + 内网/Tailscale/五大行/推送/记账）
@@ -8,10 +8,10 @@ DOMAIN,msmp.abchina.com.cn,REJECT
 # 2. 学术三层分流（受限检索代理 → 学术增量/scholar-cn/scholar-!cn → 文献管理进程，统一支持一键切代理）
 DOMAIN-KEYWORD,scholar.google,谷歌服务
 @ruleset,car-academic-proxy,academic-proxy.txt,节点选择,domain
-@ruleset,car-academic-extra,academic-extra.txt,🎓 学术直连,domain
-RULE-SET,scholar-cn,🎓 学术直连
-RULE-SET,scholar-non-cn,🎓 学术直连
-@ruleset,car-academic-process,process-academic.txt,🎓 学术直连,classical
+@ruleset,car-academic-extra,academic-extra.txt,学术直连,domain
+RULE-SET,scholar-cn,学术直连
+RULE-SET,scholar-non-cn,学术直连
+@ruleset,car-academic-process,process-academic.txt,学术直连,classical
 
 # 3. 本地应用、私有网络与去广告（置后于金融与学术域，减少误杀）
 RULE-SET,applications,DIRECT

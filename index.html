@@ -878,7 +878,7 @@
           <button type="button" class="btn-primary" id="copy-primary-url-btn">复制纯规则链接</button>
         </div>
 
-        <p class="plain-note">本链接仅提供纯规则（不含节点、默认关闭 TUN）：<strong>Clash.app（Hako）</strong> 请进入「规则库 → 添加规则方案 → 通过链接导入规则方案」粘贴使用，再到「配置」搭配你的「节点库」来源，并在「覆写脚本 → 链接」填入下方配套脚本（补齐 DNS 与 QUIC 嗅探）；其他客户端（Clash Verge Rev / Mihomo Party / FlClash）请切到「本地合并节点」。</p>
+        <p class="plain-note">本链接仅提供纯规则（不含节点、默认关闭 TUN）：手动 <code>select</code> 策略组采用纯分层引用，不会用 100+ 机场单节点刷屏。<strong>Clash.app（Hako）</strong> 请进入「规则库 → 添加规则方案 → 通过链接导入规则方案」粘贴使用，再到「配置」搭配你的「节点库」来源，并在「覆写脚本 → 链接」填入下方配套脚本（自动补齐 DNS / QUIC 嗅探，并按本地静态节点按需组装「优先自建」「家宽」「家宽中转」，纯机场用户零私有空组）；其他客户端（Clash Verge Rev / Mihomo Party / FlClash）请切到「本地合并节点」。</p>
 
         <details class="disclosure">
           <summary>更多选项：切换 GitHub Raw 源、Hako 覆写脚本与协议直链（clash:// / hako://）</summary>
@@ -917,7 +917,7 @@
               </div>
               <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
                 <div class="url-item-meta">
-                  <span class="url-label">Hako 覆写脚本（补齐 DNS / QUIC 嗅探）</span>
+                  <span class="url-label">Hako 覆写脚本（补齐 DNS / QUIC 嗅探，按静态节点动态组装优先自建/家宽）</span>
                   <span class="url-value" id="hako-override-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="hako-override-url-text">复制</button>
@@ -958,8 +958,8 @@
               id="custom-nodes-textarea"
               class="textarea"
               spellcheck="false"
-              placeholder="- name: My-Custom-VPS&#10;  type: vless&#10;  server: vps.example.com&#10;  port: 443&#10;&#10;- name: My-Chained-Exit&#10;  type: socks5&#10;  server: exit.example.com&#10;  port: 1080&#10;  dialer-proxy: &quot;⚡️ 自动选择&quot;"></textarea>
-            <p class="plain-note" id="custom-nodes-status">支持任意节点命名，导入后会自动出现在「节点选择」「AI」「⚡️ 自动选择」等主要策略组中；如要走中转链式落地，在对应节点里添一行 dialer-proxy: "⚡️ 自动选择"（或地区组名）即可。</p>
+              placeholder="- name: My-Custom-VPS&#10;  type: vless&#10;  server: vps.example.com&#10;  port: 443&#10;&#10;- name: My-Chained-Exit&#10;  type: socks5&#10;  server: exit.example.com&#10;  port: 1080&#10;  dialer-proxy: &quot;家宽中转&quot;"></textarea>
+            <p class="plain-note" id="custom-nodes-status">支持任意节点命名：纯机场保持 22 组零空组；普通自建自动生成「优先自建」并置入「节点选择」首位；带 dialer-proxy 或命中家宽/住宅/落地/residential 关键词的节点自动生成「家宽」与「家宽中转」（自动对齐 dialer-proxy 为 "家宽中转" 并置入「AI」首位）。</p>
           </div>
         </details>
 
@@ -1004,7 +1004,7 @@
         <img class="arch-img-dark" src="./docs/assets/routing-architecture-dark.svg" alt="Clash Academic Rules 分流规则与路由全景图（深色主题）" loading="lazy">
         <img class="arch-img-light" src="./docs/assets/routing-architecture-light.svg" alt="Clash Academic Rules 分流规则与路由全景图（浅色主题）" loading="lazy">
         <figcaption class="diagram-caption">
-          <span>随主题自动切换 · 主要策略组均支持自动纳管任意本地节点</span>
+          <span>随主题自动切换 · 分层策略组骨架 + 本机按需动态组装自建与家宽</span>
           <a class="link-inline" id="diagram-open-link" href="./docs/assets/routing-architecture-dark.svg" target="_blank" rel="noopener noreferrer" style="border-bottom:none;">在新标签页放大查看</a>
         </figcaption>
       </figure>
@@ -1012,15 +1012,15 @@
       <div class="verify-grid">
         <div class="verify-col">
           <h3>检查节点与测速</h3>
-          <p>导入后确认「⚡️ 自动选择」、6 大地区组与「🌍 其他地区」有正常延迟，且官网/流量提示已过滤（保留 ISP/测试节点）。</p>
+          <p>导入后确认「自动选择」、6 大地区组（香港/台湾/日本/新加坡/韩国/美国节点）与「其他地区」有正常延迟，且官网/流量提示已过滤（保留 ISP/测试节点）；纯机场用户无多余私有空组。</p>
         </div>
         <div class="verify-col">
           <h3>核对学术三层与 AI 分流</h3>
-          <p>Nature / IEEE 进「🎓 学术直连」（默认直连，可一键切代理），Google Scholar 走代理；Claude / Gemini / Hugging Face 命中 AI 组。</p>
+          <p>Nature / IEEE 进「学术直连」（默认 DIRECT，可一键切代理），Google Scholar 走代理；Claude / Gemini / Hugging Face 命中「AI」策略组。</p>
         </div>
         <div class="verify-col">
-          <h3>本地扩展自建或链式出口</h3>
-          <p>个人节点无需改名即可在策略组直接手选；若节点配置了 dialer-proxy，在 AI 组选中该节点即走中转。</p>
+          <h3>按需验证自建与家宽链式</h3>
+          <p>若配置了自建 VPS，「节点选择」首位自动生成并优先「优先自建」（掉线回退「自动选择」）；若配置了家宽或链式节点，「AI」首位自动切为「家宽」并经「家宽中转」出站。</p>
         </div>
       </div>
     </section>
@@ -1039,6 +1039,16 @@
       var RAW_BASE = 'https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main';
       var RULE_FILE = 'dist/clash-academic-rules.yaml';
       var HAKO_OVERRIDE_FILE = 'dist/hako-override.js';
+      var DYNAMIC_ICONS = {
+        '优先自建': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/guard.svg',
+        '家宽': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/openwrt.svg',
+        '家宽中转': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/warp.svg'
+      };
+      var POOL_GROUP_NAMES = ['自动选择', '香港节点', '台湾节点', '日本节点', '新加坡节点', '韩国节点', '美国节点', '其他地区'];
+      var POOL_GROUP_SET = {};
+      POOL_GROUP_NAMES.forEach(function (n) { POOL_GROUP_SET[n] = true; });
+      var RESIDENTIAL_NAME_RE = /家宽|住宅|落地|residential/i;
+      var DEFAULT_CUSTOM_NODES_HINT = '支持任意节点命名：纯机场保持 22 组零空组；普通自建自动生成「优先自建」并置入「节点选择」首位；带 dialer-proxy 或命中家宽/住宅/落地/residential 关键词的节点自动生成「家宽」与「家宽中转」（自动对齐 dialer-proxy 为 "家宽中转" 并置入「AI」首位）。';
 
       var state = {
         activeTab: 'import',
@@ -1313,12 +1323,270 @@
           .replace(/\t/g, '\\t') + '"';
       }
 
-      function stripQuotes(str) {
-        var t = String(str || '').trim();
-        if ((t.startsWith('"') && t.endsWith('"')) || (t.startsWith("'") && t.endsWith("'"))) {
-          return t.slice(1, -1);
+      function yamlScalar(val) {
+        if (typeof val === 'boolean') return val ? 'true' : 'false';
+        if (typeof val === 'number') return String(val);
+        var s = String(val == null ? '' : val);
+        if (
+          /^[A-Za-z][A-Za-z0-9_./:-]*$/.test(s) &&
+          !/^(true|false|yes|no|on|off|null)$/i.test(s) &&
+          s.indexOf(': ') === -1
+        ) {
+          return s;
+        }
+        return yamlQuote(s);
+      }
+
+      function compileGoRegex(pattern) {
+        if (!pattern || typeof pattern !== 'string') return null;
+        var flags = '';
+        var body = pattern;
+        if (/^\(\?i\)/.test(body)) {
+          flags = 'i';
+          body = body.slice(4);
+        }
+        try {
+          return new RegExp(body, flags);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function escapeRegexLiteral(str) {
+        return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function splitTopLevelAlternation(pattern) {
+        var parts = [];
+        var buf = '';
+        var parenDepth = 0;
+        var inClass = false;
+        var escaped = false;
+        for (var i = 0; i < pattern.length; i++) {
+          var ch = pattern.charAt(i);
+          if (escaped) {
+            buf += ch;
+            escaped = false;
+            continue;
+          }
+          if (ch === '\\') {
+            buf += ch;
+            escaped = true;
+            continue;
+          }
+          if (ch === '[' && !inClass) {
+            inClass = true;
+            buf += ch;
+            continue;
+          }
+          if (ch === ']' && inClass) {
+            inClass = false;
+            buf += ch;
+            continue;
+          }
+          if (!inClass) {
+            if (ch === '(') {
+              parenDepth++;
+            } else if (ch === ')' && parenDepth > 0) {
+              parenDepth--;
+            } else if (ch === '|' && parenDepth === 0) {
+              parts.push(buf);
+              buf = '';
+              continue;
+            }
+          }
+          buf += ch;
+        }
+        parts.push(buf);
+        return parts;
+      }
+
+      function parseYamlScalar(raw) {
+        var s = String(raw || '').trimStart();
+        if (!s) return '';
+        var quote = s[0];
+        if (quote === '"') {
+          var out = '';
+          for (var i = 1; i < s.length; i++) {
+            var ch = s[i];
+            if (ch === '\\' && i + 1 < s.length) {
+              var next = s[i + 1];
+              if (next === 'n') out += '\n';
+              else if (next === 'r') out += '\r';
+              else if (next === 't') out += '\t';
+              else out += next;
+              i++;
+            } else if (ch === '"') {
+              return out;
+            } else {
+              out += ch;
+            }
+          }
+          return out;
+        }
+        if (quote === "'") {
+          var outS = '';
+          for (var j = 1; j < s.length; j++) {
+            if (s[j] === "'") {
+              if (j + 1 < s.length && s[j + 1] === "'") {
+                outS += "'";
+                j++;
+              } else {
+                return outS;
+              }
+            } else {
+              outS += s[j];
+            }
+          }
+          return outS;
+        }
+        if (s[0] === '#') return '';
+        var commentIdx = s.search(/\s+#/);
+        if (commentIdx !== -1) {
+          s = s.slice(0, commentIdx);
+        }
+        return s.trim();
+      }
+
+      function parseYamlKeyName(rawKey) {
+        var t = String(rawKey || '').trim();
+        if ((t[0] === '"' && t[t.length - 1] === '"') || (t[0] === "'" && t[t.length - 1] === "'")) {
+          return parseYamlScalar(t);
         }
         return t;
+      }
+
+      function parseFlowMapping(blockText) {
+        var headMatch = blockText.match(/^(\s*-\s*)\{/);
+        if (!headMatch) return null;
+        var openIdx = headMatch[1].length;
+        var braceDepth = 0;
+        var bracketDepth = 0;
+        var inDouble = false;
+        var inSingle = false;
+        var closeIdx = -1;
+        var commaPositions = [];
+
+        for (var i = openIdx; i < blockText.length; i++) {
+          var ch = blockText[i];
+          if (inDouble) {
+            if (ch === '\\') {
+              i++;
+            } else if (ch === '"') {
+              inDouble = false;
+            }
+            continue;
+          }
+          if (inSingle) {
+            if (ch === "'") {
+              if (i + 1 < blockText.length && blockText[i + 1] === "'") {
+                i++;
+              } else {
+                inSingle = false;
+              }
+            }
+            continue;
+          }
+          if (ch === '"') {
+            inDouble = true;
+          } else if (ch === "'") {
+            inSingle = true;
+          } else if (ch === '{') {
+            braceDepth++;
+          } else if (ch === '}') {
+            braceDepth--;
+            if (braceDepth === 0) {
+              closeIdx = i;
+              break;
+            }
+          } else if (ch === '[') {
+            bracketDepth++;
+          } else if (ch === ']') {
+            bracketDepth = Math.max(0, bracketDepth - 1);
+          } else if (ch === ',' && braceDepth === 1 && bracketDepth === 0) {
+            commaPositions.push(i);
+          }
+        }
+
+        if (closeIdx === -1) {
+          return { invalid: true };
+        }
+
+        var boundaries = [openIdx + 1].concat(commaPositions.map(function (idx) { return idx + 1; }));
+        var ends = commaPositions.concat([closeIdx]);
+        var entries = [];
+
+        for (var k = 0; k < boundaries.length; k++) {
+          var start = boundaries[k];
+          var end = ends[k];
+          var rawEntry = blockText.slice(start, end);
+          if (!rawEntry.trim()) continue;
+          var km = rawEntry.match(/^(\s*)([A-Za-z0-9_-]+|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')(\s*:\s*)([\s\S]*)$/);
+          if (!km) continue;
+          entries.push({
+            key: parseYamlKeyName(km[2]),
+            val: parseYamlScalar(km[4]),
+            start: start,
+            end: end,
+            keyStart: start + km[1].length
+          });
+        }
+
+        return {
+          invalid: false,
+          openIdx: openIdx,
+          closeIdx: closeIdx,
+          entries: entries,
+          blockText: blockText
+        };
+      }
+
+      function rewriteFlowDialerProxy(blockText, targetValue) {
+        var parsed = parseFlowMapping(blockText);
+        if (!parsed || parsed.invalid) return blockText.split('\n');
+        var existing = null;
+        for (var i = 0; i < parsed.entries.length; i++) {
+          if (parsed.entries[i].key === 'dialer-proxy') {
+            existing = parsed.entries[i];
+            break;
+          }
+        }
+        var replacement = 'dialer-proxy: ' + yamlQuote(targetValue);
+        if (existing) {
+          var segment = blockText.slice(existing.keyStart, existing.end);
+          var trimmedLen = segment.replace(/\s+$/, '').length;
+          var replaced = blockText.slice(0, existing.keyStart) + replacement + blockText.slice(existing.keyStart + trimmedLen);
+          return replaced.split('\n');
+        }
+        var lastNonWs = parsed.closeIdx - 1;
+        while (lastNonWs > parsed.openIdx && /\s/.test(blockText[lastNonWs])) {
+          lastNonWs--;
+        }
+        var insertAt = lastNonWs + 1;
+        var insertion = '';
+        if (lastNonWs <= parsed.openIdx) {
+          insertion = ' ' + replacement + ' ';
+        } else if (blockText[lastNonWs] === ',') {
+          insertion = ' ' + replacement;
+        } else {
+          insertion = ', ' + replacement;
+        }
+        var updated = blockText.slice(0, insertAt) + insertion + blockText.slice(insertAt);
+        return updated.split('\n');
+      }
+
+      function rewriteBlockDialerProxy(yamlLines, propIndent, dialerLineIdx, targetValue) {
+        var out = yamlLines.slice();
+        var indent = propIndent || '    ';
+        var kv = 'dialer-proxy: ' + yamlQuote(targetValue);
+        if (dialerLineIdx === 0) {
+          out[0] = '  - ' + kv;
+        } else if (dialerLineIdx > 0) {
+          out[dialerLineIdx] = indent + kv;
+        } else {
+          out.push(indent + kv);
+        }
+        return out;
       }
 
       function parseCustomNodes(rawText) {
@@ -1342,7 +1610,7 @@
             continue;
           }
 
-          var matchItem = line.match(/^(\s*)-\s+(.*)$/);
+          var matchItem = line.match(/^(\s*)-(?:\s+(.*))?$/);
           if (matchItem) {
             var indentLen = matchItem[1].length;
             if (baseIndent === null || indentLen <= baseIndent) {
@@ -1361,6 +1629,8 @@
         if (current) blocks.push(current);
 
         var items = [];
+        var hasMalformedFlow = false;
+
         blocks.forEach(function (blk) {
           var cleaned = blk.filter(function (l) { return l.trim() !== '' && !/^\s*#/.test(l); });
           if (cleaned.length === 0) return;
@@ -1374,26 +1644,346 @@
           });
 
           var blockJoined = normalizedLines.join('\n');
-          var nameVal = null;
-          var flowMatch = blockJoined.match(/-\s*\{[^}]*\bname\s*:\s*("([^"\\]|\\.)*"|'([^'\\]|\\.)*'|[^,}]+)/);
-          if (flowMatch) {
-            nameVal = stripQuotes(flowMatch[1]);
+          var nameVal = '';
+          var typeVal = '';
+          var dialerVal = '';
+          var dialerLineIdx = -1;
+          var propIndent = '    ';
+          var isFlow = /^\s*-\s*\{/.test(normalizedLines[0]);
+
+          if (isFlow) {
+            var flowParsed = parseFlowMapping(blockJoined);
+            if (!flowParsed || flowParsed.invalid) {
+              hasMalformedFlow = true;
+              return;
+            }
+            flowParsed.entries.forEach(function (e) {
+              if (e.key === 'name' && !nameVal) nameVal = e.val;
+              else if (e.key === 'type' && !typeVal) typeVal = e.val;
+              else if (e.key === 'dialer-proxy') dialerVal = e.val;
+            });
           } else {
-            var kvMatch = blockJoined.match(/(?:^|\n)\s*(?:-\s+)?name\s*:\s*("([^"\\]|\\.)*"|'([^'\\]|\\.)*'|[^\n#]+)/);
-            if (kvMatch) {
-              nameVal = stripQuotes(kvMatch[1]);
+            var line0Match = normalizedLines[0].match(/^(\s*-\s+)([A-Za-z0-9_-]+|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')\s*:(.*)$/);
+            var expectedIndentLen = null;
+            if (line0Match) {
+              expectedIndentLen = line0Match[1].length;
+              propIndent = new Array(expectedIndentLen + 1).join(' ');
+              var k0 = parseYamlKeyName(line0Match[2]);
+              var v0 = parseYamlScalar(line0Match[3]);
+              if (k0 === 'name') nameVal = v0;
+              else if (k0 === 'type') typeVal = v0;
+              else if (k0 === 'dialer-proxy') {
+                dialerVal = v0;
+                dialerLineIdx = 0;
+              }
+            }
+
+            for (var li = 1; li < normalizedLines.length; li++) {
+              var km = normalizedLines[li].match(/^(\s*)([A-Za-z0-9_-]+|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')\s*:(.*)$/);
+              if (!km) continue;
+              if (expectedIndentLen === null && km[1].length > 2) {
+                expectedIndentLen = km[1].length;
+                propIndent = km[1];
+              }
+              if (expectedIndentLen === null || km[1].length !== expectedIndentLen) {
+                continue;
+              }
+              var keyName = parseYamlKeyName(km[2]);
+              var keyVal = parseYamlScalar(km[3]);
+              if (keyName === 'name' && !nameVal) nameVal = keyVal;
+              else if (keyName === 'type' && !typeVal) typeVal = keyVal;
+              else if (keyName === 'dialer-proxy') {
+                dialerVal = keyVal;
+                dialerLineIdx = li;
+              }
             }
           }
 
           if (nameVal) {
             items.push({
               name: nameVal,
+              type: typeVal,
+              dialerProxy: dialerVal,
+              hasDialerProxy: dialerVal.trim() !== '',
+              isFlow: isFlow,
+              propIndent: propIndent,
+              dialerLineIdx: dialerLineIdx,
               yamlLines: normalizedLines
             });
           }
         });
 
-        return { items: items, invalid: items.length === 0 };
+        return { items: items, invalid: items.length === 0 || hasMalformedFlow };
+      }
+
+      function removeMembers(list, targets) {
+        var skip = {};
+        targets.forEach(function (t) { skip[t] = true; });
+        return (list || []).filter(function (x) { return !skip[x]; });
+      }
+
+      function insertMembersFirst(list, additions) {
+        var cleaned = removeMembers(list, additions);
+        return additions.concat(cleaned);
+      }
+
+      function insertMembersAfter(list, anchor, additions) {
+        var cleaned = removeMembers(list, additions);
+        var idx = cleaned.indexOf(anchor);
+        if (idx === -1) {
+          return additions.concat(cleaned);
+        }
+        return cleaned.slice(0, idx + 1).concat(additions, cleaned.slice(idx + 1));
+      }
+
+      function applyDynamicGroups(baseGroups, constants, validProviders, customItems) {
+        var groups = JSON.parse(JSON.stringify(baseGroups));
+        var infoRe = compileGoRegex(constants && constants.info_exclude_regex);
+        var hc = (constants && constants.health_check) || {};
+        var hasProviders = validProviders.length > 0;
+
+        var directItems = [];
+        var residentialItems = [];
+        customItems.forEach(function (item) {
+          if ((item.type || '').toLowerCase() === 'direct') return;
+          if (infoRe && infoRe.test(item.name)) return;
+          if (item.hasDialerProxy || RESIDENTIAL_NAME_RE.test(item.name)) {
+            residentialItems.push(item);
+          } else {
+            directItems.push(item);
+          }
+        });
+
+        var hasUpstream = hasProviders || directItems.length > 0;
+        var directNames = directItems.map(function (it) { return it.name; });
+        var resNames = residentialItems.map(function (it) { return it.name; });
+        var resNameSet = {};
+        resNames.forEach(function (n) { resNameSet[n] = true; });
+
+        var alignedDialerCount = 0;
+        var rewrittenItems = customItems.map(function (item) {
+          if (hasUpstream && resNameSet[item.name]) {
+            alignedDialerCount++;
+            var alignedLines = item.isFlow
+              ? rewriteFlowDialerProxy(item.yamlLines.join('\n'), '家宽中转')
+              : rewriteBlockDialerProxy(item.yamlLines, item.propIndent, item.dialerLineIdx, '家宽中转');
+            return {
+              name: item.name,
+              yamlLines: alignedLines
+            };
+          }
+          return {
+            name: item.name,
+            yamlLines: item.yamlLines
+          };
+        });
+
+        groups = groups.filter(function (g) {
+          return g && g.name !== '优先自建' && g.name !== '家宽' && g.name !== '家宽中转';
+        });
+
+        var existingNames = {};
+        groups.forEach(function (g) { if (g && g.name) existingNames[g.name] = true; });
+
+        var selfGroup = null;
+        if (directNames.length > 0) {
+          selfGroup = {
+            name: '优先自建',
+            type: 'fallback',
+            url: hc.url || 'https://www.gstatic.com/generate_204',
+            interval: hc.interval != null ? hc.interval : 300,
+            timeout: hc.timeout != null ? hc.timeout : 3000,
+            lazy: hc.lazy != null ? hc.lazy : true,
+            'max-failed-times': hc['max-failed-times'] != null ? hc['max-failed-times'] : 3,
+            icon: DYNAMIC_ICONS['优先自建'],
+            hidden: hc.hidden != null ? hc.hidden : false,
+            proxies: hasProviders ? directNames.concat(['自动选择']) : directNames.slice()
+          };
+        }
+
+        var resGroup = null;
+        var transitGroup = null;
+        var transitMembers = POOL_GROUP_NAMES.filter(function (n) { return existingNames[n]; });
+        if (resNames.length > 0) {
+          resGroup = {
+            name: '家宽',
+            type: 'select',
+            icon: DYNAMIC_ICONS['家宽'],
+            hidden: false,
+            proxies: resNames.slice()
+          };
+          if (hasUpstream && transitMembers.length > 0) {
+            transitGroup = {
+              name: '家宽中转',
+              type: 'select',
+              icon: DYNAMIC_ICONS['家宽中转'],
+              hidden: false,
+              proxies: transitMembers
+            };
+          }
+        }
+
+        if (selfGroup) {
+          var selIdx = -1;
+          for (var si = 0; si < groups.length; si++) {
+            if (groups[si].name === '节点选择') {
+              selIdx = si;
+              break;
+            }
+          }
+          groups.splice(selIdx >= 0 ? selIdx + 1 : 0, 0, selfGroup);
+        }
+
+        var resCluster = [];
+        if (resGroup) resCluster.push(resGroup);
+        if (transitGroup) resCluster.push(transitGroup);
+        if (resCluster.length > 0) {
+          var autoIdx = -1;
+          for (var ai = 0; ai < groups.length; ai++) {
+            if (groups[ai].name === '自动选择') {
+              autoIdx = ai;
+              break;
+            }
+          }
+          var insertPos = autoIdx >= 0 ? autoIdx + 1 : (selfGroup ? 2 : 0);
+          Array.prototype.splice.apply(groups, [insertPos, 0].concat(resCluster));
+        }
+
+        var afterNodeSelect = [];
+        if (selfGroup) afterNodeSelect.push('优先自建');
+        if (resGroup) afterNodeSelect.push('家宽');
+
+        var escapedResTokens = resNames.map(escapeRegexLiteral);
+
+        groups.forEach(function (grp) {
+          if (!grp || !grp.name) return;
+
+          if (grp.name === '节点选择' && Array.isArray(grp.proxies)) {
+            if (selfGroup) grp.proxies = insertMembersFirst(grp.proxies, ['优先自建']);
+            if (resGroup) grp.proxies = insertMembersAfter(grp.proxies, '自动选择', ['家宽']);
+          } else if (grp.name === 'AI' && Array.isArray(grp.proxies)) {
+            if (resGroup) grp.proxies = insertMembersFirst(grp.proxies, ['家宽']);
+            if (selfGroup) grp.proxies = insertMembersAfter(grp.proxies, '节点选择', ['优先自建']);
+          } else if (
+            (grp.name === '谷歌服务' || grp.name === 'YouTube' || grp.name === '电报消息' ||
+             grp.name === 'TikTok' || grp.name === 'X(Twitter)' || grp.name === '苹果服务' ||
+             grp.name === '邮件' || grp.name === '漏网之鱼') &&
+            Array.isArray(grp.proxies) && afterNodeSelect.length > 0
+          ) {
+            grp.proxies = insertMembersAfter(grp.proxies, '节点选择', afterNodeSelect);
+          } else if (
+            (grp.name === '学术直连' || grp.name === '微软服务') &&
+            Array.isArray(grp.proxies) && selfGroup
+          ) {
+            grp.proxies = insertMembersAfter(grp.proxies, '节点选择', ['优先自建']);
+          }
+
+          if (POOL_GROUP_SET[grp.name]) {
+            if (hasProviders && (directNames.length > 0 || resNames.length > 0)) {
+              delete grp['include-all'];
+              delete grp['include-all-proxies'];
+              if (!(Array.isArray(grp.use) && grp.use.length > 0)) {
+                grp['include-all-providers'] = true;
+              }
+            } else if (!hasProviders && resNames.length > 0 && hasUpstream) {
+              var existingFilter = String(grp['exclude-filter'] || '');
+              var existingBranches = existingFilter ? splitTopLevelAlternation(existingFilter) : [];
+              var branchMap = {};
+              existingBranches.forEach(function (b) { branchMap[b] = true; });
+              var missingTokens = escapedResTokens.filter(function (tok) {
+                if (branchMap[tok]) return false;
+                branchMap[tok] = true;
+                return true;
+              });
+              if (missingTokens.length > 0) {
+                grp['exclude-filter'] = existingFilter
+                  ? existingFilter + '|' + missingTokens.join('|')
+                  : '(?i)' + missingTokens.join('|');
+              }
+            }
+          }
+        });
+
+        var dynamicGroupNames = [];
+        if (selfGroup) dynamicGroupNames.push('优先自建');
+        if (resGroup) dynamicGroupNames.push('家宽');
+        if (transitGroup) dynamicGroupNames.push('家宽中转');
+
+        return {
+          groups: groups,
+          rewrittenItems: rewrittenItems,
+          directCount: directItems.length,
+          residentialCount: residentialItems.length,
+          hasAnyDialerProxy: residentialItems.some(function (it) { return it.hasDialerProxy; }),
+          hasUpstream: hasUpstream,
+          alignedDialerCount: alignedDialerCount,
+          dynamicGroupNames: dynamicGroupNames,
+          poolMode: hasProviders && (directNames.length > 0 || resNames.length > 0)
+            ? 'providers-only'
+            : (!hasProviders && resNames.length > 0 && hasUpstream ? 'exclude-residential' : 'default')
+        };
+      }
+
+      function renderProxyGroupsYaml(groups) {
+        var lines = ['proxy-groups:'];
+        var keyOrder = [
+          'name',
+          'type',
+          'url',
+          'interval',
+          'timeout',
+          'lazy',
+          'max-failed-times',
+          'include-all',
+          'include-all-providers',
+          'tolerance',
+          'filter',
+          'exclude-filter',
+          'exclude-type',
+          'icon',
+          'hidden',
+          'use',
+          'proxies'
+        ];
+
+        groups.forEach(function (grp) {
+          var first = true;
+          var emitted = {};
+
+          function emitKey(key, value) {
+            if (value === undefined || value === null) return;
+            var prefix = first ? '  - ' : '    ';
+            first = false;
+            emitted[key] = true;
+            if (Array.isArray(value)) {
+              if (value.length === 0) {
+                lines.push(prefix + key + ': []');
+              } else {
+                lines.push(prefix + key + ':');
+                value.forEach(function (item) {
+                  lines.push('      - ' + yamlQuote(String(item)));
+                });
+              }
+            } else if (key === 'filter' || key === 'exclude-filter' || key === 'name') {
+              lines.push(prefix + key + ': ' + yamlQuote(String(value)));
+            } else {
+              lines.push(prefix + key + ': ' + yamlScalar(value));
+            }
+          }
+
+          keyOrder.forEach(function (k) {
+            if (Object.prototype.hasOwnProperty.call(grp, k)) {
+              emitKey(k, grp[k]);
+            }
+          });
+          Object.keys(grp).forEach(function (k) {
+            if (!emitted[k]) {
+              emitKey(k, grp[k]);
+            }
+          });
+        });
+
+        return lines;
       }
 
       els.customNodesTextarea.addEventListener('input', function () {
@@ -1535,14 +2125,17 @@
         });
 
         var parsedCustom = parseCustomNodes(state.customNodesRaw);
+        var hasCustomNodeError = false;
         if (parsedCustom.invalid) {
-          els.customNodesStatus.textContent = '未能识别节点列表，请确认以 "- name: ..." 或 "- { name: ... }" 开头。';
-          checks.push({ level: 'err', text: '自定义节点 YAML 格式无效，未识别到 name 字段' });
+          els.customNodesStatus.textContent = '未能识别节点列表，请确认以 "- name: ..." 或完整流式 "- { name: ... }" 开头。';
+          checks.push({ level: 'err', text: '自定义节点 YAML 格式无效，未识别到 name 字段或流式花括号未闭合' });
           hasCriticalError = true;
+          hasCustomNodeError = true;
         } else if (parsedCustom.items.length > 0 && isPlaceholderText(state.customNodesRaw)) {
           els.customNodesStatus.textContent = '检测到未替换的示例占位符（如 REPLACE_WITH_YOUR_ 或 example.com），请替换为真实节点参数。';
           checks.push({ level: 'err', text: '自定义节点仍包含示例占位符，请替换为真实参数' });
           hasCriticalError = true;
+          hasCustomNodeError = true;
         } else if (parsedCustom.items.length > 0) {
           var seenCustomNames = {};
           var dupCustomName = null;
@@ -1556,12 +2149,10 @@
             els.customNodesStatus.textContent = '检测到重复的自定义节点名称「' + dupCustomName + '」，请保证节点名称唯一。';
             checks.push({ level: 'err', text: '自定义节点存在重复名称：' + dupCustomName });
             hasCriticalError = true;
-          } else {
-            els.customNodesStatus.textContent = '已识别 ' + parsedCustom.items.length + ' 个自定义节点（无需改名，自动纳管至策略组）。';
-            checks.push({ level: 'ok', text: '已加入 ' + parsedCustom.items.length + ' 个自定义节点' });
+            hasCustomNodeError = true;
           }
         } else {
-          els.customNodesStatus.textContent = '支持任意节点命名，导入后会自动出现在「节点选择」「AI」「⚡️ 自动选择」等主要策略组中；如要走中转链式落地，在对应节点里添一行 dialer-proxy: "⚡️ 自动选择"（或地区组名）即可。';
+          els.customNodesStatus.textContent = DEFAULT_CUSTOM_NODES_HINT;
         }
 
         if (providerErrors.length > 0) {
@@ -1594,6 +2185,76 @@
           }
         }
 
+        var finalGroupsCount = Array.isArray(state.bundle.groups)
+          ? state.bundle.groups.length
+          : ((state.bundle.stats && state.bundle.stats.groups) || 22);
+        var finalProxyItems = parsedCustom.items;
+
+        if (!hasCustomNodeError && parsedCustom.items.length > 0) {
+          if (Array.isArray(state.bundle.groups)) {
+            var dyn = applyDynamicGroups(state.bundle.groups, state.bundle.constants || {}, validProviders, parsedCustom.items);
+            finalGroupsCount = dyn.groups.length;
+            finalProxyItems = dyn.rewrittenItems;
+
+            els.customNodesStatus.textContent =
+              '已识别 ' + parsedCustom.items.length + ' 个静态节点（直连自建 ' + dyn.directCount +
+              ' 个 · 家宽/链式 ' + dyn.residentialCount + ' 个），将在本机动态组装对应策略组。';
+            checks.push({
+              level: 'ok',
+              text: '已识别 ' + parsedCustom.items.length + ' 个静态节点（直连自建 ' + dyn.directCount + ' 个 · 家宽/链式 ' + dyn.residentialCount + ' 个）'
+            });
+
+            if (dyn.dynamicGroupNames.length > 0) {
+              var alignNote = dyn.alignedDialerCount > 0
+                ? '（已自动对齐 ' + dyn.alignedDialerCount + ' 个家宽节点 dialer-proxy 为 "家宽中转"）'
+                : '';
+              checks.push({
+                level: 'ok',
+                text: '已按需动态组装：' + dyn.dynamicGroupNames.join('、') + alignNote
+              });
+            }
+            if (dyn.poolMode === 'providers-only') {
+              checks.push({
+                level: 'ok',
+                text: '8 个底层测速/地区池已切换为 include-all-providers: true（纯机场池防回环）'
+              });
+            } else if (dyn.poolMode === 'exclude-residential') {
+              checks.push({
+                level: 'ok',
+                text: '8 个底层池已从 exclude-filter 排除家宽节点，避免纯静态链式回环'
+              });
+            }
+            if (dyn.residentialCount > 0 && !dyn.hasUpstream) {
+              if (dyn.hasAnyDialerProxy) {
+                checks.push({
+                  level: 'err',
+                  text: '检测到带 dialer-proxy 的链式节点，但缺少订阅或直连自建作为上游中转，请至少填入 1 个订阅或直连节点'
+                });
+                hasCriticalError = true;
+              } else {
+                checks.push({
+                  level: 'warn',
+                  text: '检测到家宽命名节点，但未配置订阅或直连自建作为上游，未生成「家宽中转」'
+                });
+              }
+            }
+
+            var groupLines = renderProxyGroupsYaml(dyn.groups);
+            yamlText = upsertTopSection(yamlText, 'proxy-groups', groupLines, ['rule-providers', 'rules']);
+          } else {
+            els.customNodesStatus.textContent = '已加入 ' + parsedCustom.items.length + ' 个自定义节点（当前 rules-bundle.json 缺少 groups 字段，未执行动态组装）。';
+            checks.push({
+              level: 'warn',
+              text: '当前 rules-bundle.json 缺少 groups 字段，请运行 python3 scripts/build.py 重新构建以启用按需动态组装'
+            });
+          }
+        } else if (validProviders.length > 0 && parsedCustom.items.length === 0 && !hasCustomNodeError) {
+          checks.push({
+            level: 'ok',
+            text: '纯机场模式：保持 ' + finalGroupsCount + ' 个纯分层策略组（无私有空组，手动组不平铺单节点）'
+          });
+        }
+
         if (validProviders.length > 0) {
           var provLines = ['proxy-providers:'];
           var usedProvKeys = {};
@@ -1623,9 +2284,9 @@
           yamlText = upsertTopSection(yamlText, 'proxy-providers', provLines, ['proxy-groups', 'rule-providers', 'rules']);
         }
 
-        if (parsedCustom.items.length > 0) {
+        if (finalProxyItems.length > 0) {
           var proxyLines = ['proxies:'];
-          parsedCustom.items.forEach(function (item) {
+          finalProxyItems.forEach(function (item) {
             item.yamlLines.forEach(function (ln) {
               proxyLines.push(ln);
             });
@@ -1641,7 +2302,7 @@
         return {
           yaml: yamlText,
           checks: checks,
-          stats: lineCount + ' 行 · ' + validProviders.length + ' 个订阅 · ' + parsedCustom.items.length + ' 个自定义节点',
+          stats: lineCount + ' 行 · ' + validProviders.length + ' 个订阅 · ' + parsedCustom.items.length + ' 个静态节点 · ' + finalGroupsCount + ' 个策略组',
           canExport: !hasCriticalError
         };
       }

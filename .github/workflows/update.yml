@@ -44,12 +44,15 @@ jobs:
           chmod +x /tmp/mihomo-bin/mihomo
           /tmp/mihomo-bin/mihomo -v
 
-      - name: Validate with mihomo -t and check_config.py across 3 scenarios
+      - name: Validate with mihomo -t, check_config.py, and hako-override.js
         run: |
           python3 - <<'PY'
+          import copy
+          import json
           import shutil
           import subprocess
           from pathlib import Path
+          import yaml
 
           mihomo = "/tmp/mihomo-bin/mihomo"
           workdir = "/tmp/mihomo-workdir"
@@ -77,7 +80,7 @@ jobs:
                   "proxies:\n"
                   "  - { name: '🇭🇰 HK-01', type: ss, server: 198.51.100.1, port: 443, cipher: aes-128-gcm, password: test }\n"
                   "  - { name: 'MyCustomVPS', type: ss, server: 198.51.100.3, port: 443, cipher: aes-128-gcm, password: test }\n"
-                  "  - { name: 'MyChainedExit', type: socks5, server: 198.51.100.4, port: 1080, username: u, password: p, udp: true, dialer-proxy: '⚡️ 自动选择' }\n",
+                  "  - { name: 'MyChainedExit', type: socks5, server: 198.51.100.4, port: 1080, username: u, password: p, udp: true, dialer-proxy: '自动选择' }\n",
               ),
           ]
 
@@ -86,11 +89,139 @@ jobs:
               r1 = subprocess.run([mihomo, "-t", "-d", workdir, "-f", "/dev/stdin"], input=merged, text=True)
               if r1.returncode != 0:
                   raise SystemExit(f"mihomo -t failed for scenario: {label}")
-              tmp_cfg = Path("/tmp/mihomo-workdir/test-merged.yaml")
+              tmp_cfg = Path(workdir) / "test-merged.yaml"
               tmp_cfg.write_text(merged, encoding="utf-8")
               r2 = subprocess.run(["python3", "scripts/check_config.py", str(tmp_cfg)])
               if r2.returncode != 0:
                   raise SystemExit(f"check_config.py failed for scenario: {label}")
+
+          base_cfg = yaml.safe_load(base_yaml)
+          Path(workdir, "airport-sub.yaml").write_text(
+              "proxies:\n"
+              "  - { name: '🇭🇰 HK-01', type: ss, server: 198.51.100.1, port: 443, cipher: aes-128-gcm, password: test }\n"
+              "  - { name: '🇺🇸 US-01', type: ss, server: 198.51.100.2, port: 443, cipher: aes-128-gcm, password: test }\n"
+              "  - { name: '🇯🇵 JP-01', type: ss, server: 198.51.100.5, port: 443, cipher: aes-128-gcm, password: test }\n"
+              "  - { name: '🇬🇧 UK-01', type: ss, server: 198.51.100.6, port: 443, cipher: aes-128-gcm, password: test }\n",
+              encoding="utf-8",
+          )
+
+          provider_block = {
+              "AirportSub": {
+                  "type": "file",
+                  "path": "./airport-sub.yaml",
+                  "interval": 86400,
+              }
+          }
+
+          cfg_airport = copy.deepcopy(base_cfg)
+          cfg_airport["proxy-providers"] = copy.deepcopy(provider_block)
+          cfg_airport["tun"]["enable"] = True
+
+          cfg_vps = copy.deepcopy(base_cfg)
+          cfg_vps["proxy-providers"] = copy.deepcopy(provider_block)
+          cfg_vps["proxies"] = [
+              {"name": "MyCustomVPS", "type": "ss", "server": "198.51.100.3", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+              {"name": "官网: example.com", "type": "ss", "server": "198.51.100.9", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+          ]
+          cfg_vps["proxy-groups"].append({"name": "自定义测速", "type": "url-test", "url": "https://www.gstatic.com/generate_204", "interval": 300, "proxies": ["MyCustomVPS"]})
+
+          cfg_res = copy.deepcopy(base_cfg)
+          cfg_res["proxy-providers"] = copy.deepcopy(provider_block)
+          cfg_res["proxies"] = [
+              {"name": "MyCustomVPS", "type": "ss", "server": "198.51.100.3", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+              {"name": "🇺🇸 家宽落地", "type": "socks5", "server": "198.51.100.4", "port": 1080, "username": "u", "password": "p", "udp": True, "dialer-proxy": "🚇 家宽中转"},
+              {"name": "MyChainedExit", "type": "socks5", "server": "198.51.100.7", "port": 1080, "username": "u", "password": "p", "udp": True, "dialer-proxy": "自动选择"},
+          ]
+          cfg_res["proxy-groups"].append({"name": "🚇 家宽中转", "type": "url-test", "include-all-providers": True})
+
+          override_cases = [
+              ("override-airport-only", cfg_airport),
+              ("override-airport-plus-vps", cfg_vps),
+              ("override-airport-vps-residential", cfg_res),
+          ]
+
+          node_driver = r"""
+          const assert = require('assert');
+          const fs = require('fs');
+          const vm = require('vm');
+
+          const overrideCode = fs.readFileSync('dist/hako-override.js', 'utf8');
+          const payload = JSON.parse(fs.readFileSync(0, 'utf8'));
+
+          function byName(groups, name) {
+            return groups.find((g) => g && g.name === name);
+          }
+
+          const results = {};
+          for (const [label, inputCfg] of payload) {
+            const ctx = {};
+            vm.runInNewContext(overrideCode, ctx);
+            let out = ctx.main(inputCfg, label);
+            out = JSON.parse(JSON.stringify(ctx.main(out, label))); // verify idempotency & normalize realm
+
+            const groups = out['proxy-groups'];
+            const names = groups.map((g) => g.name);
+
+            if (label === 'override-airport-only') {
+              assert.strictEqual(out.tun.enable, true, 'tun must remain untouched');
+              assert(!names.includes('优先自建') && !names.includes('家宽') && !names.includes('家宽中转'));
+              assert.strictEqual(byName(groups, '自动选择')['include-all'], true);
+            } else if (label === 'override-airport-plus-vps') {
+              assert(names.includes('优先自建') && !names.includes('家宽') && !names.includes('家宽中转'));
+              assert.strictEqual(names.indexOf('优先自建'), names.indexOf('节点选择') + 1);
+              assert.deepStrictEqual(byName(groups, '优先自建').proxies, ['MyCustomVPS', '自动选择']);
+              assert.strictEqual(byName(groups, '节点选择').proxies[0], '优先自建');
+              assert.strictEqual(byName(groups, '自动选择')['include-all'], undefined);
+              assert.strictEqual(byName(groups, '自动选择')['include-all-providers'], true);
+              assert.strictEqual(byName(groups, '自定义测速')['exclude-filter'], ctx.AUTO_EXCLUDE_REGEX);
+            } else if (label === 'override-airport-vps-residential') {
+              assert(!names.includes('🚇 家宽中转'), 'stale transit group must be removed');
+              assert.strictEqual(names.indexOf('优先自建'), names.indexOf('节点选择') + 1);
+              assert.strictEqual(names.indexOf('家宽'), names.indexOf('自动选择') + 1);
+              assert.strictEqual(names.indexOf('家宽中转'), names.indexOf('家宽') + 1);
+              assert.deepStrictEqual(byName(groups, '家宽').proxies, ['🇺🇸 家宽落地', 'MyChainedExit']);
+              assert.deepStrictEqual(byName(groups, '家宽中转').proxies, ['自动选择', '香港节点', '台湾节点', '日本节点', '新加坡节点', '韩国节点', '美国节点', '其他地区']);
+              assert.strictEqual(out.proxies[1]['dialer-proxy'], '家宽中转');
+              assert.strictEqual(out.proxies[2]['dialer-proxy'], '家宽中转');
+              assert.deepStrictEqual(byName(groups, '节点选择').proxies.slice(0, 3), ['优先自建', '自动选择', '家宽']);
+              assert.deepStrictEqual(byName(groups, 'AI').proxies.slice(0, 3), ['家宽', '节点选择', '优先自建']);
+              for (const svc of ['谷歌服务', 'YouTube', '电报消息', 'TikTok', 'X(Twitter)', '苹果服务', '邮件']) {
+                assert.deepStrictEqual(byName(groups, svc).proxies.slice(0, 3), ['节点选择', '优先自建', '家宽']);
+              }
+              assert(!byName(groups, '学术直连').proxies.includes('家宽'));
+              assert.deepStrictEqual(byName(groups, '学术直连').proxies.slice(0, 3), ['DIRECT', '节点选择', '优先自建']);
+              assert(!byName(groups, '微软服务').proxies.includes('家宽'));
+              assert.deepStrictEqual(byName(groups, '微软服务').proxies.slice(0, 3), ['全局直连', '节点选择', '优先自建']);
+              assert.deepStrictEqual(byName(groups, '漏网之鱼').proxies.slice(0, 4), ['自动选择', '节点选择', '优先自建', '家宽']);
+              assert.strictEqual(byName(groups, '自动选择')['include-all'], undefined);
+              assert.strictEqual(byName(groups, '自动选择')['include-all-providers'], true);
+            }
+            results[label] = out;
+          }
+          process.stdout.write(JSON.stringify(results));
+          """
+          node_res = subprocess.run(
+              ["node", "-e", node_driver],
+              input=json.dumps(override_cases, ensure_ascii=False),
+              text=True,
+              capture_output=True,
+          )
+          if node_res.returncode != 0:
+              print(node_res.stdout)
+              print(node_res.stderr)
+              raise SystemExit("hako-override.js node validation failed")
+
+          out_configs = json.loads(node_res.stdout)
+          for label, out_cfg in out_configs.items():
+              out_yaml = yaml.safe_dump(out_cfg, allow_unicode=True, sort_keys=False, default_flow_style=False, width=4096)
+              tmp_override_cfg = Path(workdir) / f"{label}.yaml"
+              tmp_override_cfg.write_text(out_yaml, encoding="utf-8")
+              r1 = subprocess.run([mihomo, "-t", "-d", workdir, "-f", str(tmp_override_cfg)])
+              if r1.returncode != 0:
+                  raise SystemExit(f"mihomo -t failed for hako-override scenario: {label}")
+              r2 = subprocess.run(["python3", "scripts/check_config.py", str(tmp_override_cfg)])
+              if r2.returncode != 0:
+                  raise SystemExit(f"check_config.py failed for hako-override scenario: {label}")
 
           r3 = subprocess.run(["python3", "scripts/check_config.py", "examples/my-nodes.example.yaml"])
           if r3.returncode == 0:

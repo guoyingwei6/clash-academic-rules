@@ -11,7 +11,7 @@ description: 交互式收集用户订阅链接与可选自定义节点，与 cla
 
 1. **绝不保留占位符**：最终生成的 `local/clash-custom.yaml` 不得出现 `REPLACE_WITH_YOUR_` 或示例域名。用户未提供必要节点或订阅时先提问等待回复。
 2. **隐私只进 `local/`**：用户的订阅 URL、节点密钥、服务器 IP 与个人 DoH 仅写入受 `.gitignore` 保护的 `local/` 目录，禁止修改 `custom/`、`dist/` 或 `examples/`。
-3. **零节点命名限制**：模板主要策略组已开启 `include-all: true`，禁止要求用户重命名或添加任何 emoji 前缀。
+3. **零节点命名限制**：公开模板采用纯分层策略组（仅 8 个底层节点池开启 `include-all`，12 个手动 `select` 组不平铺机场单节点），静态自建与家宽节点通过本机按需动态组装纳管，禁止要求用户重命名或添加任何 emoji 前缀。
 
 ## 执行步骤
 
@@ -25,7 +25,8 @@ description: 交互式收集用户订阅链接与可选自定义节点，与 cla
   - User-Agent（默认 `clash.meta`）
 - **自定义静态节点（可选）**：
   - 任意 Clash / Mihomo `proxies` 节点片段
-  - 如用户希望某个节点通过订阅中转链式出站，按用户指定的目标组（如 `⚡️ 自动选择` 或某地区组）写入 `dialer-proxy`
+  - 普通自建节点会自动归入 `优先自建`（`fallback`）并置入 `节点选择` 首位；含 `dialer-proxy` 或名称包含 `家宽`/`住宅`/`落地`/`residential` 的节点会自动归入 `家宽`（置入 `AI` 首位）并经 `家宽中转`（`select`，默认 `自动选择`，支持切各地区）出站
+  - 如用户需要显式声明链式节点，可写入 `dialer-proxy: "家宽中转"`（走动态组装）或指定目标组（如 `自动选择` / `日本节点`）
 - **可选项**：
   - 个人 DoH 地址（仅当用户显式提供 `https://...` 时插入代理 `dns.nameserver` 首位）
   - 前置个人规则（`prepend-rules`，如个人直连/代理域名）或是否开启 `tun.enable: true`（模板默认关闭 `tun.enable: false`，农行 `msmp.abchina.com.cn -> REJECT` 已默认内置）
@@ -39,7 +40,7 @@ description: 交互式收集用户订阅链接与可选自定义节点，与 cla
 读取 `dist/clash-academic-rules.yaml`，在内存中合入 `local/my-nodes.yaml` 并写入 `local/clash-custom.yaml`：
 
 1. 将用户 `proxy-providers` 合并入根级 `proxy-providers`，合理配置 `additional-prefix` 与 `health-check`。
-2. 将用户 `proxies` 合并入根级 `proxies`；若用户需要把某几个自定义节点组成 `fallback` 主力组，可按 `examples/personal-override.example.yaml` 在本地追加该分组，并确保节点名排在 `⚡️ 自动选择` 之前。
+2. 将用户 `proxies` 合并入根级 `proxies`；若存在静态节点，务必执行与 `dist/hako-override.js` 一致的 v2.2 本机动态组装（可优先使用 `dist/hako-override.js` 的 `main(config)` 处理合并后的配置对象，或按同款规则生成 `优先自建` / `家宽` / `家宽中转`、将家宽/链式节点 `dialer-proxy` 对齐为 `"家宽中转"`、插入对应 `select` 组，并隔离 8 个底层池防回环；纯机场用户保持 22 组零私有空组）。如用户额外指定自定义 `fallback` 组名，再按 `examples/personal-override.example.yaml` 追加，并确保自建节点名排在 `自动选择` 之前。
 3. 模板已默认内置农行防检测与关闭 `tun.enable: false`；若用户需要前置个人规则、开启 `tun.enable: true` 或提供个人 DoH URL，按用户指定同步写入并在 `dns.nameserver` 首位插入。
 
 ### 4. 本地校验
