@@ -23,9 +23,9 @@
 |---|---|---|---|
 | **P1 防误杀与精准去广告** | 农行 `msmp` 置顶防检测；`AdRules (.mrs)` + `reject`、精准拦截海外代理侧 `QUIC (UDP 443)` 置后于核心直连与学术域 | `REJECT` / `广告过滤` | `REJECT`（置于金融、核心直连与学术域之后，不误伤国内应用） |
 | **P2 学术三层分流** | `Google Scholar` + 21 条 `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 代理；22 条生信与开放科研增量域、`scholar-cn`/`scholar-!cn (.mrs)`、4 条 `Zotero`/`EndNote` 进程 | `谷歌服务` / `节点选择`<br>`学术直连` | 受限检索固定走代理；出版商与文献库进 `学术直连`（默认 `DIRECT`，支持一键切代理或切 `优先自建`） |
-| **P3 AI 全域路由** | 30 条零重叠 AI 增量域（Apple AI / Claude MCP / Antigravity / NotebookLM / Hailuo）、`category-ai-!cn (.mrs)`、`car-ai-process` 14 条桌面 AI 进程（域名与进程拆分托管） | `AI` | 纯机场默认 `节点选择` / `自动选择`；本机含家宽或链式节点时自动将 `家宽` 置为 `AI` 首位 |
-| **P4 国内 CDN 与海外专项** | `tencent`、`chinamobile`、`Apple-CN`、`Microsoft@CN`、`Steam@CN`、`GooglePlay@CN` 与 `WeChat`/`OneDrive` 进程先直连；`Telegram`、`GitHub`、`YouTube`、`TikTok`、`X`、`Google`、`Apple`、`Microsoft`、IP 泄露检测域 | `DIRECT` / `全局直连` 与对应 8 个专项组 | 国内服务与 CDN 直连；`微软服务` 默认 `全局直连 -> 节点选择`，其余专项默认 `节点选择`（可按需置入 `优先自建` / `家宽`） |
-| **P5 通用海外与国内域名** | `gfw (.mrs)` + `geolocation-!cn (.mrs)`；`.cn` + `cn-domain (.mrs)` | `节点选择` / `全局直连` | `自动选择`、6 大地区组与 `其他地区`；`.cn` 走 `全局直连` |
+| **P3 AI 全域路由** | 30 条零重叠 AI 增量域（Apple AI / Claude MCP / Antigravity / NotebookLM / Hailuo）、`category-ai-!cn (.mrs)`、`car-ai-process` 14 条桌面 AI 进程（域名与进程拆分托管） | `AI` | 纯机场默认 `节点选择` / `自动选择`（可选手动 `机场家宽`）；本机含静态家宽时自动将 `家宽` 置为 `AI` 首位 |
+| **P4 国内 CDN 与海外专项** | `tencent`、`chinamobile`、`Apple-CN`、`Microsoft@CN`、`Steam@CN`、`GooglePlay@CN` 与 `WeChat`/`OneDrive` 进程先直连；`Telegram`、`GitHub`、`YouTube`、`TikTok`、`X`、`Google`、`Apple`、`Microsoft`、IP 泄露检测域 | `DIRECT` / `全局直连` 与对应 8 个专项组 | 国内服务与 CDN 直连；`微软服务` 默认 `全局直连 -> 节点选择`，其余专项默认 `节点选择`（可按需置入 `优先自建` / `家宽` / `机场家宽`） |
+| **P5 通用海外与国内域名** | `gfw (.mrs)` + `geolocation-!cn (.mrs)`；`.cn` + `cn-domain (.mrs)` | `节点选择` / `全局直连` | `自动选择`、6 大地区组、`其他地区` 与手动 `机场家宽`；`.cn` 走 `全局直连` |
 | **P6 纯 IP 置底与兜底** | `private-ip`、`telegram-ip`、`cn-ip`、`GEOIP(LAN, CN)`（纯 IP 置底且全带 `no-resolve`）；末尾 `MATCH` | 直连 IP → `DIRECT` / `全局直连`<br>`MATCH` → `漏网之鱼` | 纯 IP 置底避免域名阶段 DNS 泄露；`MATCH` 默认 `自动选择` |
 
 ---
@@ -55,6 +55,13 @@
 > [!NOTE]
 > - **备用 GitHub Raw 地址**（发布页「更多选项」也可一键切换）：`https://raw.githubusercontent.com/guoyingwei6/clash-academic-rules/main/dist/<文件名>`。
 > - **本地添加个人例外规则**：在 Clash.app 的 **「配置 → 自定义规则」** 本地添加即可，规则方案自动更新时不会被覆盖。
+
+### 自动更新周期
+
+- **GitHub 仓库与发布页构建**：每次 `push` 到 `main` 会立即触发构建与校验；即使没有提交，每天**北京时间 18:30（UTC 10:30）**也会自动重建一次并同步 GitHub Pages。
+- **36 个 Clash 规则集（27 上游 + 9 自托管）**：全部配置 `interval: 86400`（每 **24 小时**），客户端运行期间会自动静默拉取最新域名/IP 规则，无需手动点更新。
+- **节点测速与 Tab 2 订阅**：健康检查默认 `interval: 300`（**5 分钟**、`lazy: true`），网页 Tab 2 导出的 `proxy-providers` 设为 `interval: 3600`（**1 小时**）。
+- **规则方案 / 覆写脚本 / Shadowrocket `.conf` 本体**：配置文件自身何时重新下载由客户端决定（Hako / Verge / Party / 小火箭均可在对应配置页开启自动更新）；仅当你修改了策略组结构或覆写脚本代码时，在客户端点一次更新即可立即同步。
 
 ---
 
@@ -170,6 +177,7 @@ python3 scripts/check_config.py <你的合并配置文件.yaml>
 ## 致谢
 
 - [MetaCubeX / mihomo](https://github.com/MetaCubeX/mihomo) 与 [MetaCubeX / meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) — Mihomo 内核与每日更新 `.mrs` 规则集
-- [Cats-Team / AdRules](https://github.com/Cats-Team/AdRules) 与 [Loyalsoldier / clash-rules](https://github.com/Loyalsoldier/clash-rules) — 去广告与基础规则集合
+- [Cats-Team / AdRules](https://github.com/Cats-Team/AdRules)、[Loyalsoldier / clash-rules](https://github.com/Loyalsoldier/clash-rules) 与 [Loyalsoldier / surge-rules](https://github.com/Loyalsoldier/surge-rules) — Clash 与 Shadowrocket 去广告及基础规则集合
+- [blackmatrix7 / ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) — Shadowrocket 学术、AI 与各专项古典规则集
 - [SukkaW / Surge](https://github.com/SukkaW/Surge)、[powerfullz / override-rules](https://github.com/powerfullz/override-rules) 与 [n0de-sudo / Perfect-Rules](https://github.com/n0de-sudo/Perfect-Rules) — 纯域名优先防泄露架构、AI 域名整理与地区排除思路参考
 - [LOWERTOP / Shadowrocket](https://github.com/LOWERTOP/Shadowrocket) — 代理侧 QUIC 与国内金融直连防误杀思路参考
