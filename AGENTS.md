@@ -35,7 +35,7 @@
 | `rule-providers.yaml` | MetaCubeX（`.mrs`）、Cats-Team AdRules（`.mrs`）与 Loyalsoldier 共 27 个每日更新规则集合声明 |
 | `groups.yaml` | 23 个纯文字通用策略组定义（17 个可见组含「学术直连」「地区选择」「机场家宽」+ 6 个 `hidden: true` 地区 `url-test` 池；统一采用 `clash-verge-rev` SVG 图标）；仅 8 个底层池（7 个常规测速/地区池 + 1 个手动 `机场家宽`）开启 `include-all` + `exclude-type: Direct`（韩国节点并入 `其他地区`，常规池保留 `免费` 并跳过 `家宽/住宅/落地/residential`；`机场家宽` 专门收录机场家宽节点） |
 | `remove_groups.conf` | 需要从输出配置中移除的低频策略组清单（一行一个） |
-| `rules/direct-core.txt` | 11 条前置核心直连规则（极光推送、内网/CGNAT CIDR、五大银行、iCost；已剔除被 `tencent`/`private-domain` 覆盖项） |
+| `rules/direct-core.txt` | 14 条前置核心直连规则（极光推送、内网/CGNAT CIDR、五大银行、iCost、微信公众号流量主/广告后台白名单；已剔除被 `tencent`/`private-domain` 覆盖项） |
 | `rules/academic-proxy.txt` | 21 条受限文献检索与学术镜像域名（`Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib`，走 `节点选择`） |
 | `rules/academic-extra.txt` | 22 条生信数据库与开放科研增量域名（已剔除与 MetaCubeX `scholar-cn`/`!cn` 重合及父子冗余，走 `学术直连`） |
 | `rules/process-academic.txt` | 4 条文献管理桌面进程规则（`Zotero` / `EndNote`，走 `学术直连`） |
