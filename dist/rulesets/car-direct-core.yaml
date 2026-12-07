@@ -14,3 +14,5 @@ payload:
 - DOMAIN-SUFFIX,e.qq.com
 - DOMAIN-SUFFIX,wximg.wxs.qq.com
 - DOMAIN-SUFFIX,wxa.wxs.qq.com
+- DOMAIN,dns.weixin.qq.com
+- DOMAIN,dns.weixin.qq.com.cn
