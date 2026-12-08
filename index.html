@@ -1106,7 +1106,7 @@
 
             <p class="plain-note">注意：clash:// 与 hako://install-config 会以独立配置（Profile）导入且不含节点，仅适用于支持从配置复制规则的客户端；Shadowrocket 请先在首页导入节点再一键安装配置。</p>
 
-            <p class="plain-note">自动更新：36 个规则集每 24 小时由内核静默拉新，仓库每日 18:30 (UTC+8) 定时重建并同步 Pages；仅在策略组结构或覆写脚本更新时，需在客户端点一次刷新或开启客户端定时更新。</p>
+            <p class="plain-note">自动更新：35 个规则集每 24 小时由内核静默拉新，仓库每日 18:30 (UTC+8) 定时重建并同步 Pages；仅在策略组结构或覆写脚本更新时，需在客户端点一次刷新或开启客户端定时更新。</p>
 
             <p class="plain-note">模块说明：<code>unlock-check.sgmodule</code>（<code>AI &amp; Media Unlock Check</code>）在 iPhone / Mac Clash.app 与 Shadowrocket 均可用，免 HTTPS 解密、零后台常驻（导入后点进模块详情 Panels 刷新，按当前生效路由探测解锁）；<code>ios-app-adblock.sgmodule</code>（<code>iOS App AdBlock Lite</code>）仅限 iPhone 使用，需在手机端开启 HTTPS 解密并完成系统根证书信任。Mac 桌面端建议关闭 HTTPS 解密、仅启用上述 2 个免解密模块即可；其余需 HTTPS 解密的镜像模块建议仅在 iPhone 开启。</p>
 
@@ -1245,10 +1245,17 @@
       var PROVIDER_ISOLATED_SET = {};
       PROVIDER_ISOLATED_GROUP_NAMES.forEach(function (n) { PROVIDER_ISOLATED_SET[n] = true; });
       var RESIDENTIAL_NAME_RE = /家宽|住宅|落地|residential/i;
+      var UDP_QUIC_PROTOCOLS = {
+        hysteria2: true,
+        hysteria: true,
+        tuic: true,
+        wireguard: true,
+        masque: true
+      };
       var DEFAULT_CUSTOM_NODES_HINT = '支持任意节点命名：纯机场保持 23 组零空组（含手动「机场家宽」）；普通自建自动生成「优先自建」并置入「节点选择」首位；带 dialer-proxy 或命中家宽/住宅/落地/residential 关键词的节点自动生成「家宽」与「家宽中转」（自动对齐 dialer-proxy 为 "家宽中转" 并置入「AI」首位，与「机场家宽」完全隔离）。';
       var CLIENT_NOTES = {
         hako: '本链接仅提供纯规则（不含节点、默认关闭 TUN）：手动 <code>select</code> 策略组采用纯分层引用，不会用 100+ 机场单节点刷屏。<strong>Clash.app（Hako）</strong> 请在「规则库 → 添加规则方案 → 通过链接导入」粘贴上方纯规则链接，到「配置」绑定个人「节点库」，再到「覆写脚本 → 添加脚本 → 链接」填入 Hako 覆写脚本（自动补齐 DNS / QUIC 嗅探，按本机静态节点动态组装「优先自建」「家宽」「家宽中转」，并将「机场家宽」与本机静态节点隔离）；后续更新点「规则库 → 更新」与「覆写脚本 → 全部更新」并重载配置即可。如需隐藏分组 SVG 图标，在代理页显示设置把 Type Icons 设为 None。',
-        clash: '<strong>Clash Verge Rev</strong> 请在「订阅」右键订阅配置 → 编辑或设为全局扩展脚本（JavaScript），粘贴上方脚本链接；<strong>Mihomo Party（Clash Party）</strong> 请在「覆写 → 新建远程覆写（JavaScript）」填入上方链接并启用。脚本完整注入 23 组科研/AI 分层策略组、45 条规则、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关；单机场订阅保持零私有空组（绝不误建「优先自建」），有 <code>proxy-providers</code> + 本机静态节点时自动组装「优先自建」「家宽」「家宽中转」。<strong>FlClash / CMFA</strong> 不支持远程 JS 覆写，请点击下方「前往本地合并节点」导出完整 YAML。',
+        clash: '<strong>Clash Verge Rev</strong> 请在「订阅」右键订阅配置 → 编辑或设为全局扩展脚本（JavaScript），粘贴上方脚本链接；<strong>Mihomo Party（Clash Party）</strong> 请在「覆写 → 新建远程覆写（JavaScript）」填入上方链接并启用。脚本完整注入 23 组科研/AI 分层策略组、44 条规则、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关；单机场订阅保持零私有空组（绝不误建「优先自建」），有 <code>proxy-providers</code> + 本机静态节点时自动组装「优先自建」「家宽」「家宽中转」。<strong>FlClash / CMFA</strong> 不支持远程 JS 覆写，请点击下方「前往本地合并节点」导出完整 YAML。',
         shadowrocket: '<strong>Shadowrocket（小火箭）</strong> 请先在首页导入自己的机场或自建节点，再点击上方「导入到 Shadowrocket」或「配置 → + → 从 URL 下载」安装远程配置并切换使用。配置由 <code>custom/</code> 单一源码同源编译，完整复刻 23 组科研直连 / AI / 专项服务 / 手动「机场家宽」分组、「免费」节点参与测速、公共加密 DoH（直连域名自动走系统 DNS）与代理侧 QUIC 阻断，不含任何个人隐私或 CA 证书（<code>[MITM]</code> 默认关闭）。'
       };
 
@@ -2040,10 +2047,26 @@
         return cleaned.slice(0, idx + 1).concat(additions, cleaned.slice(idx + 1));
       }
 
+      function sortSelfHostedByProtocol(names, typeMap) {
+        var tcpTier = [];
+        var udpTier = [];
+        for (var i = 0; i < names.length; i++) {
+          var name = names[i];
+          var proto = typeMap && Object.prototype.hasOwnProperty.call(typeMap, name) ? typeMap[name] : '';
+          if (Object.prototype.hasOwnProperty.call(UDP_QUIC_PROTOCOLS, proto)) {
+            udpTier.push(name);
+          } else {
+            tcpTier.push(name);
+          }
+        }
+        return tcpTier.concat(udpTier);
+      }
+
       function applyDynamicGroups(baseGroups, constants, validProviders, customItems) {
         var groups = JSON.parse(JSON.stringify(baseGroups));
         var infoRe = compileGoRegex(constants && constants.info_exclude_regex);
         var hc = (constants && constants.health_check) || {};
+        var selfHc = (constants && constants.self_hosted_health_check) || {};
         var hasProviders = validProviders.length > 0;
 
         var directItems = [];
@@ -2059,7 +2082,15 @@
         });
 
         var hasUpstream = hasProviders || directItems.length > 0;
-        var directNames = directItems.map(function (it) { return it.name; });
+        var directTypeMap = Object.create(null);
+        var directNames = [];
+        directItems.forEach(function (it) {
+          if (!Object.prototype.hasOwnProperty.call(directTypeMap, it.name)) {
+            directTypeMap[it.name] = String(it.type || '').trim().toLowerCase();
+            directNames.push(it.name);
+          }
+        });
+        directNames = sortSelfHostedByProtocol(directNames, directTypeMap);
         var resNames = residentialItems.map(function (it) { return it.name; });
         var resNameSet = {};
         resNames.forEach(function (n) { resNameSet[n] = true; });
@@ -2094,11 +2125,11 @@
           selfGroup = {
             name: '优先自建',
             type: 'fallback',
-            url: hc.url || 'https://www.gstatic.com/generate_204',
-            interval: hc.interval != null ? hc.interval : 300,
-            timeout: hc.timeout != null ? hc.timeout : 3000,
-            lazy: hc.lazy != null ? hc.lazy : true,
-            'max-failed-times': hc['max-failed-times'] != null ? hc['max-failed-times'] : 3,
+            url: selfHc.url || hc.url || 'https://www.gstatic.com/generate_204',
+            interval: selfHc.interval != null ? selfHc.interval : 60,
+            timeout: selfHc.timeout != null ? selfHc.timeout : 5000,
+            lazy: selfHc.lazy != null ? selfHc.lazy : false,
+            'max-failed-times': selfHc['max-failed-times'] != null ? selfHc['max-failed-times'] : 2,
             icon: DYNAMIC_ICONS['优先自建'],
             hidden: hc.hidden != null ? hc.hidden : false,
             proxies: directNames.slice()

@@ -99,6 +99,12 @@ jobs:
                   raise SystemExit(f"check_config.py failed for scenario: {label}")
 
           base_cfg = yaml.safe_load(base_yaml)
+          assert "tcp-fast-open" not in base_cfg, "dead top-level tcp-fast-open must be removed"
+          assert "reject" not in base_cfg["rule-providers"], "duplicate reject provider must be removed"
+          assert "applications" in base_cfg["rule-providers"] and "adrules" in base_cfg["rule-providers"]
+          assert len(base_cfg["rule-providers"]) == 35, f"expected 35 rule-providers, got {len(base_cfg['rule-providers'])}"
+          assert len(base_cfg["rules"]) == 44, f"expected 44 rules, got {len(base_cfg['rules'])}"
+          assert "RULE-SET,reject,广告过滤" not in base_cfg["rules"]
           Path(workdir, "airport-sub.yaml").write_text(
               "proxies:\n"
               "  - { name: '🇭🇰 HK-01', type: ss, server: 198.51.100.1, port: 443, cipher: aes-128-gcm, password: test }\n"
@@ -123,6 +129,9 @@ jobs:
           cfg_vps = copy.deepcopy(base_cfg)
           cfg_vps["proxy-providers"] = copy.deepcopy(provider_block)
           cfg_vps["proxies"] = [
+              {"name": "TUIC-1", "type": "tuic", "server": "198.51.100.10", "port": 443, "uuid": "11111111-1111-1111-1111-111111111111", "password": "test"},
+              {"name": "Hy2-1", "type": "hysteria2", "server": "198.51.100.11", "port": 443, "password": "test"},
+              {"name": "VLESS-1", "type": "vless", "server": "198.51.100.12", "port": 443, "uuid": "11111111-1111-1111-1111-111111111111"},
               {"name": "MyCustomVPS", "type": "ss", "server": "198.51.100.3", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
               {"name": "官网: example.com", "type": "ss", "server": "198.51.100.9", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
           ]
@@ -185,9 +194,15 @@ jobs:
               assert.strictEqual(byName(groups, '机场家宽')['include-all'], true);
               assert(!ctx.AUTO_EXCLUDE_REGEX.includes('免费'), '免费 nodes must not be excluded');
             } else if (label === 'override-airport-plus-vps') {
+              assert.strictEqual(out['tcp-fast-open'], undefined, 'tcp-fast-open must be absent');
               assert(names.includes('优先自建') && !names.includes('家宽') && !names.includes('家宽中转'));
               assert.strictEqual(names.indexOf('优先自建'), names.indexOf('节点选择') + 1);
-              assert.deepStrictEqual(byName(groups, '优先自建').proxies, ['MyCustomVPS']);
+              const selfGrp = byName(groups, '优先自建');
+              assert.deepStrictEqual(selfGrp.proxies, ['VLESS-1', 'MyCustomVPS', 'TUIC-1', 'Hy2-1']);
+              assert.strictEqual(selfGrp.interval, 60);
+              assert.strictEqual(selfGrp.timeout, 5000);
+              assert.strictEqual(selfGrp['max-failed-times'], 2);
+              assert.strictEqual(selfGrp.lazy, false);
               assert.strictEqual(byName(groups, '节点选择').proxies[0], '优先自建');
               assert.strictEqual(byName(groups, '自动选择')['include-all'], undefined);
               assert.strictEqual(byName(groups, '自动选择')['include-all-providers'], true);
@@ -279,6 +294,7 @@ jobs:
                   {
                       "proxy-providers": copy.deepcopy(provider_block),
                       "proxies": [
+                          {"name": "TUIC-1", "type": "tuic", "server": "198.51.100.10", "port": 443, "uuid": "11111111-1111-1111-1111-111111111111", "password": "test"},
                           {"name": "MyCustomVPS", "type": "ss", "server": "198.51.100.3", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
                           {"name": "🇺🇸 家宽落地", "type": "socks5", "server": "198.51.100.4", "port": 1080, "username": "u", "password": "p", "udp": True, "dialer-proxy": "自动选择"},
                       ],
@@ -326,9 +342,20 @@ jobs:
                 assert(String(byName(groups, pname)['exclude-filter'] || '').includes('MyChainedRes'), pname + ' must exclude MyChainedRes');
               }
             } else if (label === 'clash-override-providers-vps-res') {
+              assert.strictEqual(out['tcp-fast-open'], undefined);
+              assert.strictEqual(Object.keys(out['rule-providers']).length, 35);
+              assert.strictEqual(out.rules.length, 44);
+              assert(!('reject' in out['rule-providers']));
+              assert('applications' in out['rule-providers'] && 'adrules' in out['rule-providers']);
               assert.strictEqual(groups.length, 26);
               assert(names.includes('优先自建') && names.includes('家宽') && names.includes('家宽中转'));
-              assert(!byName(groups, '优先自建').proxies.includes('自动选择'));
+              const selfGrp = byName(groups, '优先自建');
+              assert.deepStrictEqual(selfGrp.proxies, ['MyCustomVPS', 'TUIC-1']);
+              assert(!selfGrp.proxies.includes('自动选择'));
+              assert.strictEqual(selfGrp.interval, 60);
+              assert.strictEqual(selfGrp.timeout, 5000);
+              assert.strictEqual(selfGrp['max-failed-times'], 2);
+              assert.strictEqual(selfGrp.lazy, false);
               assert.strictEqual(byName(groups, '家宽中转').proxies.length, 7);
               for (const pname of isoPools) {
                 assert.strictEqual(byName(groups, pname)['include-all'], undefined);
@@ -372,6 +399,8 @@ jobs:
                   raise SystemExit(f"PROCESS-NAME found in Shadowrocket ruleset: {srf}")
 
           sr_conf = Path("dist/shadowrocket-academic.conf").read_text(encoding="utf-8")
+          assert "Loyalsoldier/surge-rules@release/ruleset/reject.txt" not in sr_conf, "duplicate Shadowrocket reject.txt must be removed"
+          assert "Cats-Team/AdRules@main/adrules.list" in sr_conf, "Shadowrocket must keep AdRules"
           import re as _re
           sr_filters = {}
           for ln in sr_conf.splitlines():

@@ -137,7 +137,6 @@ var DEFAULT_SNIFFER = {
 var DEFAULT_GENERAL = {
   "unified-delay": true,
   "tcp-concurrent": true,
-  "tcp-fast-open": true,
   "find-process-mode": "strict",
   "geodata-loader": "memconservative",
   "geosite-matcher": "succinct",
@@ -150,12 +149,20 @@ var DEFAULT_PROFILE = {
   "store-fake-ip": true
 };
 
-var DEFAULT_HEALTH_CHECK = {
+var SELF_HOSTED_HEALTH_CHECK = {
   "url": "https://www.gstatic.com/generate_204",
-  "interval": 300,
-  "timeout": 3000,
-  "lazy": true,
-  "max-failed-times": 3
+  "interval": 60,
+  "timeout": 5000,
+  "lazy": false,
+  "max-failed-times": 2
+};
+
+var UDP_QUIC_PROTOCOLS = {
+  hysteria2: true,
+  hysteria: true,
+  tuic: true,
+  wireguard: true,
+  masque: true
 };
 
 var INFO_EXCLUDE_JS_PATTERN = "官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website";
@@ -324,6 +331,21 @@ function insertAfterAnchor(list, anchor, items) {
   return cleaned.slice(0, idx + 1).concat(cleanItems, cleaned.slice(idx + 1));
 }
 
+function sortSelfHostedByProtocol(names, typeMap) {
+  var tcpTier = [];
+  var udpTier = [];
+  for (var i = 0; i < names.length; i++) {
+    var name = names[i];
+    var proto = typeMap && hasOwn(typeMap, name) ? typeMap[name] : '';
+    if (hasOwn(UDP_QUIC_PROTOCOLS, proto)) {
+      udpTier.push(name);
+    } else {
+      tcpTier.push(name);
+    }
+  }
+  return tcpTier.concat(udpTier);
+}
+
 function isGroupReferencedOutsideResidential(groupName, groups, rules, proxies) {
   for (var r = 0; r < rules.length; r++) {
     if (getRuleTarget(rules[r]) === groupName) {
@@ -395,6 +417,7 @@ function main(config, profileName) {
   var directProxies = [];
   var directNames = [];
   var directNameMap = Object.create(null);
+  var directTypeMap = Object.create(null);
   var otherUpstreamCount = 0;
 
   for (var i = 0; i < rawProxies.length; i++) {
@@ -420,6 +443,7 @@ function main(config, profileName) {
       directProxies.push(px);
       if (!hasOwn(directNameMap, pName)) {
         directNameMap[pName] = true;
+        directTypeMap[pName] = pType;
         directNames.push(pName);
       }
     } else {
@@ -506,13 +530,13 @@ function main(config, profileName) {
     var hcKeys = ['url', 'interval', 'timeout', 'lazy', 'max-failed-times'];
     for (var h = 0; h < hcKeys.length; h++) {
       var hk = hcKeys[h];
-      if (hasOwn(DEFAULT_HEALTH_CHECK, hk)) {
-        selfHostedGroup[hk] = DEFAULT_HEALTH_CHECK[hk];
+      if (hasOwn(SELF_HOSTED_HEALTH_CHECK, hk)) {
+        selfHostedGroup[hk] = SELF_HOSTED_HEALTH_CHECK[hk];
       }
     }
     selfHostedGroup.hidden = false;
     selfHostedGroup.icon = ICON_SELFHOSTED;
-    selfHostedGroup.proxies = directNames.slice();
+    selfHostedGroup.proxies = sortSelfHostedByProtocol(directNames, directTypeMap);
 
     var nodeSelectIdx = findGroupIndex(groups, '节点选择');
     if (nodeSelectIdx !== -1) {

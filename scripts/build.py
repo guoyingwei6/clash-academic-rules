@@ -668,6 +668,14 @@ def render_yaml_document(header_text: str, config: dict[str, Any]) -> str:
     return header_text.rstrip() + "\n\n" + body
 
 
+SELF_HOSTED_HEALTH_CHECK_OVERRIDES: dict[str, Any] = {
+    "interval": 60,
+    "timeout": 5000,
+    "lazy": False,
+    "max-failed-times": 2,
+}
+
+
 def _render_override_js(
     date_str: str,
     general_cfg: dict[str, Any],
@@ -688,10 +696,9 @@ def _render_override_js(
     auto_exclude_regex = str(constants.get("auto_exclude_regex") or "")
     info_exclude_js_pattern = re.sub(r"^\(\?i\)", "", info_exclude_regex)
     health_defaults = dict(constants.get("health_check") or {})
-    health_check_payload = {
-        k: health_defaults[k]
-        for k in ("url", "interval", "timeout", "lazy", "max-failed-times")
-        if k in health_defaults
+    self_hosted_health_check_payload = {
+        "url": health_defaults.get("url", "https://www.gstatic.com/generate_204"),
+        **SELF_HOSTED_HEALTH_CHECK_OVERRIDES,
     }
     dns_payload = dict(dns_cfg.get("dns") or {})
     sniffer_payload = dict(general_cfg.get("sniffer") or {})
@@ -702,7 +709,6 @@ def _render_override_js(
         for k in (
             "unified-delay",
             "tcp-concurrent",
-            "tcp-fast-open",
             "find-process-mode",
             "geodata-loader",
             "geosite-matcher",
@@ -734,7 +740,7 @@ def _render_override_js(
 // 仓库：https://github.com/guoyingwei6/clash-academic-rules
 // 说明：
 // 1. 在 Clash Verge Rev（「订阅」右键 → 编辑/全局扩展脚本）或 Mihomo Party（「覆写」→ 添加远程覆写）引入本脚本；
-//    可完整注入 23 组学术/AI 分层策略组、45 条规则、rule-providers、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关。
+//    可完整注入 23 组学术/AI 分层策略组、44 条规则、rule-providers、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关。
 // 2. 自动适配两种常见结构：
 //    - 单机场订阅（无 proxy-providers，所有机场节点都在 proxies）：保持纯分层 23 组零私有空组，绝不误建「优先自建」；仅当节点显式携带 dialer-proxy 时才生成「家宽」与「家宽中转」并隔离底层池。
 //    - 多订阅（proxy-providers）+ 本机静态自建/家宽：按需动态生成「优先自建」「家宽」「家宽中转」，并将 8 个底层订阅池切换为 include-all-providers: true 隔离静态节点。"""
@@ -763,7 +769,15 @@ var DEFAULT_GENERAL = {json.dumps(general_scalars, ensure_ascii=False, indent=2)
 
 var DEFAULT_PROFILE = {json.dumps(profile_defaults, ensure_ascii=False, indent=2)};
 
-var DEFAULT_HEALTH_CHECK = {json.dumps(health_check_payload, ensure_ascii=False, indent=2)};
+var SELF_HOSTED_HEALTH_CHECK = {json.dumps(self_hosted_health_check_payload, ensure_ascii=False, indent=2)};
+
+var UDP_QUIC_PROTOCOLS = {{
+  hysteria2: true,
+  hysteria: true,
+  tuic: true,
+  wireguard: true,
+  masque: true
+}};
 
 var INFO_EXCLUDE_JS_PATTERN = {json.dumps(info_exclude_js_pattern, ensure_ascii=False)};
 
@@ -931,6 +945,21 @@ function insertAfterAnchor(list, anchor, items) {{
   return cleaned.slice(0, idx + 1).concat(cleanItems, cleaned.slice(idx + 1));
 }}
 
+function sortSelfHostedByProtocol(names, typeMap) {{
+  var tcpTier = [];
+  var udpTier = [];
+  for (var i = 0; i < names.length; i++) {{
+    var name = names[i];
+    var proto = typeMap && hasOwn(typeMap, name) ? typeMap[name] : '';
+    if (hasOwn(UDP_QUIC_PROTOCOLS, proto)) {{
+      udpTier.push(name);
+    }} else {{
+      tcpTier.push(name);
+    }}
+  }}
+  return tcpTier.concat(udpTier);
+}}
+
 function isGroupReferencedOutsideResidential(groupName, groups, rules, proxies) {{
   for (var r = 0; r < rules.length; r++) {{
     if (getRuleTarget(rules[r]) === groupName) {{
@@ -999,6 +1028,7 @@ function main(config, profileName) {{
   var directProxies = [];
   var directNames = [];
   var directNameMap = Object.create(null);
+  var directTypeMap = Object.create(null);
   var otherUpstreamCount = 0;
 
   for (var i = 0; i < rawProxies.length; i++) {{
@@ -1024,6 +1054,7 @@ function main(config, profileName) {{
       directProxies.push(px);
       if (!hasOwn(directNameMap, pName)) {{
         directNameMap[pName] = true;
+        directTypeMap[pName] = pType;
         directNames.push(pName);
       }}
     }} else {{
@@ -1110,13 +1141,13 @@ function main(config, profileName) {{
     var hcKeys = ['url', 'interval', 'timeout', 'lazy', 'max-failed-times'];
     for (var h = 0; h < hcKeys.length; h++) {{
       var hk = hcKeys[h];
-      if (hasOwn(DEFAULT_HEALTH_CHECK, hk)) {{
-        selfHostedGroup[hk] = DEFAULT_HEALTH_CHECK[hk];
+      if (hasOwn(SELF_HOSTED_HEALTH_CHECK, hk)) {{
+        selfHostedGroup[hk] = SELF_HOSTED_HEALTH_CHECK[hk];
       }}
     }}
     selfHostedGroup.hidden = false;
     selfHostedGroup.icon = ICON_SELFHOSTED;
-    selfHostedGroup.proxies = directNames.slice();
+    selfHostedGroup.proxies = sortSelfHostedByProtocol(directNames, directTypeMap);
 
     var nodeSelectIdx = findGroupIndex(groups, '节点选择');
     if (nodeSelectIdx !== -1) {{
@@ -1450,7 +1481,6 @@ def render_shadowrocket_conf(
         "# 3. 私有网络与去广告",
         f"RULE-SET,{jsd}/Loyalsoldier/surge-rules@release/ruleset/private.txt,DIRECT",
         f"RULE-SET,{jsd}/Cats-Team/AdRules@main/adrules.list,广告过滤",
-        f"RULE-SET,{jsd}/Loyalsoldier/surge-rules@release/ruleset/reject.txt,广告过滤",
         "# 4. AI 全域路由",
         sr_ruleset("car-ai-domains", "AI"),
         f"RULE-SET,{jsd}/blackmatrix7/ios_rule_script@master/rule/Shadowrocket/OpenAI/OpenAI.list,AI",
@@ -1930,6 +1960,12 @@ def build_all() -> None:
             "info_exclude_regex": constants.get("info_exclude_regex", ""),
             "auto_exclude_regex": constants.get("auto_exclude_regex", ""),
             "health_check": constants.get("health_check", {}),
+            "self_hosted_health_check": {
+                "url": (constants.get("health_check") or {}).get(
+                    "url", "https://www.gstatic.com/generate_204"
+                ),
+                **SELF_HOSTED_HEALTH_CHECK_OVERRIDES,
+            },
         },
         "stats": {
             "groups": len(compiled_groups),

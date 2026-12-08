@@ -6,13 +6,6 @@ rule-providers:
     behavior: domain
     url: https://fastly.jsdelivr.net/gh/Cats-Team/AdRules@main/adrules-mihomo.mrs
     path: ./ruleset/adrules/adrules-mihomo.mrs
-  reject:
-    type: http
-    format: yaml
-    interval: 86400
-    behavior: domain
-    url: https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt
-    path: ./ruleset/loyalsoldier/reject.yaml
   applications:
     type: http
     format: yaml

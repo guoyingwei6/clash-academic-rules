@@ -3,7 +3,7 @@
 // 仓库：https://github.com/guoyingwei6/clash-academic-rules
 // 说明：
 // 1. 在 Clash Verge Rev（「订阅」右键 → 编辑/全局扩展脚本）或 Mihomo Party（「覆写」→ 添加远程覆写）引入本脚本；
-//    可完整注入 23 组学术/AI 分层策略组、45 条规则、rule-providers、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关。
+//    可完整注入 23 组学术/AI 分层策略组、44 条规则、rule-providers、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关。
 // 2. 自动适配两种常见结构：
 //    - 单机场订阅（无 proxy-providers，所有机场节点都在 proxies）：保持纯分层 23 组零私有空组，绝不误建「优先自建」；仅当节点显式携带 dialer-proxy 时才生成「家宽」与「家宽中转」并隔离底层池。
 //    - 多订阅（proxy-providers）+ 本机静态自建/家宽：按需动态生成「优先自建」「家宽」「家宽中转」，并将 8 个底层订阅池切换为 include-all-providers: true 隔离静态节点。
@@ -136,7 +136,6 @@ var DEFAULT_SNIFFER = {
 var DEFAULT_GENERAL = {
   "unified-delay": true,
   "tcp-concurrent": true,
-  "tcp-fast-open": true,
   "find-process-mode": "strict",
   "geodata-loader": "memconservative",
   "geosite-matcher": "succinct",
@@ -149,12 +148,20 @@ var DEFAULT_PROFILE = {
   "store-fake-ip": true
 };
 
-var DEFAULT_HEALTH_CHECK = {
+var SELF_HOSTED_HEALTH_CHECK = {
   "url": "https://www.gstatic.com/generate_204",
-  "interval": 300,
-  "timeout": 3000,
-  "lazy": true,
-  "max-failed-times": 3
+  "interval": 60,
+  "timeout": 5000,
+  "lazy": false,
+  "max-failed-times": 2
+};
+
+var UDP_QUIC_PROTOCOLS = {
+  hysteria2: true,
+  hysteria: true,
+  tuic: true,
+  wireguard: true,
+  masque: true
 };
 
 var INFO_EXCLUDE_JS_PATTERN = "官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|\\ball\\b|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website";
@@ -503,14 +510,6 @@ var BASE_RULE_PROVIDERS = {
     "url": "https://fastly.jsdelivr.net/gh/Cats-Team/AdRules@main/adrules-mihomo.mrs",
     "path": "./ruleset/adrules/adrules-mihomo.mrs"
   },
-  "reject": {
-    "type": "http",
-    "format": "yaml",
-    "interval": 86400,
-    "behavior": "domain",
-    "url": "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt",
-    "path": "./ruleset/loyalsoldier/reject.yaml"
-  },
   "applications": {
     "type": "http",
     "format": "yaml",
@@ -797,7 +796,6 @@ var BASE_RULES = [
   "RULE-SET,applications,DIRECT",
   "RULE-SET,private-domain,DIRECT",
   "RULE-SET,adrules,广告过滤",
-  "RULE-SET,reject,广告过滤",
   "AND,((NETWORK,UDP),(DST-PORT,443),(OR,((RULE-SET,youtube),(RULE-SET,google),(RULE-SET,ai),(RULE-SET,gfw),(RULE-SET,geolocation-not-cn)))),REJECT",
   "RULE-SET,car-ai-domains,AI",
   "RULE-SET,ai,AI",
@@ -973,6 +971,21 @@ function insertAfterAnchor(list, anchor, items) {
   return cleaned.slice(0, idx + 1).concat(cleanItems, cleaned.slice(idx + 1));
 }
 
+function sortSelfHostedByProtocol(names, typeMap) {
+  var tcpTier = [];
+  var udpTier = [];
+  for (var i = 0; i < names.length; i++) {
+    var name = names[i];
+    var proto = typeMap && hasOwn(typeMap, name) ? typeMap[name] : '';
+    if (hasOwn(UDP_QUIC_PROTOCOLS, proto)) {
+      udpTier.push(name);
+    } else {
+      tcpTier.push(name);
+    }
+  }
+  return tcpTier.concat(udpTier);
+}
+
 function isGroupReferencedOutsideResidential(groupName, groups, rules, proxies) {
   for (var r = 0; r < rules.length; r++) {
     if (getRuleTarget(rules[r]) === groupName) {
@@ -1045,6 +1058,7 @@ function main(config, profileName) {
   var directProxies = [];
   var directNames = [];
   var directNameMap = Object.create(null);
+  var directTypeMap = Object.create(null);
   var otherUpstreamCount = 0;
 
   for (var i = 0; i < rawProxies.length; i++) {
@@ -1070,6 +1084,7 @@ function main(config, profileName) {
       directProxies.push(px);
       if (!hasOwn(directNameMap, pName)) {
         directNameMap[pName] = true;
+        directTypeMap[pName] = pType;
         directNames.push(pName);
       }
     } else {
@@ -1156,13 +1171,13 @@ function main(config, profileName) {
     var hcKeys = ['url', 'interval', 'timeout', 'lazy', 'max-failed-times'];
     for (var h = 0; h < hcKeys.length; h++) {
       var hk = hcKeys[h];
-      if (hasOwn(DEFAULT_HEALTH_CHECK, hk)) {
-        selfHostedGroup[hk] = DEFAULT_HEALTH_CHECK[hk];
+      if (hasOwn(SELF_HOSTED_HEALTH_CHECK, hk)) {
+        selfHostedGroup[hk] = SELF_HOSTED_HEALTH_CHECK[hk];
       }
     }
     selfHostedGroup.hidden = false;
     selfHostedGroup.icon = ICON_SELFHOSTED;
-    selfHostedGroup.proxies = directNames.slice();
+    selfHostedGroup.proxies = sortSelfHostedByProtocol(directNames, directTypeMap);
 
     var nodeSelectIdx = findGroupIndex(groups, '节点选择');
     if (nodeSelectIdx !== -1) {

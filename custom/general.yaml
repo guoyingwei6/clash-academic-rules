@@ -2,7 +2,6 @@ mode: rule
 ipv6: false
 unified-delay: true
 tcp-concurrent: true
-tcp-fast-open: true
 find-process-mode: strict
 geodata-loader: memconservative
 geosite-matcher: succinct

@@ -1,4 +1,4 @@
-# 全局规则拼装管道（v2.2：自维护规则零重叠编译为自托管 RULE-SET，rules 精简为 45 条）
+# 全局规则拼装管道（v2.2：自维护规则零重叠编译为自托管 RULE-SET，rules 精简为 44 条）
 # 语法说明：@ruleset,<provider_name>,<source_file>,<target_policy>,<behavior>
 
 # 1. 前置防检测与核心直连（农行防检测置顶 + 内网/Tailscale/五大行/推送/记账）
@@ -17,7 +17,6 @@ RULE-SET,scholar-non-cn,学术直连
 RULE-SET,applications,DIRECT
 RULE-SET,private-domain,DIRECT
 RULE-SET,adrules,广告过滤
-RULE-SET,reject,广告过滤
 
 # 4. 阻断海外代理侧 QUIC (UDP 443) 握手卡顿，精准限定海外集合避免误伤国内应用
 AND,((NETWORK,UDP),(DST-PORT,443),(OR,((RULE-SET,youtube),(RULE-SET,google),(RULE-SET,ai),(RULE-SET,gfw),(RULE-SET,geolocation-not-cn)))),REJECT

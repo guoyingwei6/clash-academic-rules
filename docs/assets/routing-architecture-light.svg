@@ -18,7 +18,7 @@
 <rect x="0" y="0" width="1440" height="845" fill="url(#glow-a)"/>
 <rect x="0" y="0" width="1440" height="845" fill="url(#glow-b)"/>
 <text x="36" y="47" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.3" fill="#0F172A">Clash Academic Rules · 分流规则与路由全景图</text>
-<text x="36" y="73" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13" fill="#64748B">23 组纯分层（17 可见 + 6 隐藏地区池）× 45 条规则 · Clash / Shadowrocket 多端同源 + 本机按需组装</text>
+<text x="36" y="73" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="13" fill="#64748B">23 组纯分层（17 可见 + 6 隐藏地区池）× 44 条规则 · Clash / Shadowrocket 多端同源 + 本机按需组装</text>
 <rect x="830" y="35" width="98" height="28" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
 <circle cx="844" cy="49" r="4" fill="#E11D48"/>
 <text x="854" y="53" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" font-weight="600" fill="#334155">拦截 REJECT</text>
@@ -122,14 +122,14 @@
 <text x="52" y="708" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="12" fill="#334155">• 纯域名/进程前置，IP 统一置底</text>
 <text x="52" y="731" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="12" fill="#334155">• 精准拦截海外集合 QUIC UDP/443</text>
 <text x="52" y="754" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="12" fill="#334155">• IP-CIDR/GEO 全部启用 no-resolve</text>
-<text x="52" y="777" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="12" fill="#334155">• 27 个上游规则集 + 9 自托管集合</text>
+<text x="52" y="777" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="12" fill="#334155">• 26 个上游规则集 + 9 自托管集合</text>
 <rect x="52" y="788" width="198" height="20" rx="10.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="151.0" y="801.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.0" font-weight="600" fill="#64748B">MetaCubeX .mrs · AdRules .mrs</text>
 <clipPath id="clip_316_134"><rect x="316" y="134" width="396" height="96" rx="12"/></clipPath>
 <rect x="316" y="134" width="396" height="96" rx="12" fill="#FFFFFF" stroke="#DCE4EE" stroke-width="1.2" filter="url(#card-shadow)"/>
 <rect x="316" y="134" width="4.0" height="96" fill="#E11D48" clip-path="url(#clip_316_134)"/>
 <rect x="334" y="148" width="86" height="20" rx="10.0" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/><text x="377.0" y="161.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="10.5" font-weight="600" fill="#E11D48">P1 拦截与防误杀</text>
 <text x="430" y="163" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="14" font-weight="700" fill="#0F172A">置顶防检测 · 精准去广告与 QUIC</text>
-<text x="334" y="190" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#334155">农行 msmp 置顶拦截；AdRules (.mrs) + reject 置后于学术</text>
+<text x="334" y="190" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.8" fill="#334155">农行 msmp 置顶拦截；AdRules (.mrs) 去广告置后于学术</text>
 <text x="334" y="212" font-family="-apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif" font-size="11.5" fill="#64748B">精准阻断海外代理侧 UDP/443，避免误伤金融、学术与国内应用</text>
 <clipPath id="clip_316_244"><rect x="316" y="244" width="396" height="104" rx="12"/></clipPath>
 <rect x="316" y="244" width="396" height="104" rx="12" fill="#FFFFFF" stroke="#DCE4EE" stroke-width="1.2" filter="url(#card-shadow)"/>
