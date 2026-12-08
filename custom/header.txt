@@ -14,6 +14,6 @@
 # - 学术三层分流：Google Scholar + 21 条文献检索镜像自动走代理，22 条生信/开放学术增量域 + category-scholar-cn/!cn + Zotero/EndNote 进程汇入独立「学术直连」组（默认 DIRECT，支持一键切代理）
 # - AI 全域覆盖：30 条零重叠 AI 增量域名（Apple Intelligence / Claude MCP / Antigravity / NotebookLM / Hailuo）+ category-ai-!cn + 14 条桌面 AI 进程（域名与进程拆分自托管）
 # - 国内刚需与防误杀：农行 msmp 防检测 REJECT、Tailscale (100.64.0.0/10 + ts.net)、五大行/极光推送前置直连、Apple/Microsoft/Steam 国内 CDN 直连
-# - 全量 RULE-SET 封装：26 个上游集合（25 个 .mrs + 1 个 Loyalsoldier）+ 9 个零重叠自托管分流集（共 35 个 RULE-SET），23 个策略组，rules 精简为 44 条；精准屏蔽海外代理侧 QUIC (UDP/443)，纯 IP 置底并附带 no-resolve
-# - 分层 DNS + QUIC 嗅探：fake-ip（含 +.ts.net 豁免）+ direct-nameserver-follow-policy + 内网/ts.net/edu.cn 独占 system、国内 DoH 与海外 DoH 隔离分流；TUN 默认关闭（按需开启），预设内网与 Tailscale 旁路
+# - 全量 RULE-SET 封装：25 个上游集合（24 个 .mrs + 1 个 Loyalsoldier）+ 9 个零重叠自托管分流集（共 34 个 RULE-SET），23 个策略组，rules 精简为 42 条；精准屏蔽海外代理侧 QUIC (UDP/443)，纯 IP 置底并附带 no-resolve
+# - 分层 DNS + QUIC 嗅探：fake-ip（67 条去重白名单，零 geosite 依赖）+ direct-nameserver-follow-policy + rule-set:private-domain/ts.net 走 system、edu.cn 回退国内 DoH、海外 DoH 显式走「节点选择」；TUN 默认关闭（按需开启），预设内网与 Tailscale 旁路
 # ============================================================================

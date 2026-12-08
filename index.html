@@ -1106,7 +1106,7 @@
 
             <p class="plain-note">注意：clash:// 与 hako://install-config 会以独立配置（Profile）导入且不含节点，仅适用于支持从配置复制规则的客户端；Shadowrocket 请先在首页导入节点再一键安装配置。</p>
 
-            <p class="plain-note">自动更新：35 个规则集每 24 小时由内核静默拉新，仓库每日 18:30 (UTC+8) 定时重建并同步 Pages；仅在策略组结构或覆写脚本更新时，需在客户端点一次刷新或开启客户端定时更新。</p>
+            <p class="plain-note">自动更新：34 个规则集每 24 小时由内核静默拉新，仓库每日 18:30 (UTC+8) 定时重建并同步 Pages；仅在策略组结构或覆写脚本更新时，需在客户端点一次刷新或开启客户端定时更新。</p>
 
             <p class="plain-note">模块说明：<code>unlock-check.sgmodule</code>（<code>AI &amp; Media Unlock Check</code>）在 iPhone / Mac Clash.app 与 Shadowrocket 均可用，免 HTTPS 解密、零后台常驻（导入后点进模块详情 Panels 刷新，按当前生效路由探测解锁）；<code>ios-app-adblock.sgmodule</code>（<code>iOS App AdBlock Lite</code>）仅限 iPhone 使用，需在手机端开启 HTTPS 解密并完成系统根证书信任。Mac 桌面端建议关闭 HTTPS 解密、仅启用上述 2 个免解密模块即可；其余需 HTTPS 解密的镜像模块建议仅在 iPhone 开启。</p>
 
@@ -1250,12 +1250,13 @@
         hysteria: true,
         tuic: true,
         wireguard: true,
-        masque: true
+        masque: true,
+        shadowquic: true
       };
       var DEFAULT_CUSTOM_NODES_HINT = '支持任意节点命名：纯机场保持 23 组零空组（含手动「机场家宽」）；普通自建自动生成「优先自建」并置入「节点选择」首位；带 dialer-proxy 或命中家宽/住宅/落地/residential 关键词的节点自动生成「家宽」与「家宽中转」（自动对齐 dialer-proxy 为 "家宽中转" 并置入「AI」首位，与「机场家宽」完全隔离）。';
       var CLIENT_NOTES = {
         hako: '本链接仅提供纯规则（不含节点、默认关闭 TUN）：手动 <code>select</code> 策略组采用纯分层引用，不会用 100+ 机场单节点刷屏。<strong>Clash.app（Hako）</strong> 请在「规则库 → 添加规则方案 → 通过链接导入」粘贴上方纯规则链接，到「配置」绑定个人「节点库」，再到「覆写脚本 → 添加脚本 → 链接」填入 Hako 覆写脚本（自动补齐 DNS / QUIC 嗅探，按本机静态节点动态组装「优先自建」「家宽」「家宽中转」，并将「机场家宽」与本机静态节点隔离）；后续更新点「规则库 → 更新」与「覆写脚本 → 全部更新」并重载配置即可。如需隐藏分组 SVG 图标，在代理页显示设置把 Type Icons 设为 None。',
-        clash: '<strong>Clash Verge Rev</strong> 请在「订阅」右键订阅配置 → 编辑或设为全局扩展脚本（JavaScript），粘贴上方脚本链接；<strong>Mihomo Party（Clash Party）</strong> 请在「覆写 → 新建远程覆写（JavaScript）」填入上方链接并启用。脚本完整注入 23 组科研/AI 分层策略组、44 条规则、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关；单机场订阅保持零私有空组（绝不误建「优先自建」），有 <code>proxy-providers</code> + 本机静态节点时自动组装「优先自建」「家宽」「家宽中转」。<strong>FlClash / CMFA</strong> 不支持远程 JS 覆写，请点击下方「前往本地合并节点」导出完整 YAML。',
+        clash: '<strong>Clash Verge Rev</strong> 请在「订阅」右键订阅配置 → 编辑或设为全局扩展脚本（JavaScript），粘贴上方脚本链接；<strong>Mihomo Party（Clash Party）</strong> 请在「覆写 → 新建远程覆写（JavaScript）」填入上方链接并启用。脚本完整注入 23 组科研/AI 分层策略组、42 条规则、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关；单机场订阅保持零私有空组（绝不误建「优先自建」），有 <code>proxy-providers</code> + 本机静态节点时自动组装「优先自建」「家宽」「家宽中转」。<strong>FlClash / CMFA</strong> 不支持远程 JS 覆写，请点击下方「前往本地合并节点」导出完整 YAML。',
         shadowrocket: '<strong>Shadowrocket（小火箭）</strong> 请先在首页导入自己的机场或自建节点，再点击上方「导入到 Shadowrocket」或「配置 → + → 从 URL 下载」安装远程配置并切换使用。配置由 <code>custom/</code> 单一源码同源编译，完整复刻 23 组科研直连 / AI / 专项服务 / 手动「机场家宽」分组、「免费」节点参与测速、公共加密 DoH（直连域名自动走系统 DNS）与代理侧 QUIC 阻断，不含任何个人隐私或 CA 证书（<code>[MITM]</code> 默认关闭）。'
       };
 
@@ -1957,6 +1958,7 @@
           var blockJoined = normalizedLines.join('\n');
           var nameVal = '';
           var typeVal = '';
+          var networkVal = '';
           var dialerVal = '';
           var dialerLineIdx = -1;
           var propIndent = '    ';
@@ -1971,6 +1973,7 @@
             flowParsed.entries.forEach(function (e) {
               if (e.key === 'name' && !nameVal) nameVal = e.val;
               else if (e.key === 'type' && !typeVal) typeVal = e.val;
+              else if (e.key === 'network' && !networkVal) networkVal = e.val;
               else if (e.key === 'dialer-proxy') dialerVal = e.val;
             });
           } else {
@@ -1983,6 +1986,7 @@
               var v0 = parseYamlScalar(line0Match[3]);
               if (k0 === 'name') nameVal = v0;
               else if (k0 === 'type') typeVal = v0;
+              else if (k0 === 'network') networkVal = v0;
               else if (k0 === 'dialer-proxy') {
                 dialerVal = v0;
                 dialerLineIdx = 0;
@@ -2003,6 +2007,7 @@
               var keyVal = parseYamlScalar(km[3]);
               if (keyName === 'name' && !nameVal) nameVal = keyVal;
               else if (keyName === 'type' && !typeVal) typeVal = keyVal;
+              else if (keyName === 'network' && !networkVal) networkVal = keyVal;
               else if (keyName === 'dialer-proxy') {
                 dialerVal = keyVal;
                 dialerLineIdx = li;
@@ -2014,6 +2019,7 @@
             items.push({
               name: nameVal,
               type: typeVal,
+              network: networkVal,
               dialerProxy: dialerVal,
               hasDialerProxy: dialerVal.trim() !== '',
               isFlow: isFlow,
@@ -2047,13 +2053,14 @@
         return cleaned.slice(0, idx + 1).concat(additions, cleaned.slice(idx + 1));
       }
 
-      function sortSelfHostedByProtocol(names, typeMap) {
+      function sortSelfHostedByProtocol(names, typeMap, networkMap) {
         var tcpTier = [];
         var udpTier = [];
         for (var i = 0; i < names.length; i++) {
           var name = names[i];
           var proto = typeMap && Object.prototype.hasOwnProperty.call(typeMap, name) ? typeMap[name] : '';
-          if (Object.prototype.hasOwnProperty.call(UDP_QUIC_PROTOCOLS, proto)) {
+          var net = networkMap && Object.prototype.hasOwnProperty.call(networkMap, name) ? networkMap[name] : '';
+          if (Object.prototype.hasOwnProperty.call(UDP_QUIC_PROTOCOLS, proto) || net === 'quic') {
             udpTier.push(name);
           } else {
             tcpTier.push(name);
@@ -2069,9 +2076,11 @@
         var selfHc = (constants && constants.self_hosted_health_check) || {};
         var hasProviders = validProviders.length > 0;
 
+        var allProxyNameMap = Object.create(null);
         var directItems = [];
         var residentialItems = [];
         customItems.forEach(function (item) {
+          if (item && item.name) allProxyNameMap[item.name] = true;
           if ((item.type || '').toLowerCase() === 'direct') return;
           if (infoRe && infoRe.test(item.name)) return;
           if (item.hasDialerProxy || RESIDENTIAL_NAME_RE.test(item.name)) {
@@ -2083,35 +2092,19 @@
 
         var hasUpstream = hasProviders || directItems.length > 0;
         var directTypeMap = Object.create(null);
+        var directNetworkMap = Object.create(null);
         var directNames = [];
         directItems.forEach(function (it) {
           if (!Object.prototype.hasOwnProperty.call(directTypeMap, it.name)) {
             directTypeMap[it.name] = String(it.type || '').trim().toLowerCase();
+            directNetworkMap[it.name] = String(it.network || '').trim().toLowerCase();
             directNames.push(it.name);
           }
         });
-        directNames = sortSelfHostedByProtocol(directNames, directTypeMap);
+        directNames = sortSelfHostedByProtocol(directNames, directTypeMap, directNetworkMap);
         var resNames = residentialItems.map(function (it) { return it.name; });
         var resNameSet = {};
         resNames.forEach(function (n) { resNameSet[n] = true; });
-
-        var alignedDialerCount = 0;
-        var rewrittenItems = customItems.map(function (item) {
-          if (hasUpstream && resNameSet[item.name]) {
-            alignedDialerCount++;
-            var alignedLines = item.isFlow
-              ? rewriteFlowDialerProxy(item.yamlLines.join('\n'), '家宽中转')
-              : rewriteBlockDialerProxy(item.yamlLines, item.propIndent, item.dialerLineIdx, '家宽中转');
-            return {
-              name: item.name,
-              yamlLines: alignedLines
-            };
-          }
-          return {
-            name: item.name,
-            yamlLines: item.yamlLines
-          };
-        });
 
         groups = groups.filter(function (g) {
           return g && g.name !== '优先自建' && g.name !== '家宽' && g.name !== '家宽中转';
@@ -2127,18 +2120,55 @@
             type: 'fallback',
             url: selfHc.url || hc.url || 'https://www.gstatic.com/generate_204',
             interval: selfHc.interval != null ? selfHc.interval : 60,
-            timeout: selfHc.timeout != null ? selfHc.timeout : 5000,
-            lazy: selfHc.lazy != null ? selfHc.lazy : false,
+            timeout: selfHc.timeout != null ? selfHc.timeout : 4000,
+            lazy: selfHc.lazy != null ? selfHc.lazy : true,
             'max-failed-times': selfHc['max-failed-times'] != null ? selfHc['max-failed-times'] : 2,
+            'expected-status': selfHc['expected-status'] != null ? selfHc['expected-status'] : (hc['expected-status'] != null ? hc['expected-status'] : 204),
             icon: DYNAMIC_ICONS['优先自建'],
             hidden: hc.hidden != null ? hc.hidden : false,
             proxies: directNames.slice()
           };
         }
 
+        var transitMembers = POOL_GROUP_NAMES.filter(function (n) { return existingNames[n]; });
+        if (selfGroup) {
+          transitMembers = insertMembersAfter(transitMembers, '自动选择', ['优先自建']);
+        }
+
+        var canBuildTransit = resNames.length > 0 && hasUpstream && transitMembers.length > 0;
+        var anyResUsesTransit = false;
+        var alignedDialerCount = 0;
+        var rewrittenItems = customItems.map(function (item) {
+          var origDialer = item.hasDialerProxy ? item.dialerProxy.trim() : '';
+          if (
+            canBuildTransit &&
+            resNameSet[item.name] &&
+            origDialer &&
+            !Object.prototype.hasOwnProperty.call(allProxyNameMap, origDialer)
+          ) {
+            anyResUsesTransit = true;
+            if (origDialer !== '家宽中转') {
+              alignedDialerCount++;
+            }
+            var alignedLines = item.isFlow
+              ? rewriteFlowDialerProxy(item.yamlLines.join('\n'), '家宽中转')
+              : rewriteBlockDialerProxy(item.yamlLines, item.propIndent, item.dialerLineIdx, '家宽中转');
+            return {
+              name: item.name,
+              yamlLines: alignedLines
+            };
+          }
+          if (resNameSet[item.name] && origDialer === '家宽中转') {
+            anyResUsesTransit = true;
+          }
+          return {
+            name: item.name,
+            yamlLines: item.yamlLines
+          };
+        });
+
         var resGroup = null;
         var transitGroup = null;
-        var transitMembers = POOL_GROUP_NAMES.filter(function (n) { return existingNames[n]; });
         if (resNames.length > 0) {
           resGroup = {
             name: '家宽',
@@ -2147,7 +2177,7 @@
             hidden: false,
             proxies: resNames.slice()
           };
-          if (hasUpstream && transitMembers.length > 0) {
+          if (canBuildTransit && anyResUsesTransit) {
             transitGroup = {
               name: '家宽中转',
               type: 'select',
@@ -2188,7 +2218,9 @@
         if (selfGroup) afterNodeSelect.push('优先自建');
         if (resGroup) afterNodeSelect.push('家宽');
 
-        var escapedResTokens = resNames.map(escapeRegexLiteral);
+        var escapedResTokens = resNames.map(function (n) {
+          return '^' + escapeRegexLiteral(n) + '$';
+        });
 
         groups.forEach(function (grp) {
           if (!grp || !grp.name) return;
@@ -2269,6 +2301,7 @@
           'timeout',
           'lazy',
           'max-failed-times',
+          'expected-status',
           'include-all',
           'include-all-providers',
           'tolerance',
@@ -2380,6 +2413,7 @@
         var dnsSec = findTopSection(lines, 'dns');
         if (!dnsSec) return yamlText;
 
+        var targetUrl = dohUrl.indexOf('#') === -1 ? (dohUrl + '#节点选择') : dohUrl;
         for (var i = dnsSec.start + 1; i < dnsSec.end; i++) {
           var m = lines[i].match(/^(\s*)nameserver\s*:\s*$/);
           if (m) {
@@ -2387,7 +2421,7 @@
             if (i + 1 < dnsSec.end && lines[i + 1].match(/^(\s*)-\s+/)) {
               itemIndent = lines[i + 1].match(/^(\s*)/)[1];
             }
-            lines.splice(i + 1, 0, itemIndent + '- ' + yamlQuote(dohUrl));
+            lines.splice(i + 1, 0, itemIndent + '- ' + yamlQuote(targetUrl));
             return lines.join('\n');
           }
         }
@@ -2615,6 +2649,8 @@
             provLines.push('      enable: true');
             provLines.push('      url: https://www.gstatic.com/generate_204');
             provLines.push('      interval: 300');
+            provLines.push('      lazy: true');
+            provLines.push('      expected-status: 204');
           });
           yamlText = upsertTopSection(yamlText, 'proxy-providers', provLines, ['proxy-groups', 'rule-providers', 'rules']);
         }

@@ -101,10 +101,18 @@ jobs:
           base_cfg = yaml.safe_load(base_yaml)
           assert "tcp-fast-open" not in base_cfg, "dead top-level tcp-fast-open must be removed"
           assert "reject" not in base_cfg["rule-providers"], "duplicate reject provider must be removed"
+          assert "gfw" not in base_cfg["rule-providers"], "redundant gfw provider must be removed"
           assert "applications" in base_cfg["rule-providers"] and "adrules" in base_cfg["rule-providers"]
-          assert len(base_cfg["rule-providers"]) == 35, f"expected 35 rule-providers, got {len(base_cfg['rule-providers'])}"
-          assert len(base_cfg["rules"]) == 44, f"expected 44 rules, got {len(base_cfg['rules'])}"
+          assert len(base_cfg["rule-providers"]) == 34, f"expected 34 rule-providers, got {len(base_cfg['rule-providers'])}"
+          assert len(base_cfg["rules"]) == 42, f"expected 42 rules, got {len(base_cfg['rules'])}"
           assert "RULE-SET,reject,广告过滤" not in base_cfg["rules"]
+          assert not any("RULE-SET,gfw" in r for r in base_cfg["rules"]), "gfw rule references must be removed"
+          assert "GEOIP,CN,全局直连,no-resolve" not in base_cfg["rules"], "GEOIP,CN must be removed"
+          assert "cache-algorithm" not in base_cfg["dns"], "cache-algorithm must be removed to retain default lru serve-stale"
+          assert "geosite:" not in base_yaml, "geosite: references must be eliminated from base config"
+          for grp in base_cfg["proxy-groups"]:
+              if grp["type"] in {"url-test", "fallback", "load-balance"}:
+                  assert grp.get("expected-status") == 204, f"{grp['name']} missing expected-status: 204"
           Path(workdir, "airport-sub.yaml").write_text(
               "proxies:\n"
               "  - { name: '🇭🇰 HK-01', type: ss, server: 198.51.100.1, port: 443, cipher: aes-128-gcm, password: test }\n"
@@ -146,10 +154,17 @@ jobs:
           ]
           cfg_res["proxy-groups"].append({"name": "🚇 家宽中转", "type": "url-test", "include-all-providers": True})
 
+          cfg_res_direct = copy.deepcopy(base_cfg)
+          cfg_res_direct["proxy-providers"] = copy.deepcopy(provider_block)
+          cfg_res_direct["proxies"] = [
+              {"name": "🇭🇰 香港家宽直连", "type": "ss", "server": "198.51.100.14", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+          ]
+
           override_cases = [
               ("override-airport-only", cfg_airport),
               ("override-airport-plus-vps", cfg_vps),
               ("override-airport-vps-residential", cfg_res),
+              ("override-direct-residential-no-dialer", cfg_res_direct),
           ]
 
           node_driver = r"""
@@ -195,14 +210,19 @@ jobs:
               assert(!ctx.AUTO_EXCLUDE_REGEX.includes('免费'), '免费 nodes must not be excluded');
             } else if (label === 'override-airport-plus-vps') {
               assert.strictEqual(out['tcp-fast-open'], undefined, 'tcp-fast-open must be absent');
+              assert.strictEqual(out.ipv6, false, 'ipv6 must be false');
+              assert.strictEqual(out['log-level'], 'warning', 'log-level must be warning');
+              assert.strictEqual(out.dns['cache-algorithm'], undefined, 'cache-algorithm must be absent');
+              assert(!JSON.stringify(out.dns).includes('geosite:'), 'dns must contain zero geosite:');
               assert(names.includes('优先自建') && !names.includes('家宽') && !names.includes('家宽中转'));
               assert.strictEqual(names.indexOf('优先自建'), names.indexOf('节点选择') + 1);
               const selfGrp = byName(groups, '优先自建');
               assert.deepStrictEqual(selfGrp.proxies, ['VLESS-1', 'MyCustomVPS', 'TUIC-1', 'Hy2-1']);
               assert.strictEqual(selfGrp.interval, 60);
-              assert.strictEqual(selfGrp.timeout, 5000);
+              assert.strictEqual(selfGrp.timeout, 4000);
               assert.strictEqual(selfGrp['max-failed-times'], 2);
-              assert.strictEqual(selfGrp.lazy, false);
+              assert.strictEqual(selfGrp.lazy, true);
+              assert.strictEqual(selfGrp['expected-status'], 204);
               assert.strictEqual(byName(groups, '节点选择').proxies[0], '优先自建');
               assert.strictEqual(byName(groups, '自动选择')['include-all'], undefined);
               assert.strictEqual(byName(groups, '自动选择')['include-all-providers'], true);
@@ -215,7 +235,8 @@ jobs:
               assert.strictEqual(names.indexOf('家宽'), names.indexOf('自动选择') + 1);
               assert.strictEqual(names.indexOf('家宽中转'), names.indexOf('家宽') + 1);
               assert.deepStrictEqual(byName(groups, '家宽').proxies, ['🇺🇸 家宽落地', 'MyChainedExit']);
-              assert.deepStrictEqual(byName(groups, '家宽中转').proxies, ['自动选择', '香港节点', '台湾节点', '日本节点', '新加坡节点', '美国节点', '其他地区']);
+              assert.deepStrictEqual(byName(groups, '家宽中转').proxies, ['自动选择', '优先自建', '香港节点', '台湾节点', '日本节点', '新加坡节点', '美国节点', '其他地区']);
+              assert.strictEqual(byName(groups, '家宽中转').proxies.length, 8);
               assert.strictEqual(out.proxies[1]['dialer-proxy'], '家宽中转');
               assert.strictEqual(out.proxies[2]['dialer-proxy'], '家宽中转');
               assert.deepStrictEqual(byName(groups, '节点选择').proxies.slice(0, 3), ['优先自建', '自动选择', '家宽']);
@@ -232,6 +253,10 @@ jobs:
               assert.strictEqual(byName(groups, '自动选择')['include-all-providers'], true);
               assert.strictEqual(byName(groups, '机场家宽')['include-all'], undefined);
               assert.strictEqual(byName(groups, '机场家宽')['include-all-providers'], true);
+            } else if (label === 'override-direct-residential-no-dialer') {
+              assert.strictEqual(out.proxies[0]['dialer-proxy'], undefined, 'direct residential node without dialer-proxy must NOT be forced into 家宽中转');
+              assert(names.includes('家宽') && !names.includes('家宽中转') && !names.includes('优先自建'));
+              assert.deepStrictEqual(byName(groups, '家宽').proxies, ['🇭🇰 香港家宽直连']);
             }
             results[label] = out;
           }
@@ -300,6 +325,15 @@ jobs:
                       ],
                   },
               ),
+              (
+                  "clash-override-direct-residential-no-dialer",
+                  {
+                      "proxy-providers": copy.deepcopy(provider_block),
+                      "proxies": [
+                          {"name": "🇭🇰 香港家宽直连", "type": "ss", "server": "198.51.100.14", "port": 443, "cipher": "aes-128-gcm", "password": "test"},
+                      ],
+                  },
+              ),
           ]
 
           clash_driver = r"""
@@ -339,13 +373,19 @@ jobs:
               assert.deepStrictEqual(byName(groups, '家宽').proxies, ['MyChainedRes']);
               assert.strictEqual(out.proxies[2]['dialer-proxy'], '家宽中转');
               for (const pname of isoPools) {
-                assert(String(byName(groups, pname)['exclude-filter'] || '').includes('MyChainedRes'), pname + ' must exclude MyChainedRes');
+                assert(String(byName(groups, pname)['exclude-filter'] || '').split('|').includes('^MyChainedRes$'), pname + ' must exclude ^MyChainedRes$');
               }
             } else if (label === 'clash-override-providers-vps-res') {
               assert.strictEqual(out['tcp-fast-open'], undefined);
-              assert.strictEqual(Object.keys(out['rule-providers']).length, 35);
-              assert.strictEqual(out.rules.length, 44);
+              assert.strictEqual(out.ipv6, false);
+              assert.strictEqual(out['log-level'], 'warning');
+              assert.strictEqual(out.dns['cache-algorithm'], undefined);
+              assert(!JSON.stringify(out.dns).includes('geosite:'));
+              assert.strictEqual(Object.keys(out['rule-providers']).length, 34);
+              assert.strictEqual(out.rules.length, 42);
               assert(!('reject' in out['rule-providers']));
+              assert(!('gfw' in out['rule-providers']));
+              assert(!out.rules.some((r) => r.includes('RULE-SET,gfw') || r === 'GEOIP,CN,全局直连,no-resolve'));
               assert('applications' in out['rule-providers'] && 'adrules' in out['rule-providers']);
               assert.strictEqual(groups.length, 26);
               assert(names.includes('优先自建') && names.includes('家宽') && names.includes('家宽中转'));
@@ -353,14 +393,20 @@ jobs:
               assert.deepStrictEqual(selfGrp.proxies, ['MyCustomVPS', 'TUIC-1']);
               assert(!selfGrp.proxies.includes('自动选择'));
               assert.strictEqual(selfGrp.interval, 60);
-              assert.strictEqual(selfGrp.timeout, 5000);
+              assert.strictEqual(selfGrp.timeout, 4000);
               assert.strictEqual(selfGrp['max-failed-times'], 2);
-              assert.strictEqual(selfGrp.lazy, false);
-              assert.strictEqual(byName(groups, '家宽中转').proxies.length, 7);
+              assert.strictEqual(selfGrp.lazy, true);
+              assert.strictEqual(selfGrp['expected-status'], 204);
+              assert.strictEqual(byName(groups, '家宽中转').proxies.length, 8);
+              assert.deepStrictEqual(byName(groups, '家宽中转').proxies.slice(0, 2), ['自动选择', '优先自建']);
               for (const pname of isoPools) {
                 assert.strictEqual(byName(groups, pname)['include-all'], undefined);
                 assert.strictEqual(byName(groups, pname)['include-all-providers'], true);
               }
+            } else if (label === 'clash-override-direct-residential-no-dialer') {
+              assert.strictEqual(out.proxies[0]['dialer-proxy'], undefined, 'direct residential node without dialer-proxy must NOT be forced into 家宽中转');
+              assert(names.includes('家宽') && !names.includes('家宽中转') && !names.includes('优先自建'));
+              assert.deepStrictEqual(byName(groups, '家宽').proxies, ['🇭🇰 香港家宽直连']);
             }
             results[label] = out;
           }
@@ -453,6 +499,10 @@ jobs:
           for ban_sec in ("[Rule]", "[Script]"):
               assert ban_sec not in ios_mod_text, f"ios-app-adblock must not contain {ban_sec}"
           mitm_line = next(ln for ln in ios_mod_text.splitlines() if ln.strip().startswith("hostname"))
+          mitm_hosts = [h.strip().lower() for h in _re.sub(r"^%APPEND%\s*", "", mitm_line.split("=", 1)[1].strip()).split(",") if h.strip()]
+          assert "p*.music.126.net" in mitm_hosts and "*.music.126.net" not in mitm_hosts, "ios-app-adblock MITM must narrow *.music.126.net to p*.music.126.net"
+          assert "edith.rnote.com" in mitm_hosts and "www.rnote.com" in mitm_hosts, "ios-app-adblock MITM missing rnote.com hosts"
+          assert r"\{.*?\}" in ios_mod_text and r"\{.+\}" not in ios_mod_text, "ios-app-adblock must use non-greedy recommend_queries regex"
           for sensitive in ("google", "apple", "icloud", "abchina", "icbc", "ccb", "cmbchina", "psbc", "openai", "anthropic"):
               assert sensitive not in mitm_line.lower(), f"sensitive domain {sensitive} in ios-app-adblock MITM"
 

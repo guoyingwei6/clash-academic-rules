@@ -40,7 +40,7 @@ description: 交互式收集用户订阅链接与可选自定义节点，与 cla
 读取 `dist/clash-academic-rules.yaml`，在内存中合入 `local/my-nodes.yaml` 并写入 `local/clash-custom.yaml`：
 
 1. 将用户 `proxy-providers` 合并入根级 `proxy-providers`，合理配置 `additional-prefix` 与 `health-check`。
-2. 将用户 `proxies` 合并入根级 `proxies`；若存在静态节点，务必执行与 `dist/hako-override.js` 一致的 v2.2 本机动态组装（可优先使用 `dist/hako-override.js` 的 `main(config)` 处理合并后的配置对象，或按同款规则生成 `优先自建` / `家宽` / `家宽中转`、将家宽/链式节点 `dialer-proxy` 对齐为 `"家宽中转"`、插入对应 `select` 组，并隔离 8 个底层池防回环；纯机场用户保持 22 组零私有空组）。如用户额外指定自定义 `fallback` 组名，再按 `examples/personal-override.example.yaml` 追加，并确保自建节点名排在 `自动选择` 之前。
+2. 将用户 `proxies` 合并入根级 `proxies`；若存在静态节点，务必执行与 `dist/hako-override.js` 一致的 v2.3 本机动态组装（可优先使用 `dist/hako-override.js` 的 `main(config)` 处理合并后的配置对象，或按同款规则生成 `优先自建` / `家宽` / `家宽中转`、仅将非指向真实节点名的链式 `dialer-proxy` 对齐为 `"家宽中转"`、插入对应 `select` 组，并隔离 8 个底层池防回环；纯机场用户保持 23 组零私有空组）。如用户额外指定自定义 `fallback` 组名，再按 `examples/personal-override.example.yaml` 追加，并确保自建节点名排在 `自动选择` 之前。
 3. 模板已默认内置农行防检测与关闭 `tun.enable: false`；若用户需要前置个人规则、开启 `tun.enable: true` 或提供个人 DoH URL，按用户指定同步写入并在 `dns.nameserver` 首位插入。
 
 ### 4. 本地校验

@@ -1,4 +1,4 @@
-# 全局规则拼装管道（v2.2：自维护规则零重叠编译为自托管 RULE-SET，rules 精简为 44 条）
+# 全局规则拼装管道（v2.3：自维护规则零重叠编译为自托管 RULE-SET，rules 精简为 42 条）
 # 语法说明：@ruleset,<provider_name>,<source_file>,<target_policy>,<behavior>
 
 # 1. 前置防检测与核心直连（农行防检测置顶 + 内网/Tailscale/五大行/推送/记账）
@@ -19,7 +19,7 @@ RULE-SET,private-domain,DIRECT
 RULE-SET,adrules,广告过滤
 
 # 4. 阻断海外代理侧 QUIC (UDP 443) 握手卡顿，精准限定海外集合避免误伤国内应用
-AND,((NETWORK,UDP),(DST-PORT,443),(OR,((RULE-SET,youtube),(RULE-SET,google),(RULE-SET,ai),(RULE-SET,gfw),(RULE-SET,geolocation-not-cn)))),REJECT
+AND,((NETWORK,UDP),(DST-PORT,443),(OR,((RULE-SET,youtube),(RULE-SET,google),(RULE-SET,ai),(RULE-SET,geolocation-not-cn)))),REJECT
 
 # 5. AI 全域路由（域名增量 + category-ai-!cn + 桌面 AI 客户端进程拆分托管）
 @ruleset,car-ai-domains,ai-extra.txt,AI,classical
@@ -50,7 +50,6 @@ RULE-SET,twitter,X(Twitter)
 RULE-SET,google,谷歌服务
 
 # 8. 通用海外与国内域名分流
-RULE-SET,gfw,节点选择
 RULE-SET,geolocation-not-cn,节点选择
 DOMAIN-SUFFIX,cn,全局直连
 RULE-SET,cn-domain,全局直连
@@ -60,7 +59,6 @@ RULE-SET,private-ip,DIRECT,no-resolve
 RULE-SET,telegram-ip,电报消息,no-resolve
 RULE-SET,cn-ip,全局直连,no-resolve
 GEOIP,LAN,DIRECT,no-resolve
-GEOIP,CN,全局直连,no-resolve
 
 # 10. 最终兜底
 MATCH,漏网之鱼

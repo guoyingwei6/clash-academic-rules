@@ -471,7 +471,7 @@ def compile_groups(groups_cfg: dict[str, Any], removed_groups: set[str]) -> list
         }
 
         if group["type"] in {"url-test", "fallback", "load-balance"}:
-            for hk in ("url", "interval", "timeout", "lazy", "max-failed-times"):
+            for hk in ("url", "interval", "timeout", "lazy", "max-failed-times", "expected-status"):
                 if hk in health_defaults:
                     group[hk] = health_defaults[hk]
 
@@ -670,9 +670,10 @@ def render_yaml_document(header_text: str, config: dict[str, Any]) -> str:
 
 SELF_HOSTED_HEALTH_CHECK_OVERRIDES: dict[str, Any] = {
     "interval": 60,
-    "timeout": 5000,
-    "lazy": False,
+    "timeout": 4000,
+    "lazy": True,
     "max-failed-times": 2,
+    "expected-status": 204,
 }
 
 
@@ -707,11 +708,13 @@ def _render_override_js(
     general_scalars = {
         k: general_cfg[k]
         for k in (
+            "ipv6",
             "unified-delay",
             "tcp-concurrent",
             "find-process-mode",
             "geodata-loader",
             "geosite-matcher",
+            "log-level",
             "keep-alive-interval",
             "keep-alive-idle",
         )
@@ -725,7 +728,7 @@ def _render_override_js(
 // 说明：
 // 1. Hako「规则方案」同步仅更新 proxy-groups / rule-providers / rules，不会带入远端 dns 与 sniffer；
 //    在「配置管理 → 覆写脚本 → 添加脚本（链接）」填入本脚本后，可自动补全以下通用配置（不含任何个人隐私或节点）：
-//    - 注入完整 DNS（43 条去重 fake-ip-filter 含 +.ts.net、direct-nameserver-follow-policy、private/ts.net/edu.cn 独占 system）
+//    - 注入完整 DNS（67 条去重 fake-ip-filter、零 geosite 依赖、direct-nameserver-follow-policy、rule-set:private-domain/ts.net 走 system、edu.cn 回退国内 DoH）
 //    - 注入 HTTP / TLS / QUIC 嗅探与 keep-alive / store-fake-ip（刻意不触碰 tun 与个人自定义节点）
 //    - 按本机 config.proxies 动态组装「优先自建」「家宽」「家宽中转」，并与机场订阅/「机场家宽」池完全隔离
 //    - 为所有未配置 exclude-filter 的自定义 url-test 分组自动补全 AUTO_EXCLUDE_REGEX"""
@@ -740,7 +743,7 @@ def _render_override_js(
 // 仓库：https://github.com/guoyingwei6/clash-academic-rules
 // 说明：
 // 1. 在 Clash Verge Rev（「订阅」右键 → 编辑/全局扩展脚本）或 Mihomo Party（「覆写」→ 添加远程覆写）引入本脚本；
-//    可完整注入 23 组学术/AI 分层策略组、44 条规则、rule-providers、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关。
+//    可完整注入 23 组学术/AI 分层策略组、34 个 rule-providers、42 条规则、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关。
 // 2. 自动适配两种常见结构：
 //    - 单机场订阅（无 proxy-providers，所有机场节点都在 proxies）：保持纯分层 23 组零私有空组，绝不误建「优先自建」；仅当节点显式携带 dialer-proxy 时才生成「家宽」与「家宽中转」并隔离底层池。
 //    - 多订阅（proxy-providers）+ 本机静态自建/家宽：按需动态生成「优先自建」「家宽」「家宽中转」，并将 8 个底层订阅池切换为 include-all-providers: true 隔离静态节点。"""
@@ -776,7 +779,8 @@ var UDP_QUIC_PROTOCOLS = {{
   hysteria: true,
   tuic: true,
   wireguard: true,
-  masque: true
+  masque: true,
+  shadowquic: true
 }};
 
 var INFO_EXCLUDE_JS_PATTERN = {json.dumps(info_exclude_js_pattern, ensure_ascii=False)};
@@ -945,13 +949,14 @@ function insertAfterAnchor(list, anchor, items) {{
   return cleaned.slice(0, idx + 1).concat(cleanItems, cleaned.slice(idx + 1));
 }}
 
-function sortSelfHostedByProtocol(names, typeMap) {{
+function sortSelfHostedByProtocol(names, typeMap, networkMap) {{
   var tcpTier = [];
   var udpTier = [];
   for (var i = 0; i < names.length; i++) {{
     var name = names[i];
     var proto = typeMap && hasOwn(typeMap, name) ? typeMap[name] : '';
-    if (hasOwn(UDP_QUIC_PROTOCOLS, proto)) {{
+    var net = networkMap && hasOwn(networkMap, name) ? networkMap[name] : '';
+    if (hasOwn(UDP_QUIC_PROTOCOLS, proto) || net === 'quic') {{
       udpTier.push(name);
     }} else {{
       tcpTier.push(name);
@@ -1029,6 +1034,7 @@ function main(config, profileName) {{
   var directNames = [];
   var directNameMap = Object.create(null);
   var directTypeMap = Object.create(null);
+  var directNetworkMap = Object.create(null);
   var otherUpstreamCount = 0;
 
   for (var i = 0; i < rawProxies.length; i++) {{
@@ -1039,6 +1045,7 @@ function main(config, profileName) {{
     allProxyNameMap[pName] = true;
 
     var pType = typeof px.type === 'string' ? px.type.trim().toLowerCase() : '';
+    var pNetwork = typeof px.network === 'string' ? px.network.trim().toLowerCase() : '';
     if (pType === 'direct') continue;
     if (infoRe && infoRe.test(pName)) continue;
 
@@ -1055,6 +1062,7 @@ function main(config, profileName) {{
       if (!hasOwn(directNameMap, pName)) {{
         directNameMap[pName] = true;
         directTypeMap[pName] = pType;
+        directNetworkMap[pName] = pNetwork;
         directNames.push(pName);
       }}
     }} else {{
@@ -1066,21 +1074,6 @@ function main(config, profileName) {{
 
   var standardGroupMap = arrayToMap(STANDARD_GROUP_NAMES);
   var dynamicGroupMap = arrayToMap(DYNAMIC_GROUP_NAMES);
-  var staleTransitMap = Object.create(null);
-  for (var r = 0; r < residentialProxies.length; r++) {{
-    var origDialer = residentialProxies[r]['dialer-proxy'];
-    if (typeof origDialer === 'string') {{
-      origDialer = origDialer.trim();
-      if (
-        origDialer &&
-        !hasOwn(standardGroupMap, origDialer) &&
-        !hasOwn(dynamicGroupMap, origDialer) &&
-        !hasOwn(allProxyNameMap, origDialer)
-      ) {{
-        staleTransitMap[origDialer] = true;
-      }}
-    }}
-  }}
 
   var filteredGroups = [];
   for (var g = 0; g < groups.length; g++) {{
@@ -1101,22 +1094,37 @@ function main(config, profileName) {{
     }}
   }}
 
+  var hasDirectGroup = directProxies.length > 0;
+  var hasResGroup = residentialProxies.length > 0;
+
   var transitProxies = [];
   for (var tc = 0; tc < POOL_GROUP_NAMES.length; tc++) {{
     if (hasOwn(existingGroupMap, POOL_GROUP_NAMES[tc])) {{
       transitProxies.push(POOL_GROUP_NAMES[tc]);
     }}
   }}
+  if (hasDirectGroup) {{
+    transitProxies = insertAfterAnchor(transitProxies, '自动选择', ['优先自建']);
+  }}
 
-  var hasDirectGroup = directProxies.length > 0;
-  var hasResGroup = residentialProxies.length > 0;
-  var hasTransitGroup = hasResGroup && hasUpstream && transitProxies.length > 0;
-
-  if (hasTransitGroup) {{
-    for (var rd = 0; rd < residentialProxies.length; rd++) {{
-      residentialProxies[rd]['dialer-proxy'] = '家宽中转';
+  var canBuildTransit = hasResGroup && hasUpstream && transitProxies.length > 0;
+  var staleTransitMap = Object.create(null);
+  var anyResUsesTransit = false;
+  for (var rd = 0; rd < residentialProxies.length; rd++) {{
+    var rdProxy = residentialProxies[rd];
+    var origDialer = typeof rdProxy['dialer-proxy'] === 'string' ? rdProxy['dialer-proxy'].trim() : '';
+    if (canBuildTransit && origDialer && !hasOwn(allProxyNameMap, origDialer)) {{
+      if (!hasOwn(standardGroupMap, origDialer) && !hasOwn(dynamicGroupMap, origDialer)) {{
+        staleTransitMap[origDialer] = true;
+      }}
+      rdProxy['dialer-proxy'] = '家宽中转';
+      origDialer = '家宽中转';
+    }}
+    if (origDialer === '家宽中转') {{
+      anyResUsesTransit = true;
     }}
   }}
+  var hasTransitGroup = canBuildTransit && anyResUsesTransit;
 
   var rulesList = Array.isArray(config.rules) ? config.rules : [];
   var cleanedGroups = [];
@@ -1138,7 +1146,7 @@ function main(config, profileName) {{
       name: '优先自建',
       type: 'fallback'
     }};
-    var hcKeys = ['url', 'interval', 'timeout', 'lazy', 'max-failed-times'];
+    var hcKeys = ['url', 'interval', 'timeout', 'lazy', 'max-failed-times', 'expected-status'];
     for (var h = 0; h < hcKeys.length; h++) {{
       var hk = hcKeys[h];
       if (hasOwn(SELF_HOSTED_HEALTH_CHECK, hk)) {{
@@ -1147,7 +1155,7 @@ function main(config, profileName) {{
     }}
     selfHostedGroup.hidden = false;
     selfHostedGroup.icon = ICON_SELFHOSTED;
-    selfHostedGroup.proxies = sortSelfHostedByProtocol(directNames, directTypeMap);
+    selfHostedGroup.proxies = sortSelfHostedByProtocol(directNames, directTypeMap, directNetworkMap);
 
     var nodeSelectIdx = findGroupIndex(groups, '节点选择');
     if (nodeSelectIdx !== -1) {{
@@ -1191,7 +1199,7 @@ function main(config, profileName) {{
 
   var escapedResNames = [];
   for (var er = 0; er < resNames.length; er++) {{
-    escapedResNames.push(escapeRegex(resNames[er]));
+    escapedResNames.push('^' + escapeRegex(resNames[er]) + '$');
   }}
 
   for (var gi = 0; gi < groups.length; gi++) {{

@@ -1,6 +1,22 @@
-# 额外代理域名补充（出口 IP 与 DNS 泄露检测等 MetaCubeX 未收全域名；Gmail 内联在 rule-order.txt 指向「邮件」）
+# 额外代理域名补充（出口 IP、DNS 泄露检测与 gfw 独有被墙 .cn 域名等 MetaCubeX geolocation-!cn 未收全域名；Gmail 内联在 rule-order.txt 指向「邮件」）
 DOMAIN,v2rayse.com
 DOMAIN,ipinfo.io
 DOMAIN,ifconfig.me
 DOMAIN,icanhazip.com
 DOMAIN-SUFFIX,dnsleaktest.com
+DOMAIN-SUFFIX,666pool.cn
+DOMAIN-SUFFIX,bloomberg.cn
+DOMAIN-SUFFIX,daxa.cn
+DOMAIN-SUFFIX,futu.cn
+DOMAIN-SUFFIX,futubull.cn
+DOMAIN-SUFFIX,google.cn
+DOMAIN-SUFFIX,lightnovel.cn
+DOMAIN-SUFFIX,longportapp.cn
+DOMAIN-SUFFIX,openapi-quote.longbridge.cn
+DOMAIN-SUFFIX,openapi-trade.longbridge.cn
+DOMAIN-SUFFIX,openapi.longbridge.cn
+DOMAIN-SUFFIX,schwab.com.cn
+DOMAIN-SUFFIX,tigerbbs.cn
+DOMAIN-SUFFIX,uupool.cn
+DOMAIN-SUFFIX,zhijianfengyi.cn
+DOMAIN-SUFFIX,zmw.cn

@@ -29,7 +29,7 @@ http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\? 'if .data.i
 # B站：竖屏 Story 流过滤视频/直播/图文推广
 http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\/story\? 'if .data.items then .data.items |= map(select((.ad_info == null) and (.card_goto | IN("vertical_ad_av", "vertical_ad_live", "vertical_ad_picture") | not)) | del(.story_cart_icon, .free_flow_toast, .image_infos, .course_info, .game_info)) else . end'
 # 知乎：搜索栏商业推荐词清空
-http-response ^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v2\? "recommend_queries":\{.+\} "recommend_queries":{}
+http-response ^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v2\? "recommend_queries":\{.*?\} "recommend_queries":{}
 # 微信公众号：文章底部与文中广告
 http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad advertisement removed
 
@@ -57,4 +57,4 @@ http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad advertisement rem
 ^https?:\/\/p[^4](c)?\.music\.126\.net\/\w+==\/10995\d{13}\.jpg$ data-type=tiny-gif status-code=200
 
 [MITM]
-hostname = %APPEND% app.bilibili.com, api.bilibili.com, api.live.bilibili.com, api.zhihu.com, www.zhihu.com, zhstatic.zhihu.com, edith.xiaohongshu.com, www.xiaohongshu.com, mp.weixin.qq.com, amap-aos-info-nogw.amap.com, m5.amap.com, optimus-ads.amap.com, wmapi.meituan.com, img.meituan.net, mapi.dianping.com, pan.baidu.com, issuecdn.baidupcs.com, update.pan.baidu.com, *.music.126.net
+hostname = %APPEND% app.bilibili.com, api.bilibili.com, api.live.bilibili.com, api.zhihu.com, www.zhihu.com, zhstatic.zhihu.com, edith.xiaohongshu.com, www.xiaohongshu.com, mp.weixin.qq.com, amap-aos-info-nogw.amap.com, m5.amap.com, optimus-ads.amap.com, wmapi.meituan.com, img.meituan.net, mapi.dianping.com, pan.baidu.com, issuecdn.baidupcs.com, update.pan.baidu.com, p*.music.126.net, edith.rnote.com, www.rnote.com
