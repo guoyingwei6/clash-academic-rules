@@ -2,7 +2,7 @@
 #!desc=在 Clash.app (iPhone / Mac) 或 Shadowrocket 按需检测当前路由出口 IP 与 ChatGPT、Claude、Gemini、Netflix、YouTube、Disney+ 解锁状态；纯手动刷新、零后台常驻、无需 HTTPS 解密、不含规则改写
 #!author=guoyingwei6
 #!homepage=https://github.com/guoyingwei6/clash-academic-rules
-#!date=2026-12-10
+#!date=2026-12-11
 
 [Panel]
 car-ai-unlock = script-name=car-ai-unlock, title=AI 解锁检测, content=点击右侧刷新开始检测, icon=sparkles, icon-color=#10A37F
