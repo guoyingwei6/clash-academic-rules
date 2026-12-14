@@ -47,7 +47,7 @@ jobs:
           chmod +x /tmp/mihomo-bin/mihomo
           /tmp/mihomo-bin/mihomo -v
 
-      - name: Validate with mihomo -t, check_config.py, overrides, and Shadowrocket
+      - name: Validate with mihomo -t, check_config.py, overrides, Shadowrocket, and explorer
         run: |
           python3 - <<'PY'
           import copy
@@ -616,6 +616,101 @@ jobs:
                               elif asset_path.suffix.lower() == ".json":
                                   json.loads(asset_path.read_text(encoding="utf-8"))
           print(f"Verified {len(mirrors)} upstream vendor modules and {len(checked_assets)} assets")
+
+          explorer_data_path = Path("dist/explorer-data.json")
+          if not explorer_data_path.is_file():
+              raise SystemExit(f"Missing {explorer_data_path}")
+          explorer_raw = explorer_data_path.read_bytes()
+          if explorer_raw.startswith(b"\xef\xbb\xbf"):
+              raise SystemExit(f"{explorer_data_path} must be UTF-8 without BOM")
+          explorer_text = explorer_raw.decode("utf-8")
+          explorer_data = json.loads(explorer_text)
+          ex_stats = explorer_data["stats"]
+          assert ex_stats["rules"] == 42, f"expected explorer stats.rules == 42, got {ex_stats['rules']}"
+          assert ex_stats["providers"] == 34, f"expected explorer stats.providers == 34, got {ex_stats['providers']}"
+          assert ex_stats["groups"] == 23, f"expected explorer stats.groups == 23, got {ex_stats['groups']}"
+          assert len(explorer_data["dns"]["fake-ip-filter"]) == 67, (
+              f"expected 67 fake-ip-filter entries, got {len(explorer_data['dns']['fake-ip-filter'])}"
+          )
+          assert len(explorer_data["modules"]["self"]) == 3, (
+              f"expected 3 self modules, got {len(explorer_data['modules']['self'])}"
+          )
+          assert len(explorer_data["modules"]["mirrors"]) == 5, (
+              f"expected 5 mirror modules, got {len(explorer_data['modules']['mirrors'])}"
+          )
+
+          explorer_html_path = Path("explorer.html")
+          if not explorer_html_path.is_file():
+              raise SystemExit(f"Missing {explorer_html_path}")
+          explorer_html = explorer_html_path.read_text(encoding="utf-8")
+
+          from html.parser import HTMLParser
+
+          class _InlineScriptParser(HTMLParser):
+              def __init__(self) -> None:
+                  super().__init__()
+                  self.scripts: list[tuple[bool, str]] = []
+                  self._in_script = False
+                  self._has_src = False
+                  self._is_module = False
+                  self._buf: list[str] = []
+
+              def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+                  if tag.lower() != "script":
+                      return
+                  attr_map = {k.lower(): (v or "") for k, v in attrs}
+                  self._in_script = True
+                  self._has_src = "src" in attr_map
+                  self._is_module = attr_map.get("type", "").strip().lower() == "module"
+                  self._buf = []
+
+              def handle_data(self, data: str) -> None:
+                  if self._in_script and not self._has_src:
+                      self._buf.append(data)
+
+              def handle_endtag(self, tag: str) -> None:
+                  if tag.lower() == "script" and self._in_script:
+                      if not self._has_src:
+                          self.scripts.append((self._is_module, "".join(self._buf)))
+                      self._in_script = False
+
+          script_parser = _InlineScriptParser()
+          script_parser.feed(explorer_html)
+          script_parser.close()
+          if not script_parser.scripts:
+              raise SystemExit("No inline <script> blocks found in explorer.html")
+          for idx, (is_module, script_body) in enumerate(script_parser.scripts, 1):
+              tmp_js = Path(workdir) / f"explorer-inline-{idx}.{'mjs' if is_module else 'js'}"
+              tmp_js.write_text(script_body, encoding="utf-8")
+              r_ex_js = subprocess.run(["node", "--check", str(tmp_js)], capture_output=True, text=True)
+              if r_ex_js.returncode != 0:
+                  raise SystemExit(
+                      f"node --check failed for explorer.html inline script #{idx}: {r_ex_js.stderr}"
+                  )
+
+          forbidden_tokens = (
+              "RackNerd",
+              "Rabisu",
+              "ikuuu",
+              "宝可梦",
+              "GLaDOS",
+              "edgetunnel",
+              "taileecc1c",
+              "tail2088ea",
+              "100.96.60.51",
+              "gstatic.com/antigravity",
+          )
+          for target_label, target_text in (
+              ("explorer.html", explorer_html),
+              ("dist/explorer-data.json", explorer_text),
+          ):
+              lowered_target = target_text.lower()
+              for token in forbidden_tokens:
+                  if token.lower() in lowered_target:
+                      raise SystemExit(f"Sensitive string {token!r} found in {target_label}")
+          print(
+              f"Verified dist/explorer-data.json and {len(script_parser.scripts)} inline script(s) in explorer.html"
+          )
           PY
 
       - name: Commit and push dist if changed

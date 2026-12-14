@@ -40,6 +40,8 @@ IOS_ADBLOCK_MODULE_PATH = ROOT / IOS_ADBLOCK_MODULE_REL
 UNLOCK_CHECK_MODULE_REL = "dist/modules/unlock-check.sgmodule"
 UNLOCK_CHECK_MODULE_PATH = ROOT / UNLOCK_CHECK_MODULE_REL
 BUNDLE_PATH = DIST_DIR / "rules-bundle.json"
+EXPLORER_DATA_REL = "dist/explorer-data.json"
+EXPLORER_DATA_PATH = ROOT / EXPLORER_DATA_REL
 PAGES_RULESET_BASE = "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets"
 PAGES_SR_RULESET_BASE = "https://guoyingwei6.github.io/clash-academic-rules/dist/shadowrocket/rulesets"
 PAGES_SCRIPT_BASE = "https://guoyingwei6.github.io/clash-academic-rules/dist/scripts"
@@ -1875,8 +1877,197 @@ def compile_unlock_check_module(date_str: str) -> tuple[str, dict[str, str]]:
     return rendered, compiled_scripts
 
 
+EXPLORER_GENERAL_KEYS = (
+    "mode",
+    "ipv6",
+    "unified-delay",
+    "tcp-concurrent",
+    "find-process-mode",
+    "geodata-loader",
+    "geosite-matcher",
+    "log-level",
+    "keep-alive-interval",
+    "keep-alive-idle",
+    "profile",
+    "sniffer",
+    "tun",
+)
+
+
+def _build_constants_payload(groups_cfg: dict[str, Any]) -> dict[str, Any]:
+    """Build shared constants metadata for bundle and explorer artifacts."""
+    constants = groups_cfg.get("constants") or {}
+    health_check = constants.get("health_check") or {}
+    return {
+        "info_exclude_regex": constants.get("info_exclude_regex", ""),
+        "auto_exclude_regex": constants.get("auto_exclude_regex", ""),
+        "health_check": health_check,
+        "self_hosted_health_check": {
+            "url": health_check.get("url", "https://www.gstatic.com/generate_204"),
+            **SELF_HOSTED_HEALTH_CHECK_OVERRIDES,
+        },
+    }
+
+
+def _parse_sgmodule_headers(text: str) -> dict[str, str]:
+    """Extract #!key=value header metadata from a compiled .sgmodule file."""
+    headers: dict[str, str] = {}
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.startswith("#!"):
+            body = line[2:]
+            if "=" in body:
+                key, value = body.split("=", 1)
+                headers[key.strip().lower()] = value.strip()
+        elif not line.startswith("#"):
+            break
+    return headers
+
+
+def _build_self_module_entry(
+    slug: str,
+    file_rel: str,
+    compiled_text: str,
+    count_label: str,
+) -> dict[str, Any]:
+    """Summarize one compiled self-hosted .sgmodule artifact."""
+    headers = _parse_sgmodule_headers(compiled_text)
+    sections = parse_ini_sections(compiled_text)
+    return {
+        "slug": slug,
+        "name": headers.get("name", slug),
+        "file": file_rel,
+        "mitm": bool(sections.get("MITM")),
+        "hasRules": bool(sections.get("Rule")),
+        "system": headers.get("system"),
+        "countLabel": count_label,
+        "desc": headers.get("desc", ""),
+    }
+
+
+def build_explorer_data(
+    *,
+    date_str: str,
+    general_cfg: dict[str, Any],
+    dns_cfg: dict[str, Any],
+    groups_cfg: dict[str, Any],
+    compiled_groups: list[dict[str, Any]],
+    upstream_providers: dict[str, dict[str, Any]],
+    self_providers: dict[str, dict[str, Any]],
+    ruleset_files: dict[str, str],
+    compiled_rules: list[str],
+    self_modules_meta: list[tuple[str, str, str, str]],
+) -> dict[str, Any]:
+    """Build structured metadata payload for dist/explorer-data.json."""
+    general_payload = {
+        key: general_cfg[key]
+        for key in EXPLORER_GENERAL_KEYS
+        if key in general_cfg
+    }
+    dns_payload = dict(dns_cfg.get("dns") or {})
+
+    rules_payload: list[dict[str, Any]] = []
+    for idx, raw_rule in enumerate(compiled_rules, 1):
+        parts = split_rule_parts(raw_rule)
+        rule_type = parts[0].upper()
+        p_idx = rule_policy_index(parts)
+        value = ",".join(parts[1:p_idx])
+        target = parts[p_idx]
+        no_resolve = any(p.casefold() == "no-resolve" for p in parts[p_idx + 1 :])
+        provider = parts[1] if rule_type == "RULE-SET" else None
+        if rule_type == "RULE-SET":
+            kind = "self" if provider in self_providers else "upstream"
+        else:
+            kind = "inline"
+        rules_payload.append(
+            {
+                "idx": idx,
+                "raw": raw_rule,
+                "type": rule_type,
+                "value": value,
+                "target": target,
+                "noResolve": no_resolve,
+                "provider": provider,
+                "kind": kind,
+            }
+        )
+
+    all_providers = dict(upstream_providers)
+    all_providers.update(self_providers)
+    rule_providers_payload: dict[str, dict[str, Any]] = {}
+    for name, spec in all_providers.items():
+        is_self = name in self_providers
+        entries: list[str] | None = None
+        count: int | None = None
+        if is_self:
+            loaded = yaml.safe_load(ruleset_files[name]) or {}
+            entries = list(loaded.get("payload") or [])
+            count = len(entries)
+        rule_providers_payload[name] = {
+            "kind": "self" if is_self else "upstream",
+            "format": spec.get("format", ""),
+            "behavior": spec.get("behavior", ""),
+            "interval": spec.get("interval"),
+            "url": spec.get("url", ""),
+            "path": spec.get("path", ""),
+            "entries": entries,
+            "count": count,
+        }
+
+    self_modules = [
+        _build_self_module_entry(slug, file_rel, compiled_text, count_label)
+        for slug, file_rel, compiled_text, count_label in self_modules_meta
+    ]
+
+    mirrors_manifest = load_yaml_file(CUSTOM_MODULES_DIR / "upstream-mirrors.yaml")
+    mirror_modules = [
+        {
+            "slug": entry["slug"],
+            "name": entry["name"],
+            "repo": entry["repo"],
+            "license": entry["license"],
+            "requires_mitm": bool(entry.get("requires_mitm", False)),
+            "has_rules": bool(entry.get("has_rules", False)),
+            "file": f"dist/modules/vendor/{entry['slug']}.sgmodule",
+        }
+        for entry in (mirrors_manifest.get("mirrors") or [])
+    ]
+
+    visible_groups = sum(1 for grp in compiled_groups if not grp.get("hidden"))
+    hidden_groups = len(compiled_groups) - visible_groups
+
+    return {
+        "generatedAt": date_str,
+        "stats": {
+            "rules": len(compiled_rules),
+            "providers": len(all_providers),
+            "upstreamProviders": len(upstream_providers),
+            "selfProviders": len(self_providers),
+            "groups": len(compiled_groups),
+            "visibleGroups": visible_groups,
+            "hiddenGroups": hidden_groups,
+            "fakeIpFilters": len(dns_payload.get("fake-ip-filter") or []),
+            "modules": len(self_modules) + len(mirror_modules),
+            "selfModules": len(self_modules),
+            "mirrorModules": len(mirror_modules),
+        },
+        "general": general_payload,
+        "dns": dns_payload,
+        "groups": compiled_groups,
+        "constants": _build_constants_payload(groups_cfg),
+        "rules": rules_payload,
+        "ruleProviders": rule_providers_payload,
+        "modules": {
+            "self": self_modules,
+            "mirrors": mirror_modules,
+        },
+    }
+
+
 def build_all() -> None:
-    """Compile dist/clash-academic-rules.yaml, dist/rulesets/*.yaml, dist/hako-override.js, and dist/rules-bundle.json."""
+    """Compile dist/clash-academic-rules.yaml, dist/rulesets/*.yaml, dist/hako-override.js, dist/rules-bundle.json, and dist/explorer-data.json."""
     date_str = beijing_today()
     header_tpl = (CUSTOM_DIR / "header.txt").read_text(encoding="utf-8-sig")
     general_cfg = load_yaml_file(CUSTOM_DIR / "general.yaml")
@@ -1958,23 +2149,12 @@ def build_all() -> None:
     atomic_write(IOS_ADBLOCK_MODULE_PATH, ios_adblock_module)
     atomic_write(UNLOCK_CHECK_MODULE_PATH, unlock_check_module)
 
-    constants = groups_cfg.get("constants") or {}
     bundle = {
         "generatedAt": date_str,
         "file": OUTPUT_REL,
         "yaml": rendered,
         "groups": compiled_groups,
-        "constants": {
-            "info_exclude_regex": constants.get("info_exclude_regex", ""),
-            "auto_exclude_regex": constants.get("auto_exclude_regex", ""),
-            "health_check": constants.get("health_check", {}),
-            "self_hosted_health_check": {
-                "url": (constants.get("health_check") or {}).get(
-                    "url", "https://www.gstatic.com/generate_204"
-                ),
-                **SELF_HOSTED_HEALTH_CHECK_OVERRIDES,
-            },
-        },
+        "constants": _build_constants_payload(groups_cfg),
         "stats": {
             "groups": len(compiled_groups),
             "providers": len(all_providers),
@@ -1986,6 +2166,43 @@ def build_all() -> None:
     bundle_json = json.dumps(bundle, ensure_ascii=False, indent=2) + "\n"
     scan_output_safety("rules-bundle.json", bundle_json)
     atomic_write(BUNDLE_PATH, bundle_json)
+
+    unlock_sections = parse_ini_sections(unlock_check_module)
+    self_modules_meta = [
+        (
+            "anti-pcdn",
+            ANTI_PCDN_MODULE_REL,
+            anti_pcdn_module,
+            f"{anti_pcdn_count} 条 REJECT-DROP",
+        ),
+        (
+            "ios-app-adblock",
+            IOS_ADBLOCK_MODULE_REL,
+            ios_adblock_module,
+            f"{ios_adblock_count} 条重写",
+        ),
+        (
+            "unlock-check",
+            UNLOCK_CHECK_MODULE_REL,
+            unlock_check_module,
+            f"{len(unlock_sections.get('Panel') or [])} 面板 / {len(unlock_scripts)} 脚本",
+        ),
+    ]
+    explorer_data = build_explorer_data(
+        date_str=date_str,
+        general_cfg=general_cfg,
+        dns_cfg=dns_cfg,
+        groups_cfg=groups_cfg,
+        compiled_groups=compiled_groups,
+        upstream_providers=upstream_providers,
+        self_providers=self_providers,
+        ruleset_files=ruleset_files,
+        compiled_rules=compiled_rules,
+        self_modules_meta=self_modules_meta,
+    )
+    explorer_json = json.dumps(explorer_data, ensure_ascii=False, indent=2) + "\n"
+    scan_output_safety("explorer-data.json", explorer_json)
+    atomic_write(EXPLORER_DATA_PATH, explorer_json)
 
     print(
         f"[build] {OUTPUT_REL} (groups={len(compiled_groups)}, "
@@ -2003,6 +2220,11 @@ def build_all() -> None:
         f"{UNLOCK_CHECK_MODULE_REL} (scripts={len(unlock_scripts)})"
     )
     print(f"[build] bundle: {BUNDLE_PATH.relative_to(ROOT)} (generatedAt={date_str})")
+    print(
+        f"[build] explorer: {EXPLORER_DATA_REL} "
+        f"(rules={explorer_data['stats']['rules']}, providers={explorer_data['stats']['providers']}, "
+        f"groups={explorer_data['stats']['groups']}, modules={explorer_data['stats']['modules']})"
+    )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1537 @@
+{
+  "generatedAt": "2026-12-14",
+  "stats": {
+    "rules": 42,
+    "providers": 34,
+    "upstreamProviders": 25,
+    "selfProviders": 9,
+    "groups": 23,
+    "visibleGroups": 17,
+    "hiddenGroups": 6,
+    "fakeIpFilters": 67,
+    "modules": 8,
+    "selfModules": 3,
+    "mirrorModules": 5
+  },
+  "general": {
+    "mode": "rule",
+    "ipv6": false,
+    "unified-delay": true,
+    "tcp-concurrent": true,
+    "find-process-mode": "strict",
+    "geodata-loader": "memconservative",
+    "geosite-matcher": "succinct",
+    "log-level": "warning",
+    "keep-alive-interval": 30,
+    "keep-alive-idle": 30,
+    "profile": {
+      "store-selected": true,
+      "store-fake-ip": true
+    },
+    "sniffer": {
+      "enable": true,
+      "force-dns-mapping": false,
+      "parse-pure-ip": true,
+      "override-destination": true,
+      "skip-domain": [
+        "Mijia Cloud",
+        "+.push.apple.com",
+        "+.ts.net",
+        "+.wechat.com",
+        "+.qq.com"
+      ],
+      "skip-dst-address": [
+        "127.0.0.0/8",
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16",
+        "100.64.0.0/10",
+        "169.254.0.0/16"
+      ],
+      "sniff": {
+        "HTTP": {
+          "ports": [
+            80,
+            8080
+          ],
+          "override-destination": false
+        },
+        "TLS": {
+          "ports": [
+            443,
+            8443
+          ]
+        },
+        "QUIC": {
+          "ports": [
+            443,
+            8443
+          ]
+        }
+      }
+    },
+    "tun": {
+      "enable": false,
+      "stack": "system",
+      "auto-route": true,
+      "auto-detect-interface": true,
+      "strict-route": false,
+      "mtu": 1400,
+      "dns-hijack": [
+        "any:53",
+        "tcp://any:53"
+      ],
+      "route-exclude-address": [
+        "127.0.0.0/8",
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16",
+        "100.64.0.0/10",
+        "169.254.0.0/16",
+        "224.0.0.0/4"
+      ]
+    }
+  },
+  "dns": {
+    "enable": true,
+    "listen": "127.0.0.1:1053",
+    "ipv6": false,
+    "prefer-h3": false,
+    "respect-rules": true,
+    "use-system-hosts": false,
+    "enhanced-mode": "fake-ip",
+    "fake-ip-range": "198.18.0.1/16",
+    "fake-ip-filter-mode": "blacklist",
+    "fake-ip-filter": [
+      "ping.archlinux.org",
+      "redirect.archlinux.org",
+      "nmcheck.gnome.org",
+      "connectivitycheck.gstatic.com",
+      "networkcheck.kde.org",
+      "edge-http.microsoft.com",
+      "www.qualcomm.com",
+      "connectivity-check.ubuntu.com",
+      "+.firefox-portal-detection.com",
+      "+.kuketz.de",
+      "+.msftconnecttest.com",
+      "+.msftncsi.com",
+      "+.cp.cloudflare.com",
+      "+.network-test.debian.org",
+      "+.detectportal.firefox.com",
+      "+.ipv6check-http.steamserver.net",
+      "+.ipv6check-udp.steamserver.net",
+      "+.test.steampowered.com",
+      "+.captive.apple.com",
+      "www.gstatic.com",
+      "connectivitycheck.platform.hihonorcloud.com",
+      "connectivitycheck.platform.hicloud.com",
+      "connect.rom.miui.com",
+      "conn1.oppomobile.com",
+      "conn2.oppomobile.com",
+      "www.qualcomm.cn",
+      "connectivity.samsung.com.cn",
+      "wifi.vivo.com.cn",
+      "+.ts.net",
+      "+.lan",
+      "+.local",
+      "+.localhost",
+      "+.localdomain",
+      "+.arpa",
+      "*.internal",
+      "*.intranet",
+      "time.*.com",
+      "time.*.gov",
+      "time.*.edu.cn",
+      "time.*.apple.com",
+      "+.ntp.org",
+      "+.ntp.org.cn",
+      "time1.cloud.tencent.com",
+      "+.stun.*.*",
+      "+.stun.*.*.*",
+      "connectivitycheck.android.com",
+      "mesu.apple.com",
+      "swscan.apple.com",
+      "+.push.apple.com",
+      "+.icloud.com",
+      "+.qq.com",
+      "+.qpic.cn",
+      "+.qlogo.cn",
+      "+.wxqlogo.cn",
+      "+.wechat.com",
+      "+.wechat.com.cn",
+      "+.abchina.com.cn",
+      "+.ccb.com",
+      "+.icbc.com.cn",
+      "+.cmbchina.com",
+      "+.psbc.com",
+      "+.wps.cn",
+      "+.wpscdn.cn",
+      "+.ksord.com",
+      "+.wps.com",
+      "+.kdocs.cn",
+      "+.music.163.com"
+    ],
+    "default-nameserver": [
+      "223.5.5.5",
+      "119.29.29.29"
+    ],
+    "direct-nameserver": [
+      "https://223.5.5.5/dns-query",
+      "https://doh.pub/dns-query"
+    ],
+    "direct-nameserver-follow-policy": true,
+    "proxy-server-nameserver": [
+      "https://223.5.5.5/dns-query",
+      "https://doh.pub/dns-query"
+    ],
+    "nameserver": [
+      "https://1.1.1.1/dns-query#节点选择",
+      "https://8.8.8.8/dns-query#节点选择"
+    ],
+    "nameserver-policy": {
+      "rule-set:private-domain": [
+        "system"
+      ],
+      "+.ts.net": [
+        "system"
+      ],
+      "+.edu.cn": [
+        "system",
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://doh.pub/dns-query#DIRECT"
+      ],
+      "rule-set:cn-domain": [
+        "https://223.5.5.5/dns-query#DIRECT",
+        "https://doh.pub/dns-query#DIRECT"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "name": "节点选择",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/adjust.svg",
+      "hidden": false,
+      "proxies": [
+        "自动选择",
+        "地区选择",
+        "机场家宽",
+        "全局直连"
+      ]
+    },
+    {
+      "name": "自动选择",
+      "type": "url-test",
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": 300,
+      "timeout": 3000,
+      "lazy": true,
+      "max-failed-times": 3,
+      "expected-status": 204,
+      "include-all": true,
+      "tolerance": 80,
+      "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
+      "exclude-type": "Direct",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/speed.svg",
+      "hidden": false
+    },
+    {
+      "name": "学术直连",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/link.svg",
+      "hidden": false,
+      "proxies": [
+        "DIRECT",
+        "节点选择",
+        "自动选择",
+        "地区选择"
+      ]
+    },
+    {
+      "name": "AI",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/chatgpt.svg",
+      "hidden": false,
+      "proxies": [
+        "节点选择",
+        "自动选择",
+        "地区选择",
+        "机场家宽",
+        "全局直连"
+      ]
+    },
+    {
+      "name": "谷歌服务",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/google.svg",
+      "hidden": false,
+      "proxies": [
+        "节点选择",
+        "自动选择",
+        "地区选择",
+        "机场家宽",
+        "全局直连"
+      ]
+    },
+    {
+      "name": "YouTube",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/youtube.svg",
+      "hidden": false,
+      "proxies": [
+        "节点选择",
+        "自动选择",
+        "地区选择",
+        "机场家宽",
+        "全局直连"
+      ]
+    },
+    {
+      "name": "电报消息",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/telegram.svg",
+      "hidden": false,
+      "proxies": [
+        "节点选择",
+        "自动选择",
+        "地区选择",
+        "机场家宽",
+        "全局直连"
+      ]
+    },
+    {
+      "name": "TikTok",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/tiktok.svg",
+      "hidden": false,
+      "proxies": [
+        "节点选择",
+        "自动选择",
+        "地区选择",
+        "机场家宽",
+        "全局直连"
+      ]
+    },
+    {
+      "name": "X(Twitter)",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/twitter.svg",
+      "hidden": false,
+      "proxies": [
+        "节点选择",
+        "自动选择",
+        "地区选择",
+        "机场家宽",
+        "全局直连"
+      ]
+    },
+    {
+      "name": "微软服务",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/microsoft.svg",
+      "hidden": false,
+      "proxies": [
+        "全局直连",
+        "节点选择",
+        "自动选择",
+        "地区选择"
+      ]
+    },
+    {
+      "name": "苹果服务",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/apple.svg",
+      "hidden": false,
+      "proxies": [
+        "节点选择",
+        "自动选择",
+        "地区选择",
+        "机场家宽",
+        "全局直连"
+      ]
+    },
+    {
+      "name": "邮件",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/embedded.svg",
+      "hidden": false,
+      "proxies": [
+        "节点选择",
+        "自动选择",
+        "地区选择",
+        "机场家宽",
+        "全局直连"
+      ]
+    },
+    {
+      "name": "地区选择",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/globe.svg",
+      "hidden": false,
+      "proxies": [
+        "香港节点",
+        "台湾节点",
+        "日本节点",
+        "新加坡节点",
+        "美国节点",
+        "其他地区"
+      ]
+    },
+    {
+      "name": "机场家宽",
+      "type": "select",
+      "include-all": true,
+      "filter": "(?i)家宽|住宅|落地|residential",
+      "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website",
+      "exclude-type": "Direct",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/cloudflare.svg",
+      "hidden": false
+    },
+    {
+      "name": "广告过滤",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/bug.svg",
+      "hidden": false,
+      "proxies": [
+        "REJECT",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "全局直连",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/link.svg",
+      "hidden": false,
+      "proxies": [
+        "DIRECT",
+        "自动选择"
+      ]
+    },
+    {
+      "name": "漏网之鱼",
+      "type": "select",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/fish.svg",
+      "hidden": false,
+      "proxies": [
+        "自动选择",
+        "节点选择",
+        "地区选择",
+        "机场家宽",
+        "全局直连",
+        "DIRECT"
+      ]
+    },
+    {
+      "name": "香港节点",
+      "type": "url-test",
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": 300,
+      "timeout": 3000,
+      "lazy": true,
+      "max-failed-times": 3,
+      "expected-status": 204,
+      "include-all": true,
+      "tolerance": 50,
+      "filter": "(?i)🇭🇰|港|hong\\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)",
+      "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
+      "exclude-type": "Direct",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/hk.svg",
+      "hidden": true
+    },
+    {
+      "name": "台湾节点",
+      "type": "url-test",
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": 300,
+      "timeout": 3000,
+      "lazy": true,
+      "max-failed-times": 3,
+      "expected-status": 204,
+      "include-all": true,
+      "tolerance": 50,
+      "filter": "(?i)🇹🇼|台湾|台灣|台北|臺北|台中|臺中|台南|臺南|高雄|新北|彰化|tai\\s*wan|taipei|(?:^|[^a-z])twn?(?:[^a-z]|$)",
+      "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
+      "exclude-type": "Direct",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/tw.svg",
+      "hidden": true
+    },
+    {
+      "name": "日本节点",
+      "type": "url-test",
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": 300,
+      "timeout": 3000,
+      "lazy": true,
+      "max-failed-times": 3,
+      "expected-status": 204,
+      "include-all": true,
+      "tolerance": 50,
+      "filter": "(?i)🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)",
+      "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
+      "exclude-type": "Direct",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/jp.svg",
+      "hidden": true
+    },
+    {
+      "name": "新加坡节点",
+      "type": "url-test",
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": 300,
+      "timeout": 3000,
+      "lazy": true,
+      "max-failed-times": 3,
+      "expected-status": 204,
+      "include-all": true,
+      "tolerance": 50,
+      "filter": "(?i)🇸🇬|新加坡|狮城|坡县|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)",
+      "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
+      "exclude-type": "Direct",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/sg.svg",
+      "hidden": true
+    },
+    {
+      "name": "美国节点",
+      "type": "url-test",
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": 300,
+      "timeout": 3000,
+      "lazy": true,
+      "max-failed-times": 3,
+      "expected-status": 204,
+      "include-all": true,
+      "tolerance": 50,
+      "filter": "(?i)🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)",
+      "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
+      "exclude-type": "Direct",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/flags/us.svg",
+      "hidden": true
+    },
+    {
+      "name": "其他地区",
+      "type": "url-test",
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": 300,
+      "timeout": 3000,
+      "lazy": true,
+      "max-failed-times": 3,
+      "expected-status": 204,
+      "include-all": true,
+      "tolerance": 80,
+      "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|🇭🇰|港|hong\\s*kong|(?:^|[^a-z])hkg?(?:[^a-z]|$)|🇹🇼|台湾|台灣|台北|臺北|台中|臺中|台南|臺南|高雄|新北|彰化|tai\\s*wan|taipei|(?:^|[^a-z])twn?(?:[^a-z]|$)|🇯🇵|日本|东京|大阪|埼玉|tokyo|osaka|japan|(?:^|[^a-z])jpn?(?:[^a-z]|$)|🇸🇬|新加坡|狮城|坡县|singapore|(?:^|[^a-z])sgp?(?:[^a-z]|$)|🇺🇸|美国|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|凤凰城|波特兰|united\\s*states|america|(?:^|[^a-z])usa?(?:[^a-z]|$)|家宽|住宅|落地|residential",
+      "exclude-type": "Direct",
+      "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/unknown.svg",
+      "hidden": true
+    }
+  ],
+  "constants": {
+    "info_exclude_regex": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website",
+    "auto_exclude_regex": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential",
+    "health_check": {
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": 300,
+      "timeout": 3000,
+      "lazy": true,
+      "max-failed-times": 3,
+      "expected-status": 204,
+      "hidden": false
+    },
+    "self_hosted_health_check": {
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": 60,
+      "timeout": 4000,
+      "lazy": true,
+      "max-failed-times": 2,
+      "expected-status": 204
+    }
+  },
+  "rules": [
+    {
+      "idx": 1,
+      "raw": "DOMAIN,msmp.abchina.com.cn,REJECT",
+      "type": "DOMAIN",
+      "value": "msmp.abchina.com.cn",
+      "target": "REJECT",
+      "noResolve": false,
+      "provider": null,
+      "kind": "inline"
+    },
+    {
+      "idx": 2,
+      "raw": "RULE-SET,car-direct-core,DIRECT",
+      "type": "RULE-SET",
+      "value": "car-direct-core",
+      "target": "DIRECT",
+      "noResolve": false,
+      "provider": "car-direct-core",
+      "kind": "self"
+    },
+    {
+      "idx": 3,
+      "raw": "DOMAIN-KEYWORD,scholar.google,谷歌服务",
+      "type": "DOMAIN-KEYWORD",
+      "value": "scholar.google",
+      "target": "谷歌服务",
+      "noResolve": false,
+      "provider": null,
+      "kind": "inline"
+    },
+    {
+      "idx": 4,
+      "raw": "RULE-SET,car-academic-proxy,节点选择",
+      "type": "RULE-SET",
+      "value": "car-academic-proxy",
+      "target": "节点选择",
+      "noResolve": false,
+      "provider": "car-academic-proxy",
+      "kind": "self"
+    },
+    {
+      "idx": 5,
+      "raw": "RULE-SET,car-academic-extra,学术直连",
+      "type": "RULE-SET",
+      "value": "car-academic-extra",
+      "target": "学术直连",
+      "noResolve": false,
+      "provider": "car-academic-extra",
+      "kind": "self"
+    },
+    {
+      "idx": 6,
+      "raw": "RULE-SET,scholar-cn,学术直连",
+      "type": "RULE-SET",
+      "value": "scholar-cn",
+      "target": "学术直连",
+      "noResolve": false,
+      "provider": "scholar-cn",
+      "kind": "upstream"
+    },
+    {
+      "idx": 7,
+      "raw": "RULE-SET,scholar-non-cn,学术直连",
+      "type": "RULE-SET",
+      "value": "scholar-non-cn",
+      "target": "学术直连",
+      "noResolve": false,
+      "provider": "scholar-non-cn",
+      "kind": "upstream"
+    },
+    {
+      "idx": 8,
+      "raw": "RULE-SET,car-academic-process,学术直连",
+      "type": "RULE-SET",
+      "value": "car-academic-process",
+      "target": "学术直连",
+      "noResolve": false,
+      "provider": "car-academic-process",
+      "kind": "self"
+    },
+    {
+      "idx": 9,
+      "raw": "RULE-SET,applications,DIRECT",
+      "type": "RULE-SET",
+      "value": "applications",
+      "target": "DIRECT",
+      "noResolve": false,
+      "provider": "applications",
+      "kind": "upstream"
+    },
+    {
+      "idx": 10,
+      "raw": "RULE-SET,private-domain,DIRECT",
+      "type": "RULE-SET",
+      "value": "private-domain",
+      "target": "DIRECT",
+      "noResolve": false,
+      "provider": "private-domain",
+      "kind": "upstream"
+    },
+    {
+      "idx": 11,
+      "raw": "RULE-SET,adrules,广告过滤",
+      "type": "RULE-SET",
+      "value": "adrules",
+      "target": "广告过滤",
+      "noResolve": false,
+      "provider": "adrules",
+      "kind": "upstream"
+    },
+    {
+      "idx": 12,
+      "raw": "AND,((NETWORK,UDP),(DST-PORT,443),(OR,((RULE-SET,youtube),(RULE-SET,google),(RULE-SET,ai),(RULE-SET,geolocation-not-cn)))),REJECT",
+      "type": "AND",
+      "value": "((NETWORK,UDP),(DST-PORT,443),(OR,((RULE-SET,youtube),(RULE-SET,google),(RULE-SET,ai),(RULE-SET,geolocation-not-cn))))",
+      "target": "REJECT",
+      "noResolve": false,
+      "provider": null,
+      "kind": "inline"
+    },
+    {
+      "idx": 13,
+      "raw": "RULE-SET,car-ai-domains,AI",
+      "type": "RULE-SET",
+      "value": "car-ai-domains",
+      "target": "AI",
+      "noResolve": false,
+      "provider": "car-ai-domains",
+      "kind": "self"
+    },
+    {
+      "idx": 14,
+      "raw": "RULE-SET,ai,AI",
+      "type": "RULE-SET",
+      "value": "ai",
+      "target": "AI",
+      "noResolve": false,
+      "provider": "ai",
+      "kind": "upstream"
+    },
+    {
+      "idx": 15,
+      "raw": "RULE-SET,car-ai-process,AI",
+      "type": "RULE-SET",
+      "value": "car-ai-process",
+      "target": "AI",
+      "noResolve": false,
+      "provider": "car-ai-process",
+      "kind": "self"
+    },
+    {
+      "idx": 16,
+      "raw": "RULE-SET,car-direct-extra,全局直连",
+      "type": "RULE-SET",
+      "value": "car-direct-extra",
+      "target": "全局直连",
+      "noResolve": false,
+      "provider": "car-direct-extra",
+      "kind": "self"
+    },
+    {
+      "idx": 17,
+      "raw": "RULE-SET,car-direct-process,全局直连",
+      "type": "RULE-SET",
+      "value": "car-direct-process",
+      "target": "全局直连",
+      "noResolve": false,
+      "provider": "car-direct-process",
+      "kind": "self"
+    },
+    {
+      "idx": 18,
+      "raw": "RULE-SET,tencent,DIRECT",
+      "type": "RULE-SET",
+      "value": "tencent",
+      "target": "DIRECT",
+      "noResolve": false,
+      "provider": "tencent",
+      "kind": "upstream"
+    },
+    {
+      "idx": 19,
+      "raw": "RULE-SET,chinamobile,DIRECT",
+      "type": "RULE-SET",
+      "value": "chinamobile",
+      "target": "DIRECT",
+      "noResolve": false,
+      "provider": "chinamobile",
+      "kind": "upstream"
+    },
+    {
+      "idx": 20,
+      "raw": "RULE-SET,apple-cn,DIRECT",
+      "type": "RULE-SET",
+      "value": "apple-cn",
+      "target": "DIRECT",
+      "noResolve": false,
+      "provider": "apple-cn",
+      "kind": "upstream"
+    },
+    {
+      "idx": 21,
+      "raw": "RULE-SET,microsoft-cn,DIRECT",
+      "type": "RULE-SET",
+      "value": "microsoft-cn",
+      "target": "DIRECT",
+      "noResolve": false,
+      "provider": "microsoft-cn",
+      "kind": "upstream"
+    },
+    {
+      "idx": 22,
+      "raw": "RULE-SET,steam-cn,DIRECT",
+      "type": "RULE-SET",
+      "value": "steam-cn",
+      "target": "DIRECT",
+      "noResolve": false,
+      "provider": "steam-cn",
+      "kind": "upstream"
+    },
+    {
+      "idx": 23,
+      "raw": "RULE-SET,google-play-cn,DIRECT",
+      "type": "RULE-SET",
+      "value": "google-play-cn",
+      "target": "DIRECT",
+      "noResolve": false,
+      "provider": "google-play-cn",
+      "kind": "upstream"
+    },
+    {
+      "idx": 24,
+      "raw": "RULE-SET,car-proxy-extra,节点选择",
+      "type": "RULE-SET",
+      "value": "car-proxy-extra",
+      "target": "节点选择",
+      "noResolve": false,
+      "provider": "car-proxy-extra",
+      "kind": "self"
+    },
+    {
+      "idx": 25,
+      "raw": "DOMAIN-SUFFIX,gmail.com,邮件",
+      "type": "DOMAIN-SUFFIX",
+      "value": "gmail.com",
+      "target": "邮件",
+      "noResolve": false,
+      "provider": null,
+      "kind": "inline"
+    },
+    {
+      "idx": 26,
+      "raw": "DOMAIN-SUFFIX,googlemail.com,邮件",
+      "type": "DOMAIN-SUFFIX",
+      "value": "googlemail.com",
+      "target": "邮件",
+      "noResolve": false,
+      "provider": null,
+      "kind": "inline"
+    },
+    {
+      "idx": 27,
+      "raw": "RULE-SET,telegram-domain,电报消息",
+      "type": "RULE-SET",
+      "value": "telegram-domain",
+      "target": "电报消息",
+      "noResolve": false,
+      "provider": "telegram-domain",
+      "kind": "upstream"
+    },
+    {
+      "idx": 28,
+      "raw": "RULE-SET,github,节点选择",
+      "type": "RULE-SET",
+      "value": "github",
+      "target": "节点选择",
+      "noResolve": false,
+      "provider": "github",
+      "kind": "upstream"
+    },
+    {
+      "idx": 29,
+      "raw": "RULE-SET,microsoft,微软服务",
+      "type": "RULE-SET",
+      "value": "microsoft",
+      "target": "微软服务",
+      "noResolve": false,
+      "provider": "microsoft",
+      "kind": "upstream"
+    },
+    {
+      "idx": 30,
+      "raw": "RULE-SET,apple,苹果服务",
+      "type": "RULE-SET",
+      "value": "apple",
+      "target": "苹果服务",
+      "noResolve": false,
+      "provider": "apple",
+      "kind": "upstream"
+    },
+    {
+      "idx": 31,
+      "raw": "RULE-SET,youtube,YouTube",
+      "type": "RULE-SET",
+      "value": "youtube",
+      "target": "YouTube",
+      "noResolve": false,
+      "provider": "youtube",
+      "kind": "upstream"
+    },
+    {
+      "idx": 32,
+      "raw": "RULE-SET,tiktok,TikTok",
+      "type": "RULE-SET",
+      "value": "tiktok",
+      "target": "TikTok",
+      "noResolve": false,
+      "provider": "tiktok",
+      "kind": "upstream"
+    },
+    {
+      "idx": 33,
+      "raw": "RULE-SET,twitter,X(Twitter)",
+      "type": "RULE-SET",
+      "value": "twitter",
+      "target": "X(Twitter)",
+      "noResolve": false,
+      "provider": "twitter",
+      "kind": "upstream"
+    },
+    {
+      "idx": 34,
+      "raw": "RULE-SET,google,谷歌服务",
+      "type": "RULE-SET",
+      "value": "google",
+      "target": "谷歌服务",
+      "noResolve": false,
+      "provider": "google",
+      "kind": "upstream"
+    },
+    {
+      "idx": 35,
+      "raw": "RULE-SET,geolocation-not-cn,节点选择",
+      "type": "RULE-SET",
+      "value": "geolocation-not-cn",
+      "target": "节点选择",
+      "noResolve": false,
+      "provider": "geolocation-not-cn",
+      "kind": "upstream"
+    },
+    {
+      "idx": 36,
+      "raw": "DOMAIN-SUFFIX,cn,全局直连",
+      "type": "DOMAIN-SUFFIX",
+      "value": "cn",
+      "target": "全局直连",
+      "noResolve": false,
+      "provider": null,
+      "kind": "inline"
+    },
+    {
+      "idx": 37,
+      "raw": "RULE-SET,cn-domain,全局直连",
+      "type": "RULE-SET",
+      "value": "cn-domain",
+      "target": "全局直连",
+      "noResolve": false,
+      "provider": "cn-domain",
+      "kind": "upstream"
+    },
+    {
+      "idx": 38,
+      "raw": "RULE-SET,private-ip,DIRECT,no-resolve",
+      "type": "RULE-SET",
+      "value": "private-ip",
+      "target": "DIRECT",
+      "noResolve": true,
+      "provider": "private-ip",
+      "kind": "upstream"
+    },
+    {
+      "idx": 39,
+      "raw": "RULE-SET,telegram-ip,电报消息,no-resolve",
+      "type": "RULE-SET",
+      "value": "telegram-ip",
+      "target": "电报消息",
+      "noResolve": true,
+      "provider": "telegram-ip",
+      "kind": "upstream"
+    },
+    {
+      "idx": 40,
+      "raw": "RULE-SET,cn-ip,全局直连,no-resolve",
+      "type": "RULE-SET",
+      "value": "cn-ip",
+      "target": "全局直连",
+      "noResolve": true,
+      "provider": "cn-ip",
+      "kind": "upstream"
+    },
+    {
+      "idx": 41,
+      "raw": "GEOIP,LAN,DIRECT,no-resolve",
+      "type": "GEOIP",
+      "value": "LAN",
+      "target": "DIRECT",
+      "noResolve": true,
+      "provider": null,
+      "kind": "inline"
+    },
+    {
+      "idx": 42,
+      "raw": "MATCH,漏网之鱼",
+      "type": "MATCH",
+      "value": "",
+      "target": "漏网之鱼",
+      "noResolve": false,
+      "provider": null,
+      "kind": "inline"
+    }
+  ],
+  "ruleProviders": {
+    "adrules": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/Cats-Team/AdRules@main/adrules-mihomo.mrs",
+      "path": "./ruleset/adrules/adrules-mihomo.mrs",
+      "entries": null,
+      "count": null
+    },
+    "applications": {
+      "kind": "upstream",
+      "format": "yaml",
+      "behavior": "classical",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/applications.txt",
+      "path": "./ruleset/loyalsoldier/applications.yaml",
+      "entries": null,
+      "count": null
+    },
+    "scholar-cn": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-scholar-cn.mrs",
+      "path": "./ruleset/metacubex/category-scholar-cn.mrs",
+      "entries": null,
+      "count": null
+    },
+    "scholar-non-cn": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-scholar-!cn.mrs",
+      "path": "./ruleset/metacubex/category-scholar-!cn.mrs",
+      "entries": null,
+      "count": null
+    },
+    "ai": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs",
+      "path": "./ruleset/metacubex/category-ai-!cn.mrs",
+      "entries": null,
+      "count": null
+    },
+    "private-domain": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs",
+      "path": "./ruleset/metacubex/private-domain.mrs",
+      "entries": null,
+      "count": null
+    },
+    "tencent": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tencent.mrs",
+      "path": "./ruleset/metacubex/tencent.mrs",
+      "entries": null,
+      "count": null
+    },
+    "chinamobile": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/chinamobile.mrs",
+      "path": "./ruleset/metacubex/chinamobile.mrs",
+      "entries": null,
+      "count": null
+    },
+    "apple-cn": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple-cn.mrs",
+      "path": "./ruleset/metacubex/apple-cn.mrs",
+      "entries": null,
+      "count": null
+    },
+    "microsoft-cn": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs",
+      "path": "./ruleset/metacubex/microsoft-cn.mrs",
+      "entries": null,
+      "count": null
+    },
+    "steam-cn": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam@cn.mrs",
+      "path": "./ruleset/metacubex/steam-cn.mrs",
+      "entries": null,
+      "count": null
+    },
+    "google-play-cn": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google-play@cn.mrs",
+      "path": "./ruleset/metacubex/google-play-cn.mrs",
+      "entries": null,
+      "count": null
+    },
+    "telegram-domain": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs",
+      "path": "./ruleset/metacubex/telegram-domain.mrs",
+      "entries": null,
+      "count": null
+    },
+    "github": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs",
+      "path": "./ruleset/metacubex/github.mrs",
+      "entries": null,
+      "count": null
+    },
+    "microsoft": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs",
+      "path": "./ruleset/metacubex/microsoft.mrs",
+      "entries": null,
+      "count": null
+    },
+    "apple": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs",
+      "path": "./ruleset/metacubex/apple.mrs",
+      "entries": null,
+      "count": null
+    },
+    "youtube": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs",
+      "path": "./ruleset/metacubex/youtube.mrs",
+      "entries": null,
+      "count": null
+    },
+    "tiktok": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs",
+      "path": "./ruleset/metacubex/tiktok.mrs",
+      "entries": null,
+      "count": null
+    },
+    "twitter": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitter.mrs",
+      "path": "./ruleset/metacubex/twitter.mrs",
+      "entries": null,
+      "count": null
+    },
+    "google": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs",
+      "path": "./ruleset/metacubex/google.mrs",
+      "entries": null,
+      "count": null
+    },
+    "geolocation-not-cn": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs",
+      "path": "./ruleset/metacubex/geolocation-not-cn.mrs",
+      "entries": null,
+      "count": null
+    },
+    "cn-domain": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs",
+      "path": "./ruleset/metacubex/cn-domain.mrs",
+      "entries": null,
+      "count": null
+    },
+    "private-ip": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "ipcidr",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs",
+      "path": "./ruleset/metacubex/private-ip.mrs",
+      "entries": null,
+      "count": null
+    },
+    "telegram-ip": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "ipcidr",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs",
+      "path": "./ruleset/metacubex/telegram-ip.mrs",
+      "entries": null,
+      "count": null
+    },
+    "cn-ip": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "ipcidr",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs",
+      "path": "./ruleset/metacubex/cn-ip.mrs",
+      "entries": null,
+      "count": null
+    },
+    "car-direct-core": {
+      "kind": "self",
+      "format": "yaml",
+      "behavior": "classical",
+      "interval": 86400,
+      "url": "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets/car-direct-core.yaml",
+      "path": "./ruleset/car/car-direct-core.yaml",
+      "entries": [
+        "DOMAIN-SUFFIX,jpush.cn",
+        "IP-CIDR,10.0.0.0/8,no-resolve",
+        "IP-CIDR,172.16.0.0/12,no-resolve",
+        "IP-CIDR,192.168.0.0/16,no-resolve",
+        "IP-CIDR,100.64.0.0/10,no-resolve",
+        "DOMAIN-SUFFIX,abchina.com.cn",
+        "DOMAIN-SUFFIX,ccb.com",
+        "DOMAIN-SUFFIX,icbc.com.cn",
+        "DOMAIN-SUFFIX,cmbchina.com",
+        "DOMAIN-SUFFIX,psbc.com",
+        "DOMAIN-SUFFIX,icostapp.com",
+        "DOMAIN-SUFFIX,e.qq.com",
+        "DOMAIN-SUFFIX,wximg.wxs.qq.com",
+        "DOMAIN-SUFFIX,wxa.wxs.qq.com",
+        "DOMAIN-SUFFIX,daihuo.qq.com",
+        "DOMAIN,dns.weixin.qq.com",
+        "DOMAIN,dns.weixin.qq.com.cn"
+      ],
+      "count": 17
+    },
+    "car-academic-proxy": {
+      "kind": "self",
+      "format": "yaml",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets/car-academic-proxy.yaml",
+      "path": "./ruleset/car/car-academic-proxy.yaml",
+      "entries": [
+        "+.sci-hub.se",
+        "+.sci-hub.st",
+        "+.sci-hub.ru",
+        "+.sci-hub.tw",
+        "+.sci-hub.wf",
+        "+.sci-hub.mksa.top",
+        "+.annas-archive.org",
+        "+.annas-archive.se",
+        "+.annas-archive.li",
+        "+.libgen.is",
+        "+.libgen.rs",
+        "+.libgen.st",
+        "+.libgen.li",
+        "+.z-lib.org",
+        "+.z-lib.gs",
+        "+.z-lib.id",
+        "+.z-library.sk",
+        "+.1lib.sk",
+        "+.singlelogin.re",
+        "+.singlelogin.se",
+        "+.singlelogin.me"
+      ],
+      "count": 21
+    },
+    "car-academic-extra": {
+      "kind": "self",
+      "format": "yaml",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets/car-academic-extra.yaml",
+      "path": "./ruleset/car/car-academic-extra.yaml",
+      "entries": [
+        "+.clinicaltrials.gov",
+        "+.springeropen.com",
+        "+.cshlp.org",
+        "+.embopress.org",
+        "+.aip.org",
+        "+.ensembl.org",
+        "+.uniprot.org",
+        "+.rcsb.org",
+        "+.genome.ucsc.edu",
+        "+.genome.jp",
+        "+.kegg.jp",
+        "+.gtexportal.org",
+        "+.string-db.org",
+        "+.reactome.org",
+        "+.broadinstitute.org",
+        "+.openalex.org",
+        "+.dimensions.ai",
+        "+.crossref.org",
+        "+.unpaywall.org",
+        "+.orcid.org",
+        "+.figshare.com",
+        "+.datadryad.org"
+      ],
+      "count": 22
+    },
+    "car-academic-process": {
+      "kind": "self",
+      "format": "yaml",
+      "behavior": "classical",
+      "interval": 86400,
+      "url": "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets/car-academic-process.yaml",
+      "path": "./ruleset/car/car-academic-process.yaml",
+      "entries": [
+        "PROCESS-NAME,zotero.exe",
+        "PROCESS-NAME,zotero",
+        "PROCESS-NAME,EndNote.exe",
+        "PROCESS-NAME,EndNote"
+      ],
+      "count": 4
+    },
+    "car-ai-domains": {
+      "kind": "self",
+      "format": "yaml",
+      "behavior": "classical",
+      "interval": 86400,
+      "url": "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets/car-ai-domains.yaml",
+      "path": "./ruleset/car/car-ai-domains.yaml",
+      "entries": [
+        "DOMAIN-WILDCARD,*mask*.apple-dns.net",
+        "DOMAIN-WILDCARD,*mask*.icloud.com",
+        "DOMAIN-WILDCARD,*siri*.apple.com",
+        "DOMAIN-SUFFIX,smoot.apple.com",
+        "DOMAIN,apple-relay.apple.com",
+        "DOMAIN,apple-relay.cloudflare.com",
+        "DOMAIN,apple-relay.fastly-edge.com",
+        "DOMAIN,cp4.cloudflare.com",
+        "DOMAIN,gspe1-ssl.ls.apple.com",
+        "DOMAIN,guzzoni.apple.com",
+        "DOMAIN,anthropic.auth0.com",
+        "DOMAIN-SUFFIX,modelcontextprotocol.io",
+        "DOMAIN-SUFFIX,modelcontextprotocol.org",
+        "DOMAIN-SUFFIX,modelcontextprotocol.com",
+        "DOMAIN-SUFFIX,ai.com",
+        "DOMAIN-SUFFIX,livekit.cloud",
+        "DOMAIN-SUFFIX,gemini.googleapis.com",
+        "DOMAIN-SUFFIX,g.ai",
+        "DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com",
+        "DOMAIN-KEYWORD,notebooklm.google",
+        "DOMAIN-SUFFIX,augmentcode.com",
+        "DOMAIN-SUFFIX,zed.dev",
+        "DOMAIN-SUFFIX,bolt.new",
+        "DOMAIN-SUFFIX,lovable.dev",
+        "DOMAIN-SUFFIX,v0.dev",
+        "DOMAIN-SUFFIX,together.ai",
+        "DOMAIN-SUFFIX,ideogram.ai",
+        "DOMAIN-SUFFIX,suno.com",
+        "DOMAIN-SUFFIX,gamma.app",
+        "DOMAIN-SUFFIX,hailuoai.video"
+      ],
+      "count": 30
+    },
+    "car-ai-process": {
+      "kind": "self",
+      "format": "yaml",
+      "behavior": "classical",
+      "interval": 86400,
+      "url": "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets/car-ai-process.yaml",
+      "path": "./ruleset/car/car-ai-process.yaml",
+      "entries": [
+        "PROCESS-NAME,Claude",
+        "PROCESS-NAME,claude.exe",
+        "PROCESS-NAME,Claude.exe",
+        "PROCESS-NAME,claude",
+        "PROCESS-NAME,Claude Helper",
+        "PROCESS-NAME,Cursor.exe",
+        "PROCESS-NAME,cursor",
+        "PROCESS-NAME,ChatGPT",
+        "PROCESS-NAME,ChatGPT.exe",
+        "PROCESS-NAME,ChatGPTHelper",
+        "PROCESS-NAME,Codex",
+        "PROCESS-NAME,codex",
+        "PROCESS-NAME,Codex (Service)",
+        "PROCESS-NAME,Codex (Renderer)"
+      ],
+      "count": 14
+    },
+    "car-direct-extra": {
+      "kind": "self",
+      "format": "yaml",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets/car-direct-extra.yaml",
+      "path": "./ruleset/car/car-direct-extra.yaml",
+      "entries": [
+        "+.mzstatic.com",
+        "+.iosapps.itunes.apple.com",
+        "+.phobos.apple.com"
+      ],
+      "count": 3
+    },
+    "car-direct-process": {
+      "kind": "self",
+      "format": "yaml",
+      "behavior": "classical",
+      "interval": 86400,
+      "url": "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets/car-direct-process.yaml",
+      "path": "./ruleset/car/car-direct-process.yaml",
+      "entries": [
+        "PROCESS-NAME,WeChat",
+        "PROCESS-NAME,wechat",
+        "PROCESS-NAME,wechatappex",
+        "PROCESS-NAME,OneDrive"
+      ],
+      "count": 4
+    },
+    "car-proxy-extra": {
+      "kind": "self",
+      "format": "yaml",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://guoyingwei6.github.io/clash-academic-rules/dist/rulesets/car-proxy-extra.yaml",
+      "path": "./ruleset/car/car-proxy-extra.yaml",
+      "entries": [
+        "v2rayse.com",
+        "ipinfo.io",
+        "ifconfig.me",
+        "icanhazip.com",
+        "+.dnsleaktest.com",
+        "+.666pool.cn",
+        "+.bloomberg.cn",
+        "+.daxa.cn",
+        "+.futu.cn",
+        "+.futubull.cn",
+        "+.google.cn",
+        "+.lightnovel.cn",
+        "+.longportapp.cn",
+        "+.openapi-quote.longbridge.cn",
+        "+.openapi-trade.longbridge.cn",
+        "+.openapi.longbridge.cn",
+        "+.schwab.com.cn",
+        "+.tigerbbs.cn",
+        "+.uupool.cn",
+        "+.zhijianfengyi.cn",
+        "+.zmw.cn"
+      ],
+      "count": 21
+    }
+  },
+  "modules": {
+    "self": [
+      {
+        "slug": "anti-pcdn",
+        "name": "Anti-PCDN & Telemetry",
+        "file": "dist/modules/anti-pcdn.sgmodule",
+        "mitm": false,
+        "hasRules": true,
+        "system": null,
+        "countLabel": "58 条 REJECT-DROP",
+        "desc": "拦截国内视频站/直播/网盘 PCDN 上传节点及常见客户端专用遥测埋点（58 条 REJECT-DROP 静默丢包，免 HTTPS 解密；建议在 iPhone 启用，Mac 桌面端如遇模块 rules-before 影响代理分流请保持关闭）"
+      },
+      {
+        "slug": "ios-app-adblock",
+        "name": "iOS App AdBlock Lite",
+        "file": "dist/modules/ios-app-adblock.sgmodule",
+        "mitm": true,
+        "hasRules": false,
+        "system": "ios",
+        "countLabel": "30 条重写",
+        "desc": "针对 iPhone 上 B站、知乎、小红书、微信公众号、高德、美团、大众点评、百度网盘、网易云音乐的开屏与信息流广告（纯声明式重写，零外部 JS 脚本，需在 iPhone 上开启 HTTPS 解密并信任证书）"
+      },
+      {
+        "slug": "unlock-check",
+        "name": "AI & Media Unlock Check",
+        "file": "dist/modules/unlock-check.sgmodule",
+        "mitm": false,
+        "hasRules": false,
+        "system": null,
+        "countLabel": "2 面板 / 2 脚本",
+        "desc": "在 Clash.app (iPhone / Mac) 或 Shadowrocket 按需检测当前路由出口 IP 与 ChatGPT、Claude、Gemini、Netflix、YouTube、Disney+ 解锁状态；纯手动刷新、零后台常驻、无需 HTTPS 解密、不含规则改写"
+      }
+    ],
+    "mirrors": [
+      {
+        "slug": "youtube-enhance",
+        "name": "YouTube / YT Music 增强（去广告、后台播放、画中画）",
+        "repo": "Maasea/sgmodule",
+        "license": "Apache-2.0",
+        "requires_mitm": true,
+        "has_rules": false,
+        "file": "dist/modules/vendor/youtube-enhance.sgmodule"
+      },
+      {
+        "slug": "dualsubs-spotify",
+        "name": "Spotify 中英双语歌词",
+        "repo": "DualSubs/Spotify",
+        "license": "Apache-2.0",
+        "requires_mitm": true,
+        "has_rules": false,
+        "file": "dist/modules/vendor/dualsubs-spotify.sgmodule"
+      },
+      {
+        "slug": "fries-wechat",
+        "name": "微信外链安全拦截页自动跳过",
+        "repo": "VirgilClyne/GetSomeFries",
+        "license": "GPL-3.0",
+        "requires_mitm": true,
+        "has_rules": false,
+        "file": "dist/modules/vendor/fries-wechat.sgmodule"
+      },
+      {
+        "slug": "iringo-weatherkit",
+        "name": "国行 Apple 天气完整功能恢复（WeatherKit 本机脚本版）",
+        "repo": "NSRingo/WeatherKit",
+        "license": "Apache-2.0",
+        "requires_mitm": true,
+        "has_rules": true,
+        "file": "dist/modules/vendor/iringo-weatherkit.sgmodule"
+      },
+      {
+        "slug": "httpdns-block",
+        "name": "拦截国内 App HTTPDNS（建议仅 iPhone 试用）",
+        "repo": "VirgilClyne/GetSomeFries",
+        "license": "GPL-3.0",
+        "requires_mitm": true,
+        "has_rules": true,
+        "file": "dist/modules/vendor/httpdns-block.sgmodule"
+      }
+    ]
+  }
+}
