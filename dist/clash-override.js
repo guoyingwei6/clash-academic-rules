@@ -436,8 +436,8 @@ var BASE_PROXY_GROUPS = [
     "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/fish.svg",
     "hidden": false,
     "proxies": [
-      "自动选择",
       "节点选择",
+      "自动选择",
       "地区选择",
       "机场家宽",
       "全局直连",

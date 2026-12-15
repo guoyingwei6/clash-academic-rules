@@ -26,7 +26,7 @@
 | **P3 AI 全域路由** | 30 条零重叠 AI 增量域（Apple AI / Claude MCP / Antigravity / NotebookLM / Hailuo）、`category-ai-!cn (.mrs)`、`car-ai-process` 14 条桌面 AI 进程（域名与进程拆分托管） | `AI` | 纯机场默认 `节点选择` / `自动选择`（可选手动 `机场家宽`）；本机含静态家宽时自动将 `家宽` 置为 `AI` 首位 |
 | **P4 国内 CDN 与海外专项** | `tencent`、`chinamobile`、`Apple-CN`、`Microsoft@CN`、`Steam@CN`、`GooglePlay@CN` 与 `WeChat`/`OneDrive` 进程先直连；`Telegram`、`GitHub`、`YouTube`、`TikTok`、`X`、`Google`、`Apple`、`Microsoft`、IP 泄露检测域 | `DIRECT` / `全局直连` 与对应 8 个专项组 | 国内服务与 CDN 直连；`微软服务` 默认 `全局直连 -> 节点选择`，其余专项默认 `节点选择`（可按需置入 `优先自建` / `家宽` / `机场家宽`） |
 | **P5 通用海外与国内域名** | `geolocation-!cn (.mrs)`；`.cn` + `cn-domain (.mrs)` | `节点选择` / `全局直连` | `自动选择`、`地区选择`（6 个隐藏地区测速池）与手动 `机场家宽`；`.cn` 走 `全局直连` |
-| **P6 纯 IP 置底与兜底** | `private-ip`、`telegram-ip`、`cn-ip`、`GEOIP(LAN)`（纯 IP 置底且全带 `no-resolve`）；末尾 `MATCH` | 直连 IP → `DIRECT` / `全局直连`<br>`MATCH` → `漏网之鱼` | 纯 IP 置底避免域名阶段 DNS 泄露；`MATCH` 默认 `自动选择` |
+| **P6 纯 IP 置底与兜底** | `private-ip`、`telegram-ip`、`cn-ip`、`GEOIP(LAN)`（纯 IP 置底且全带 `no-resolve`）；末尾 `MATCH` | 直连 IP → `DIRECT` / `全局直连`<br>`MATCH` → `漏网之鱼` | 纯 IP 置底避免域名阶段 DNS 泄露；`MATCH` 默认 `节点选择` |
 
 ---
 

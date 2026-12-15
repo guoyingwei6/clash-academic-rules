@@ -248,7 +248,7 @@ jobs:
               assert.deepStrictEqual(byName(groups, '学术直连').proxies.slice(0, 3), ['DIRECT', '节点选择', '优先自建']);
               assert(!byName(groups, '微软服务').proxies.includes('家宽'));
               assert.deepStrictEqual(byName(groups, '微软服务').proxies.slice(0, 3), ['全局直连', '节点选择', '优先自建']);
-              assert.deepStrictEqual(byName(groups, '漏网之鱼').proxies.slice(0, 4), ['自动选择', '节点选择', '优先自建', '家宽']);
+              assert.deepStrictEqual(byName(groups, '漏网之鱼').proxies.slice(0, 4), ['节点选择', '优先自建', '家宽', '自动选择']);
               assert.strictEqual(byName(groups, '自动选择')['include-all'], undefined);
               assert.strictEqual(byName(groups, '自动选择')['include-all-providers'], true);
               assert.strictEqual(byName(groups, '机场家宽')['include-all'], undefined);
