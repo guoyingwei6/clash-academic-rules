@@ -128,7 +128,7 @@ var DEFAULT_DNS = {
 
 var DEFAULT_SNIFFER = {
   "enable": true,
-  "force-dns-mapping": false,
+  "force-dns-mapping": true,
   "parse-pure-ip": true,
   "override-destination": true,
   "skip-domain": [
@@ -204,9 +204,9 @@ var UDP_QUIC_PROTOCOLS = {
   shadowquic: true
 };
 
-var INFO_EXCLUDE_JS_PATTERN = "官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website";
+var INFO_EXCLUDE_JS_PATTERN = "官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|建议|卡顿|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website";
 
-var AUTO_EXCLUDE_REGEX = "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential";
+var AUTO_EXCLUDE_REGEX = "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|建议|卡顿|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website|家宽|住宅|落地|residential";
 
 var ICON_SELFHOSTED = 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/guard.svg';
 var ICON_RESIDENTIAL = 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/openwrt.svg';

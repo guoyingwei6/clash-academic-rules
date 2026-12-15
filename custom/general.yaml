@@ -13,7 +13,7 @@ profile:
   store-fake-ip: true
 sniffer:
   enable: true
-  force-dns-mapping: false
+  force-dns-mapping: true
   parse-pure-ip: true
   override-destination: true
   skip-domain:
