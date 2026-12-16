@@ -24,7 +24,8 @@ mirrors:
     name: 国行 Apple 天气完整功能恢复（WeatherKit 本机脚本版）
     repo: NSRingo/WeatherKit
     license: Apache-2.0
-    url: https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.sgmodule
+    # 暂锁 v4.0.0-beta5 以适配 iOS 27.3 WeatherKit v3 (/api/v3/weather/)；待正式版 v4 发布后切回 releases/latest/download
+    url: https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0-beta5/iRingo.WeatherKit.sgmodule
     requires_mitm: true
     has_rules: true
   - slug: httpdns-block

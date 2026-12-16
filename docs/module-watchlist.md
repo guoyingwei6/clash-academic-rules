@@ -53,6 +53,7 @@
   - 需开启 **HTTPS 解密并信任根证书**，解密 `biliverse.github.io`、`app.bilibili.com`、`app.biliapi.net`、`grpc.biliapi.net` 4 个宿主，依赖 3 个脚本（`response.bundle.js` 约 `163 KB`、`request.bundle.js` 约 `148 KB`、`PreferencePanes/api.js` 约 `54 KB`，合计约 `365 KB`）。
 - **注意事项**：
   - 偏界面/底栏/设置面板增强，不取代去广告功能；
+  - **Clash.app (Hako) 网页设置页限制**：经实机日志与 `ProjectClash/Clash-Client` `ModuleRewriteProgram.swift` 核实，当前版本不执行 `[Map Local]` `data-type=file`（模块载入时会标记 `5 not run`），因此无法打开内置网页设置面板（`app.bilibili.com/settings/`）；如需调整底栏或标签页，直接在 Clash.app 模块详情「参数」中把 `Storage` 改为 `Argument` 后按参数修改即可；
   - iPhone 上建议只按需启用，不要与 `youtube-enhance`、`iringo-weatherkit` 或重型去广告 JS 模块同时常开，避免逼近 50 MiB 内存上限。
 
 ---

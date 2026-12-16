@@ -2016,8 +2016,8 @@
         'iringo-weatherkit': {
           scope: '仅按需在 iPhone 试用',
           iosOrder: 5,
-          desc: '通过本机脚本补充国行 Apple 天气（WeatherKit）受限数据与功能。',
-          risk: 'iOS Jetsam 内存警示：含 IP-ASN 规则（触发 GeoLite2-ASN 加载）及较大脚本，开启后容易逼近 iOS PacketTunnelProvider 50 MiB 内存上限。'
+          desc: '通过本机脚本补充国行 Apple 天气（WeatherKit）受限数据与功能（当前暂锁 v4.0.0-beta5 支持 iOS 27.3 WeatherKit v3）。',
+          risk: 'iOS Jetsam 内存警示：含 IP-ASN 规则（触发 GeoLite2-ASN 加载，已排除 mask-api.icloud.com）及约 672 KiB JS，开启后容易逼近 iOS PacketTunnelProvider 50 MiB 内存上限。'
         },
         'youtube-enhance': {
           scope: '仅按需在 iPhone 试用',
@@ -2041,7 +2041,7 @@
           scope: '仅按需在 iPhone 单开',
           iosOrder: 9,
           desc: '原 BiliUniverse 哔哩哔哩功能/底栏/设置面板增强（含自托管脚本与 home.html 面板映射）。',
-          risk: '中等内存开销：无 [Rule]；含 3 个 JS（约 365 KB）与 home.html 面板，需开启 HTTPS 解密，建议 iPhone 按需单开并避免与视频重型模块叠加。'
+          risk: '设置页提示：Clash.app 当前尚未执行 [Map Local] data-type=file，网页设置页打不开，请在模块参数内将 Storage 设为 Argument 修改；约 365 KB JS 且无 [Rule]，建议 iPhone 按需单开。'
         },
         'biliverse-adblock': {
           scope: '极不建议 iPhone 常开',
