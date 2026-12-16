@@ -34,3 +34,38 @@ mirrors:
     url: https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/sgmodule/HTTPDNS.Block.sgmodule
     requires_mitm: true
     has_rules: true
+  - slug: hongguo-adblock
+    name: 红果短剧去广告（纯规则免解密）
+    repo: LOWERTOP/Shadowrocket-First
+    license: Unspecified
+    url: https://raw.githubusercontent.com/LOWERTOP/Shadowrocket-First/main/HongGuo.module
+    requires_mitm: false
+    has_rules: true
+  - slug: biliverse-enhanced
+    name: BiliUniverse / Biliverse 哔哩哔哩增强
+    repo: Biliverse/Enhanced
+    license: Apache-2.0
+    url: https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.sgmodule
+    requires_mitm: true
+    has_rules: false
+  - slug: biliverse-adblock
+    name: Biliverse 哔哩哔哩去广告（重型脚本）
+    repo: Biliverse/ADBlock
+    license: Apache-2.0
+    url: https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.sgmodule
+    requires_mitm: true
+    has_rules: false
+  - slug: xiaohongshu-enhance
+    name: 小红书去广告与去水印（Reukix）
+    repo: Reukix/ukix
+    license: MIT
+    url: https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/Script/Xiaohongshu.sgmodule
+    requires_mitm: true
+    has_rules: true
+  - slug: amap-enhance
+    name: 高德地图去广告净化（zirawell）
+    repo: zirawell/R-Store
+    license: GPL-3.0
+    url: https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/Surge/Adblock/App/G/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE/amap.sgmodule
+    requires_mitm: true
+    has_rules: true

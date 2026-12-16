@@ -1096,12 +1096,47 @@
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="vendor-iringo-weatherkit-url-text">复制</button>
               </div>
-              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+              <div class="url-item">
                 <div class="url-item-meta">
                   <span class="url-label">精选镜像模块 · 国内 App HTTPDNS 拦截 (.sgmodule，防删库备份，建议仅 iPhone 试用，需 HTTPS 解密)</span>
                   <span class="url-value" id="vendor-httpdns-block-url-text"></span>
                 </div>
                 <button type="button" class="btn-quiet" data-copy-target="vendor-httpdns-block-url-text">复制</button>
+              </div>
+              <div class="url-item">
+                <div class="url-item-meta">
+                  <span class="url-label">精选镜像模块 · 红果短剧去广告 (.sgmodule，纯 [Rule] 免 HTTPS 解密，低开销防删库备份)</span>
+                  <span class="url-value" id="vendor-hongguo-adblock-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="vendor-hongguo-adblock-url-text">复制</button>
+              </div>
+              <div class="url-item">
+                <div class="url-item-meta">
+                  <span class="url-label">精选镜像模块 · BiliUniverse / Biliverse 哔哩哔哩增强 (.sgmodule，含脚本/面板自托管备份，需 HTTPS 解密)</span>
+                  <span class="url-value" id="vendor-biliverse-enhanced-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="vendor-biliverse-enhanced-url-text">复制</button>
+              </div>
+              <div class="url-item">
+                <div class="url-item-meta">
+                  <span class="url-label">精选镜像模块 · Biliverse 哔哩哔哩去广告 (.sgmodule，约 1.3 MB 脚本重型备份，与自研 B 站规则重叠，不建议 iPhone 常开)</span>
+                  <span class="url-value" id="vendor-biliverse-adblock-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="vendor-biliverse-adblock-url-text">复制</button>
+              </div>
+              <div class="url-item">
+                <div class="url-item-meta">
+                  <span class="url-label">精选镜像模块 · 小红书去广告与去水印 (.sgmodule，含脚本自托管备份，与自研小红书规则重叠，需 HTTPS 解密)</span>
+                  <span class="url-value" id="vendor-xiaohongshu-enhance-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="vendor-xiaohongshu-enhance-url-text">复制</button>
+              </div>
+              <div class="url-item" style="border-bottom:none;padding-bottom:4px;">
+                <div class="url-item-meta">
+                  <span class="url-label">精选镜像模块 · 高德地图去广告净化 (.sgmodule，含脚本自托管备份，与自研高德规则重叠，需 HTTPS 解密)</span>
+                  <span class="url-value" id="vendor-amap-enhance-url-text"></span>
+                </div>
+                <button type="button" class="btn-quiet" data-copy-target="vendor-amap-enhance-url-text">复制</button>
               </div>
             </div>
 
@@ -1239,6 +1274,11 @@
       var VENDOR_FRIES_WECHAT_FILE = 'dist/modules/vendor/fries-wechat.sgmodule';
       var VENDOR_IRINGO_WEATHERKIT_FILE = 'dist/modules/vendor/iringo-weatherkit.sgmodule';
       var VENDOR_HTTPDNS_BLOCK_FILE = 'dist/modules/vendor/httpdns-block.sgmodule';
+      var VENDOR_HONGGUO_ADBLOCK_FILE = 'dist/modules/vendor/hongguo-adblock.sgmodule';
+      var VENDOR_BILIVERSE_ENHANCED_FILE = 'dist/modules/vendor/biliverse-enhanced.sgmodule';
+      var VENDOR_BILIVERSE_ADBLOCK_FILE = 'dist/modules/vendor/biliverse-adblock.sgmodule';
+      var VENDOR_XIAOHONGSHU_ENHANCE_FILE = 'dist/modules/vendor/xiaohongshu-enhance.sgmodule';
+      var VENDOR_AMAP_ENHANCE_FILE = 'dist/modules/vendor/amap-enhance.sgmodule';
       var DYNAMIC_ICONS = {
         '优先自建': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/guard.svg',
         '家宽': 'https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/openwrt.svg',
@@ -1307,6 +1347,11 @@
         vendorFriesWechatUrlText: document.getElementById('vendor-fries-wechat-url-text'),
         vendorIringoWeatherkitUrlText: document.getElementById('vendor-iringo-weatherkit-url-text'),
         vendorHttpdnsBlockUrlText: document.getElementById('vendor-httpdns-block-url-text'),
+        vendorHongguoAdblockUrlText: document.getElementById('vendor-hongguo-adblock-url-text'),
+        vendorBiliverseEnhancedUrlText: document.getElementById('vendor-biliverse-enhanced-url-text'),
+        vendorBiliverseAdblockUrlText: document.getElementById('vendor-biliverse-adblock-url-text'),
+        vendorXiaohongshuEnhanceUrlText: document.getElementById('vendor-xiaohongshu-enhance-url-text'),
+        vendorAmapEnhanceUrlText: document.getElementById('vendor-amap-enhance-url-text'),
         clashDeeplink: document.getElementById('clash-deeplink'),
         hakoDeeplink: document.getElementById('hako-deeplink'),
         srDeeplink: document.getElementById('sr-deeplink'),
@@ -1432,6 +1477,11 @@
         var vendorFriesWechatUrl = base + '/' + VENDOR_FRIES_WECHAT_FILE;
         var vendorIringoWeatherkitUrl = base + '/' + VENDOR_IRINGO_WEATHERKIT_FILE;
         var vendorHttpdnsBlockUrl = base + '/' + VENDOR_HTTPDNS_BLOCK_FILE;
+        var vendorHongguoAdblockUrl = base + '/' + VENDOR_HONGGUO_ADBLOCK_FILE;
+        var vendorBiliverseEnhancedUrl = base + '/' + VENDOR_BILIVERSE_ENHANCED_FILE;
+        var vendorBiliverseAdblockUrl = base + '/' + VENDOR_BILIVERSE_ADBLOCK_FILE;
+        var vendorXiaohongshuEnhanceUrl = base + '/' + VENDOR_XIAOHONGSHU_ENHANCE_FILE;
+        var vendorAmapEnhanceUrl = base + '/' + VENDOR_AMAP_ENHANCE_FILE;
         var primaryUrl = getCurrentTargetUrl();
         var encodedRule = encodeURIComponent(ruleUrl);
         var srSchemeUrl = 'shadowrocket://config/add/' + srConfUrl;
@@ -1450,6 +1500,11 @@
         els.vendorFriesWechatUrlText.textContent = vendorFriesWechatUrl;
         els.vendorIringoWeatherkitUrlText.textContent = vendorIringoWeatherkitUrl;
         els.vendorHttpdnsBlockUrlText.textContent = vendorHttpdnsBlockUrl;
+        els.vendorHongguoAdblockUrlText.textContent = vendorHongguoAdblockUrl;
+        els.vendorBiliverseEnhancedUrlText.textContent = vendorBiliverseEnhancedUrl;
+        els.vendorBiliverseAdblockUrlText.textContent = vendorBiliverseAdblockUrl;
+        els.vendorXiaohongshuEnhanceUrlText.textContent = vendorXiaohongshuEnhanceUrl;
+        els.vendorAmapEnhanceUrlText.textContent = vendorAmapEnhanceUrl;
         els.clashDeeplink.href = 'clash://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';
         els.hakoDeeplink.href = 'hako://install-config?url=' + encodedRule + '&name=Clash-Academic-Rules';
         els.srDeeplink.href = srSchemeUrl;

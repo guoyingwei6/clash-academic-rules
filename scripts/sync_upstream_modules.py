@@ -26,7 +26,7 @@ SCRIPT_PATH_RE = re.compile(r"script-path\s*=\s*(https?://[^\s,]+)")
 MAP_LOCAL_DATA_RE = re.compile(r'data-type\s*=\s*file\b.*?data\s*=\s*"(https?://[^"]+)"')
 
 
-def fetch_text(url: str) -> str:
+def fetch_text(url: str, *, allow_html: bool = False) -> str:
     """Download UTF-8 text via curl without emitting dynamic timestamps or hashes."""
     proc = subprocess.run(
         ["curl", "-fsSL", "--max-time", "25", "--retry", "2", url],
@@ -39,7 +39,7 @@ def fetch_text(url: str) -> str:
     if not text.strip():
         raise RuntimeError(f"empty response from {url}")
     head = text.lstrip()[:200].lower()
-    if head.startswith("<html") or head.startswith("<!doctype"):
+    if not allow_html and (head.startswith("<html") or head.startswith("<!doctype")):
         raise RuntimeError(f"unexpected HTML response from {url}")
     return text
 
@@ -126,7 +126,7 @@ def sync_one(entry: dict) -> None:
     url_to_name = assign_filenames(asset_urls)
     assets: dict[str, str] = {}
     for asset_url, filename in url_to_name.items():
-        asset_text = fetch_text(asset_url)
+        asset_text = fetch_text(asset_url, allow_html=filename.lower().endswith((".html", ".htm")))
         if filename.lower().endswith(".json"):
             json.loads(asset_text)
         assets[filename] = asset_text

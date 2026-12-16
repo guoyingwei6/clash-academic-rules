@@ -1979,9 +1979,9 @@
         {
           cat: 'modules',
           title: '四端同源编译与 SGModule 分端安全边界',
-          metric: '4 端同源 + 8 模块分级',
+          metric: '4 端同源 + 13 模块分级',
           before: '跨客户端手动同步规则易出现策略漂移，而盲目在桌面或移动端全开 MITM 模块会带来稳定性与内存风险。',
-          after: 'custom/ 单一源码每日编译 4 套产物并镜像 5 个上游模块及内部脚本；显式区分 Mac 推荐免解密模块与 iPhone 1→8 安全顺序及冲突警示。'
+          after: 'custom/ 单一源码每日编译 4 套产物并镜像 10 个上游模块及内部脚本；显式区分 Mac 推荐免解密模块与 iPhone 1→13 安全顺序及重叠/内存警示。'
         }
       ];
 
@@ -1991,14 +1991,20 @@
           iosOrder: 2,
           risk: '低风险（免 HTTPS 解密）：含 58 条 REJECT-DROP 规则；若桌面端遇极少数国内工具分流异常，可优先临时关闭本模块排查。'
         },
+        'hongguo-adblock': {
+          scope: 'iPhone / Mac 可用',
+          iosOrder: 3,
+          desc: '红果短剧纯规则去广告（17 行 / 657 B，含 1 条放行与 7 条短剧/字节广告拦截规则）。',
+          risk: '极低开销（免 HTTPS 解密、零 JS）：已核对 Hako 支持 .module 与 DOMAIN-WILDCARD；含 [Rule] 走 rules-before。'
+        },
         'unlock-check': {
           scope: 'Mac + iPhone 通用',
-          iosOrder: 8,
+          iosOrder: 13,
           risk: '零风险（免 HTTPS 解密）：不改写路由规则，仅在手动点击面板刷新时按当前生效路由探测出口解锁状态。'
         },
         'ios-app-adblock': {
           scope: '仅限 iPhone',
-          iosOrder: 3,
+          iosOrder: 4,
           risk: '低内存纯声明式（零外部 JS）：MITM 仅限指定 21 个广告宿主，严格避开银行、Apple、Google 与 AI 域名；需在 iPhone 开启 HTTPS 解密并信任证书。'
         },
         'httpdns-block': {
@@ -2009,27 +2015,51 @@
         },
         'iringo-weatherkit': {
           scope: '仅按需在 iPhone 试用',
-          iosOrder: 4,
+          iosOrder: 5,
           desc: '通过本机脚本补充国行 Apple 天气（WeatherKit）受限数据与功能。',
           risk: 'iOS Jetsam 内存警示：含 IP-ASN 规则（触发 GeoLite2-ASN 加载）及较大脚本，开启后容易逼近 iOS PacketTunnelProvider 50 MiB 内存上限。'
         },
         'youtube-enhance': {
           scope: '仅按需在 iPhone 试用',
-          iosOrder: 5,
+          iosOrder: 6,
           desc: '为 iOS YouTube 客户端提供去广告、后台播放、画中画及字幕增强能力。',
           risk: 'iOS Jetsam 内存警示：MITM *.googlevideo.com 且改写响应体，高码率视频连播时易触发 iOS 50 MiB Jetsam 强杀 VPN 进程。'
         },
         'dualsubs-spotify': {
           scope: 'Mac / iPhone 按需',
-          iosOrder: 6,
+          iosOrder: 7,
           desc: '为 Spotify 歌词接口提供中英双语字幕合成与脚本配置支持。',
           risk: '中等开销：需开启 HTTPS 解密并信任证书；上游脚本已由 CI 每日自动同步自托管至 dist/modules/vendor/。'
         },
         'fries-wechat': {
           scope: 'iPhone 为主',
-          iosOrder: 7,
+          iosOrder: 8,
           desc: '在微信内打开第三方外部链接时自动跳过安全拦截提示页面直接跳转。',
           risk: '较低开销：仅对微信外链拦截中转页启用 HTTPS 解密，不改写常规网页或聊天接口。'
+        },
+        'biliverse-enhanced': {
+          scope: '仅按需在 iPhone 单开',
+          iosOrder: 9,
+          desc: '原 BiliUniverse 哔哩哔哩功能/底栏/设置面板增强（含自托管脚本与 home.html 面板映射）。',
+          risk: '中等内存开销：无 [Rule]；含 3 个 JS（约 365 KB）与 home.html 面板，需开启 HTTPS 解密，建议 iPhone 按需单开并避免与视频重型模块叠加。'
+        },
+        'biliverse-adblock': {
+          scope: '极不建议 iPhone 常开',
+          iosOrder: 10,
+          desc: 'Biliverse 独立 B 站去广告模块（Apache-2.0，涵盖开屏、Feed 与 Protobuf/gRPC 请求改写）。',
+          risk: '重型脚本与重叠警示：脚本约 1.30 MB 并解密 13 个宿主，极易触发 iOS 50 MiB Jetsam 断流；且与自研 ios-app-adblock 的 B 站规则重叠，二选一即可。'
+        },
+        'xiaohongshu-enhance': {
+          scope: '仅按需在 iPhone 试用',
+          iosOrder: 11,
+          desc: '小红书开屏/推荐流去广告及无水印图片保存（MIT，含 PROTOCOL,QUIC 与 xiaohongshu.js）。',
+          risk: '重叠警示：Hako 原生将 PROTOCOL,QUIC 映射为 UDP 443 阻断；需开 HTTPS 解密且与自研 ios-app-adblock 小红书规则重叠，请勿重复叠加。'
+        },
+        'amap-enhance': {
+          scope: '仅按需在 iPhone 试用',
+          iosOrder: 12,
+          desc: '高德地图首页/弹窗去广告净化（GPL-3.0，含 extended-matching/pre-matching 规则与 amap.js）。',
+          risk: '重叠警示：需开 HTTPS 解密且与自研 ios-app-adblock 高德规则重叠；App 改版后可能影响部分功能入口，仅建议与自研模块二选一试用。'
         }
       };
 

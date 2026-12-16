@@ -635,8 +635,8 @@ jobs:
           assert len(explorer_data["modules"]["self"]) == 3, (
               f"expected 3 self modules, got {len(explorer_data['modules']['self'])}"
           )
-          assert len(explorer_data["modules"]["mirrors"]) == 5, (
-              f"expected 5 mirror modules, got {len(explorer_data['modules']['mirrors'])}"
+          assert len(explorer_data["modules"]["mirrors"]) == 10, (
+              f"expected 10 mirror modules, got {len(explorer_data['modules']['mirrors'])}"
           )
 
           explorer_html_path = Path("explorer.html")

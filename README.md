@@ -73,7 +73,7 @@
 
 ### 上游精选模块每日自托管镜像（防删库备份）
 
-本仓库通过 `scripts/sync_upstream_modules.py` 每日 UTC+8 18:30 自动拉取以下 5 个上游模块及其引用的全部外部 `script-path` 脚本与 `[Map Local]` 资源（重写为本仓库 `guoyingwei6.github.io` 自托管链接）；若上游仓库删库或拉取失败，CI 自动保留上一份可用快照不覆盖。
+本仓库通过 `scripts/sync_upstream_modules.py` 每日 UTC+8 18:30 自动拉取以下 10 个上游模块及其引用的全部外部 `script-path` 脚本与 `[Map Local]` 资源（重写为本仓库 `guoyingwei6.github.io` 自托管链接）；若上游仓库删库或拉取失败，CI 自动保留上一份可用快照不覆盖。
 
 | 模块 | 自托管 Pages 链接（可直接导入） | 上游仓库 / 协议 | HTTPS 解密 | 建议启用端与说明 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -82,23 +82,33 @@
 | 微信外链安全拦截跳过 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/fries-wechat.sgmodule | [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) (GPL-3.0) | 需要 | iPhone 为主；打开第三方外链自动跳过微信拦截提示页 |
 | 国行 Apple 天气恢复 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/iringo-weatherkit.sgmodule | [NSRingo/WeatherKit](https://github.com/NSRingo/WeatherKit) (Apache-2.0) | 需要 | 建议 iPhone 为主（含 `[Rule]`）；主要改善打开天气 App/小组件的数据展示，不依赖且难稳定触发云端 APNs 后台推送；**注意：** 该模块含 `IP-ASN`（会加载 GeoLite2-ASN 数据库）及 ~466 KB JS Bundle（`webview` + `binary-body-mode=1`），会显著增加 iOS 50 MiB Jetsam 内存压力，仅建议按需启用 |
 | 拦截国内 App HTTPDNS | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/httpdns-block.sgmodule | [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) (GPL-3.0) | 需要 | 仅建议 iPhone 试用（含大量 `[Rule]`，Mac 若影响直连或开发工具请关闭）；**注意：** 其 `rules-before` 与 `[URL Rewrite]` 会拦截 `dns.weixin.qq.com` / `dns.weixin.qq.com.cn`，与主规则 `car-direct-core` 的微信 HTTPDNS 直连白名单直接冲突，可能导致微信消息或图片加载异常；若单开 `iOS App AdBlock Lite` 已干净建议保持关闭 |
+| 红果短剧去广告 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/hongguo-adblock.sgmodule | [LOWERTOP/Shadowrocket-First](https://github.com/LOWERTOP/Shadowrocket-First) (Unspecified) | 不需要 | 最推荐新增：全文 17 行（`657 B`）纯 `[Rule]` 规则（零 JS，含 `DOMAIN-WILDCARD` 与 `p3-ad-sign.byteimg.com,DIRECT`），**免 HTTPS 解密、内存开销接近 0**，Clash.app (Hako) 原生支持 `.module` |
+| BiliUniverse / Biliverse 哔哩哔哩增强 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/biliverse-enhanced.sgmodule | [Biliverse/Enhanced](https://github.com/Biliverse/Enhanced) (Apache-2.0) | 需要 | 原 `BiliUniverse` 更名仓；含 3 个 JS（约 `365 KB`）与 `home.html` 面板映射自托管备份，无 `[Rule]`；适合 iPhone 按需单开增强底栏/面板，避免与重型去广告 JS 叠开 |
+| Biliverse 哔哩哔哩去广告 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/biliverse-adblock.sgmodule | [Biliverse/ADBlock](https://github.com/Biliverse/ADBlock) (Apache-2.0) | 需要 | **重型警示（极不建议 iPhone 常开）**：含约 `1.30 MB` 脚本并解密 13 个宿主，极易触发 iOS 50 MiB Jetsam 断流；且与自研 `ios-app-adblock.sgmodule` B 站规则重叠，二选一试用即可 |
+| 小红书去广告与去水印 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/xiaohongshu-enhance.sgmodule | [Reukix/ukix](https://github.com/Reukix/ukix) (MIT) | 需要 | iPhone 按需试用；含 `PROTOCOL,QUIC`（Hako 自动映射为 UDP 443 阻断）、`http-response-jq` 与 `xiaohongshu.js`；与自研 `ios-app-adblock.sgmodule` 小红书去广告规则重叠，勿同时开启 |
+| 高德地图去广告净化 | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/amap-enhance.sgmodule | [zirawell/R-Store](https://github.com/zirawell/R-Store) (GPL-3.0) | 需要 | iPhone 按需试用；含 `extended-matching` / `pre-matching` `[Rule]`（Hako 原生支持）与 `amap.js`；与自研 `ios-app-adblock.sgmodule` 高德规则重叠，且 App 升级易误伤入口，勿与自研同时叠加 |
 
-> 注意：上述 5 个镜像模块均会改写对应站点的 HTTPS 请求并依赖客户端开启 HTTPS 解密与信任根证书。
+> 注意：除「红果短剧去广告」为纯 `[Rule]` 免解密外，其余 9 个镜像模块均会改写对应站点的 HTTPS 请求并依赖客户端开启 HTTPS 解密与信任根证书。
 >
-> 其余未入库镜像但常用的第三方候选项（红果短剧、`Biliverse`、小红书/高德净化及 Clash 不兼容边界标注）见独立清单：[扩展模块备选清单 (`docs/module-watchlist.md`)](docs/module-watchlist.md)。
+> **排除项与客户端兼容性边界**（如 `彩云天气 SVIP` 破解脚本不收录理由、以及 `Tailscale（小火箭内置模块）` 不支持 Clash 的替代配置）及全部模块的详细原理对比，见独立说明：[扩展模块备选清单与兼容性说明 (`docs/module-watchlist.md`)](docs/module-watchlist.md)。
 
 ### 分端启用与模块排序建议（iPhone / Mac）
 
-- **Mac 推荐方案**：保持关闭 **HTTPS 解密**、无需安装证书，仅开启 2 个免解密模块即可（1. `Anti-PCDN & Telemetry`、2. `AI & Media Unlock Check`）；其余需 HTTPS 解密的模块留给 iPhone 使用。
-- **iPhone 推荐排序**：3 个自研模块之间无 `[Rule]` 或 `[MITM]` 冲突；但镜像模块 `httpdns-block` 会拦截 `dns.weixin.qq.com`（与主规则微信直连白名单冲突），且 `youtube-enhance` / `iringo-weatherkit` 会显著抬升 iOS 50 MiB Jetsam 内存占用，请按需精简开启。按「底层规则拦截 → 通用去广告 → 系统增强 → 单 App 脚本增强 → 手动面板」分层排序方便排查：
+- **Mac 推荐方案**：保持关闭 **HTTPS 解密**、无需安装证书，默认开启 2 个免解密自研模块即可（1. `Anti-PCDN & Telemetry`、2. `AI & Media Unlock Check`；如在 Mac 端刷红果短剧，也可叠加免解密的 `红果短剧去广告`）；其余需 HTTPS 解密的模块留给 iPhone 按需使用。
+- **iPhone 推荐排序**：3 个自研模块之间无 `[Rule]` 或 `[MITM]` 冲突；但镜像模块 `httpdns-block` 会拦截 `dns.weixin.qq.com`（与主规则微信直连白名单冲突），`biliverse-adblock` / `xiaohongshu-enhance` / `amap-enhance` 与自研 `ios-app-adblock` 存在同 App 规则重叠（二选一试用），且 `youtube-enhance` / `iringo-weatherkit` / `biliverse-adblock` 会显著抬升 iOS 50 MiB Jetsam 内存占用，请按需精简开启。按「底层规则拦截 → 通用去广告 → 系统增强 → 单 App 脚本增强 → 手动面板」分层排序方便排查：
   1. `🍟 Fries: 🚫 Block HTTPDNS`（按需选用）
   2. `Anti-PCDN & Telemetry`
-  3. `iOS App AdBlock Lite`
-  4. ` iRingo: 🌤 WeatherKit`
-  5. `Youtube (Music) Enhance`
-  6. `🍿️ DualSubs: 🎵 Spotify`（按需选用）
-  7. `🍟 Fries: 💬 WeChat`
-  8. `AI & Media Unlock Check`
+  3. `红果短剧去广告`（免解密按需开启）
+  4. `iOS App AdBlock Lite`（主力 App 去广告，与下方 B 站/小红书/高德镜像勿叠开）
+  5. ` iRingo: 🌤 WeatherKit`
+  6. `Youtube (Music) Enhance`
+  7. `🍿️ DualSubs: 🎵 Spotify`（按需选用）
+  8. `🍟 Fries: 💬 WeChat`
+  9. `Biliverse: Enhanced`（按需单开）
+  10. `Biliverse: ADBlock`（重型脚本，仅测试试用勿常开）
+  11. `小红书去广告与去水印`（按需与自研二选一）
+  12. `高德地图去广告净化`（按需与自研二选一）
+  13. `AI & Media Unlock Check`
 
 ### 自动更新周期
 
@@ -231,3 +241,7 @@ python3 scripts/check_config.py <你的合并配置文件.yaml>
 - [DualSubs](https://github.com/DualSubs) — Spotify 双语歌词模块上游（Apache-2.0）
 - [VirgilClyne / GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) — 微信外链跳转与 HTTPDNS 拦截模块上游（GPL-3.0）
 - [NSRingo / WeatherKit](https://github.com/NSRingo/WeatherKit) — Apple 天气功能增强模块上游（Apache-2.0）
+- [LOWERTOP / Shadowrocket-First](https://github.com/LOWERTOP/Shadowrocket-First) — 红果短剧纯规则去广告模块上游
+- [Biliverse / Enhanced](https://github.com/Biliverse/Enhanced) 与 [Biliverse / ADBlock](https://github.com/Biliverse/ADBlock) — 原 BiliUniverse 哔哩哔哩增强与去广告模块上游（Apache-2.0）
+- [Reukix / ukix](https://github.com/Reukix/ukix) — 小红书去广告与去水印模块上游（MIT）
+- [zirawell / R-Store](https://github.com/zirawell/R-Store) — 高德地图去广告净化模块上游（GPL-3.0）

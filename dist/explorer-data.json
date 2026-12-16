@@ -9,9 +9,9 @@
     "visibleGroups": 17,
     "hiddenGroups": 6,
     "fakeIpFilters": 67,
-    "modules": 8,
+    "modules": 13,
     "selfModules": 3,
-    "mirrorModules": 5
+    "mirrorModules": 10
   },
   "general": {
     "mode": "rule",
@@ -1531,6 +1531,51 @@
         "requires_mitm": true,
         "has_rules": true,
         "file": "dist/modules/vendor/httpdns-block.sgmodule"
+      },
+      {
+        "slug": "hongguo-adblock",
+        "name": "红果短剧去广告（纯规则免解密）",
+        "repo": "LOWERTOP/Shadowrocket-First",
+        "license": "Unspecified",
+        "requires_mitm": false,
+        "has_rules": true,
+        "file": "dist/modules/vendor/hongguo-adblock.sgmodule"
+      },
+      {
+        "slug": "biliverse-enhanced",
+        "name": "BiliUniverse / Biliverse 哔哩哔哩增强",
+        "repo": "Biliverse/Enhanced",
+        "license": "Apache-2.0",
+        "requires_mitm": true,
+        "has_rules": false,
+        "file": "dist/modules/vendor/biliverse-enhanced.sgmodule"
+      },
+      {
+        "slug": "biliverse-adblock",
+        "name": "Biliverse 哔哩哔哩去广告（重型脚本）",
+        "repo": "Biliverse/ADBlock",
+        "license": "Apache-2.0",
+        "requires_mitm": true,
+        "has_rules": false,
+        "file": "dist/modules/vendor/biliverse-adblock.sgmodule"
+      },
+      {
+        "slug": "xiaohongshu-enhance",
+        "name": "小红书去广告与去水印（Reukix）",
+        "repo": "Reukix/ukix",
+        "license": "MIT",
+        "requires_mitm": true,
+        "has_rules": true,
+        "file": "dist/modules/vendor/xiaohongshu-enhance.sgmodule"
+      },
+      {
+        "slug": "amap-enhance",
+        "name": "高德地图去广告净化（zirawell）",
+        "repo": "zirawell/R-Store",
+        "license": "GPL-3.0",
+        "requires_mitm": true,
+        "has_rules": true,
+        "file": "dist/modules/vendor/amap-enhance.sgmodule"
       }
     ]
   }

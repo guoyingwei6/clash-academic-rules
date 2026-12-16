@@ -1,6 +1,6 @@
-# 第三方扩展模块备选清单（按需自选）
+# 第三方扩展模块清单与 Clash 兼容性说明
 
-本清单用于集中存放常见待选第三方模块的上游链接、开源协议、依赖体积与 **Clash.app (Hako) / Mihomo** 兼容性标注。为保证本仓库干净且符合开源协议与体积约束，未把大体积第三方 JS bundle、无开源 License 的单仓文件或付费功能绕过脚本直接镜像进 `dist/`；需要哪个按需复制对应链接导入即可。
+本清单汇总用户常用的 7 项扩展功能模块，其中 **5 项可稳定/合规的 `.sgmodule`/`.module` 模块已纳入本仓库每日 UTC+8 18:30 自动同步镜像**（连同配套 JS / JSON / HTML 资源自托管于 `dist/modules/vendor/`，防上游删库失效）；其余 **2 项（彩云天气 SVIP 破解脚本、Tailscale 小火箭内置引擎）因商业会员破解限制或非模块文件架构，不纳入镜像**，下文明确标注原因与替代方案。
 
 > **客户端支持前置说明**
 > - **支持模块导入**：仅 **Clash.app (Hako · iOS / macOS)** 与 **Shadowrocket（小火箭）** 支持直接导入 `.sgmodule` / `.module` / `.srmodule` 模块链接。
@@ -11,15 +11,15 @@
 
 ## 总览对照表
 
-| 模块 | Clash.app (Hako) 支持 | HTTPS 解密 | 开源协议 | 规则/脚本特征 | 本仓库兼容建议 |
+| 模块 | Clash.app (Hako) 支持 | HTTPS 解密 | 每日自托管镜像 | 规则/脚本特征 | 本仓库兼容建议 |
 |---|---|---|---|---|---|
-| **红果短剧去广告**（LOWERTOP `HongGuo.module`） | **✅ 原生支持** | 不需要 | 无（仅列外链） | 17 行 / 657 B 纯 `[Rule]`，零 JS | 最安全轻量；含 `[Rule]` 走 `rules-before` |
-| **BiliUniverse / Biliverse 增强**（`Biliverse.Enhanced.sgmodule`） | **✅ 支持** | 需要 | Apache-2.0 | `v0.6.4`，无 `[Rule]`；3 个 JS 共约 `365 KB` | 功能增强时单开，注意观察 iPhone 内存 |
-| **B 站去广告**（`Biliverse/ADBlock` `BiliBili.ADBlock.sgmodule`） | **⚠️ 语法支持但过重** | 需要 | Apache-2.0 | `v0.7.5`，无 `[Rule]`；2 个 JS 共约 **`1.30 MB`** | **极不建议 iPhone 常开**；且与 [`ios-app-adblock.sgmodule`](../dist/modules/ios-app-adblock.sgmodule) B 站规则重叠 |
-| **小红书去广告 / 去水印**（Reukix `Xiaohongshu.sgmodule`） | **⚠️ 语法支持但需谨慎** | 需要 | MIT | 53 行，含 `[Rule]` + `jq` + 外部 JS | 会转发 `QUIC` 为 `UDP 443` 阻断；与 `ios-app-adblock.sgmodule` 小红书规则重叠 |
-| **高德地图净化**（zirawell `amap.sgmodule`） | **⚠️ 语法支持但有重叠** | 需要 | GPL-3.0 | 62 行，含 `[Rule]` + 外部 `amap.js` | 与 `ios-app-adblock.sgmodule` 高德规则重叠；App 更新易失效 |
-| **彩云天气 SVIP 模块** | **❌ 不收录 / 不建议** | 需要 | — | 商业软件会员校验脚本 | 不收录外部破解脚本；改用仓库现有 [`iringo-weatherkit.sgmodule`](../dist/modules/vendor/iringo-weatherkit.sgmodule) |
-| **Tailscale（小火箭内置模块）** | **❌ 不支持 Clash** | — | 闭源内置 | 非 `.sgmodule` 文件 | Shadowrocket 原生内置引擎，Clash 无法导入；macOS 与 iOS 有各自替代写法 |
+| **红果短剧去广告**（LOWERTOP `HongGuo.module`） | **✅ 原生支持** | 不需要 | **已镜像** | 17 行 / 657 B 纯 `[Rule]`，零 JS | 最安全轻量；含 `[Rule]` 走 `rules-before` |
+| **BiliUniverse / Biliverse 增强**（`Biliverse.Enhanced.sgmodule`） | **✅ 支持** | 需要 | **已镜像** | `v0.6.4`，无 `[Rule]`；3 个 JS 共约 `365 KB` + `home.html` | 功能增强时单开，注意观察 iPhone 内存 |
+| **B 站去广告**（`Biliverse/ADBlock` `BiliBili.ADBlock.sgmodule`） | **⚠️ 语法支持但过重** | 需要 | **已镜像** | `v0.7.5`，无 `[Rule]`；2 个 JS 共约 **`1.30 MB`** | **极不建议 iPhone 常开**；且与 [`ios-app-adblock.sgmodule`](../dist/modules/ios-app-adblock.sgmodule) B 站规则重叠 |
+| **小红书去广告 / 去水印**（Reukix `Xiaohongshu.sgmodule`） | **⚠️ 语法支持但需谨慎** | 需要 | **已镜像** | 53 行，含 `[Rule]` + `jq` + 外部 JS | 会转发 `QUIC` 为 `UDP 443` 阻断；与 `ios-app-adblock.sgmodule` 小红书规则重叠 |
+| **高德地图净化**（zirawell `amap.sgmodule`） | **⚠️ 语法支持但有重叠** | 需要 | **已镜像** | 62 行，含 `[Rule]` + 外部 `amap.js` | 与 `ios-app-adblock.sgmodule` 高德规则重叠；App 更新易失效 |
+| **彩云天气 SVIP 模块** | **❌ 不收录 / 不建议** | 需要 | **未镜像** | 商业软件会员校验脚本 | 不收录外部破解脚本；改用仓库现有 [`iringo-weatherkit.sgmodule`](../dist/modules/vendor/iringo-weatherkit.sgmodule) |
+| **Tailscale（小火箭内置模块）** | **❌ 不支持 Clash** | — | **不适用** | 非 `.sgmodule` 文件 | Shadowrocket 原生内置引擎，Clash 无法导入；macOS 与 iOS 有各自替代写法 |
 
 ---
 
@@ -27,25 +27,29 @@
 
 ### 1. 红果短剧去广告（`HongGuo.module`，LOWERTOP）
 
-- **上游链接（可直接导入 Hako / 小火箭）**：  
+- **自托管 GitHub Pages 链接（每日同步，推荐直接导入 Hako / 小火箭）**：  
+  https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/hongguo-adblock.sgmodule
+- **上游原始链接**：  
   https://raw.githubusercontent.com/LOWERTOP/Shadowrocket-First/main/HongGuo.module
 - **兼容与机制（✅ 推荐级：高）**：
   - 经核对 `ProjectClash/Clash-Client` `ModuleParser.swift`（识别 `.sgmodule` / `.module` 后缀）与 `ModuleRuleMapping.swift`（原生支持 `DOMAIN`、`DOMAIN-WILDCARD`、`DOMAIN-SUFFIX`），**Clash.app (Hako) 可直接导入生效**。
   - 全文仅 17 行 / `657 B`，只包含 `[Rule]`（1 条放行 `p3-ad-sign.byteimg.com,DIRECT` + 7 条短剧/字节广告域名 `REJECT`），**无需开启 HTTPS 解密、不加载任何 JS、内存开销接近 0**。
   - 若需要自己调放行/拦截条目，也可以不导入模块，直接把这几条加到 Clash.app 本地的「配置管理 → 自定义规则」。
 - **注意事项**：
-  - 源仓库未声明开源 License，因此本清单仅保留上游原始链接，不直接复制进仓库镜像；
+  - 源仓库未声明开源 License（仅纯规则清单），镜像副本连同原始声明每日自动备份，如未来出现上游版权要求可随时下线；
   - 因模块含 `[Rule]`，在 Clash.app 中同样经过 `rules-before` 前置注入（通常正常，若桌面端极少数情境下受模块规则排序影响可随时关停）。
 
 ---
 
 ### 2. BiliUniverse（现已更名为 Biliverse）B 站增强（`Biliverse.Enhanced.sgmodule`）
 
-- **上游链接（Apache-2.0，可直接导入 Hako / 小火箭）**：  
+- **自托管 GitHub Pages 链接（每日同步，含 `home.html` 与脚本备份，可直接导入）**：  
+  https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/biliverse-enhanced.sgmodule
+- **上游原始链接（Apache-2.0）**：  
   https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.sgmodule
 - **兼容与机制（✅ 支持，按需单开）**：
   - 原 `BiliUniverse` 组织已在 GitHub 更名统一为 **Biliverse**（`Biliverse/Enhanced`，当前核对版本 `v0.6.4`）。
-  - 模块只含 `[Map Local]`、`[Script]`、`[MITM]`，**不含 `[Rule]`**，不会引发 `rules-before` 规则重排。
+  - 模块只含 `[Map Local]`、`[Script]`、`[MITM]`，**不含 `[Rule]`**，不会引发 `rules-before` 规则重排；配套 JS 与面板 `home.html` 均已重写并自托管至 [`dist/modules/vendor/biliverse-enhanced/`](../dist/modules/vendor/biliverse-enhanced/)。
   - 需开启 **HTTPS 解密并信任根证书**，解密 `biliverse.github.io`、`app.bilibili.com`、`app.biliapi.net`、`grpc.biliapi.net` 4 个宿主，依赖 3 个脚本（`response.bundle.js` 约 `163 KB`、`request.bundle.js` 约 `148 KB`、`PreferencePanes/api.js` 约 `54 KB`，合计约 `365 KB`）。
 - **注意事项**：
   - 偏界面/底栏/设置面板增强，不取代去广告功能；
@@ -55,7 +59,9 @@
 
 ### 3. B 站去广告（`Biliverse/ADBlock` `BiliBili.ADBlock.sgmodule`）
 
-- **上游链接（Apache-2.0）**：  
+- **自托管 GitHub Pages 链接（每日同步备份，按需试用勿常开）**：  
+  https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/biliverse-adblock.sgmodule
+- **上游原始链接（Apache-2.0）**：  
   https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.sgmodule
 - **兼容与风险提示（⚠️ 语法支持，但极不适合 iPhone 常开）**：
   - 虽同为 Apache-2.0 开源模块（当前核对版本 `v0.7.5`，不含 `[Rule]`，含 `[Map Local]`、`[Body Rewrite]`、`[Script]`、`[MITM]`），但仅脚本依赖就有 **约 `1.30 MB`**（`response.bundle.js` 约 `1.09 MB` + `request.bundle.js` 约 `215 KB`），且需要对 13 个 B 站相关域名（含 `grpc.biliapi.net`）做 HTTPS 解密。
@@ -66,7 +72,9 @@
 
 ### 4. 小红书去广告 / 去水印
 
-- **开源 `.sgmodule` 链接（MIT · Reukix `Xiaohongshu.sgmodule`）**：  
+- **自托管 GitHub Pages 链接（每日同步，已集成 Reukix `Xiaohongshu.sgmodule` 与 `xiaohongshu.js`）**：  
+  https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/xiaohongshu-enhance.sgmodule
+- **上游开源 `.sgmodule` 链接（MIT · Reukix `Xiaohongshu.sgmodule`）**：  
   https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/Script/Xiaohongshu.sgmodule
 - **兼容与风险提示（⚠️ Clash.app 语法支持，但与现有模块重叠）**：
   - **语法核实**：该模块 53 行，含 `[Rule]`、`[Body Rewrite]`、`[Map Local]`、`[Script]`、`[MITM]`；`ModuleRuleMapping.swift` 会把其中的 `PROTOCOL,QUIC` 转译为 `AND,((NETWORK,UDP),(DST-PORT,443))`，且 Clash.app 原生支持 `http-response-jq` 与外部脚本。
@@ -77,7 +85,9 @@
 
 ### 5. 高德地图净化
 
-- **开源 `.sgmodule` 链接（GPL-3.0 · zirawell `amap.sgmodule`）**：  
+- **自托管 GitHub Pages 链接（每日同步，已集成 zirawell `amap.sgmodule` 与 `amap.js`）**：  
+  https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/amap-enhance.sgmodule
+- **上游开源 `.sgmodule` 链接（GPL-3.0 · zirawell `amap.sgmodule`）**：  
   https://raw.githubusercontent.com/zirawell/R-Store/main/Rule/Surge/Adblock/App/G/%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE/amap.sgmodule
 - **墨鱼原版 QX 参考链接（无开源 License，`AmapAds.conf`）**：  
   https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/AmapAds.conf
