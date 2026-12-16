@@ -84,6 +84,8 @@
 | 拦截国内 App HTTPDNS | https://guoyingwei6.github.io/clash-academic-rules/dist/modules/vendor/httpdns-block.sgmodule | [VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries) (GPL-3.0) | 需要 | 仅建议 iPhone 试用（含大量 `[Rule]`，Mac 若影响直连或开发工具请关闭）；**注意：** 其 `rules-before` 与 `[URL Rewrite]` 会拦截 `dns.weixin.qq.com` / `dns.weixin.qq.com.cn`，与主规则 `car-direct-core` 的微信 HTTPDNS 直连白名单直接冲突，可能导致微信消息或图片加载异常；若单开 `iOS App AdBlock Lite` 已干净建议保持关闭 |
 
 > 注意：上述 5 个镜像模块均会改写对应站点的 HTTPS 请求并依赖客户端开启 HTTPS 解密与信任根证书。
+>
+> 其余未入库镜像但常用的第三方候选项（红果短剧、`Biliverse`、小红书/高德净化及 Clash 不兼容边界标注）见独立清单：[扩展模块备选清单 (`docs/module-watchlist.md`)](docs/module-watchlist.md)。
 
 ### 分端启用与模块排序建议（iPhone / Mac）
 
