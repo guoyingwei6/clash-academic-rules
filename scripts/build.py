@@ -1492,7 +1492,7 @@ def render_shadowrocket_conf(
         "DOMAIN,msmp.abchina.com.cn,REJECT",
         sr_ruleset("car-direct-core", "DIRECT"),
         "# 2. 学术三层分流（受限检索代理 -> 学术直连）",
-        "DOMAIN-KEYWORD,scholar.google,机场家宽",
+        "DOMAIN-KEYWORD,scholar.google,谷歌服务",
         sr_ruleset("car-academic-proxy", "节点选择"),
         sr_ruleset("car-academic-extra", "学术直连"),
         f"RULE-SET,{jsd}/blackmatrix7/ios_rule_script@master/rule/Shadowrocket/Scholar/Scholar.list,学术直连",

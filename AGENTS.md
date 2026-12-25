@@ -33,7 +33,7 @@
 | `general.yaml` | 通用内核参数、`keep-alive`、`store-fake-ip`、`sniffer`（HTTP/TLS/QUIC）嗅探与 `tun` 预设（默认关闭 `tun.enable: false`，预设 RFC1918 与 Tailscale 旁路） |
 | `dns.yaml` | `fake-ip`（67 条去重白名单、零 `geosite:` 依赖）、`direct-nameserver-follow-policy`、`rule-set:private-domain`/`ts.net` 走 `system`、`edu.cn` 回退国内 DoH 与国内外 DoH 隔离分流（`1.1.1.1`/`8.8.8.8#节点选择`） |
 | `rule-providers.yaml` | MetaCubeX（`.mrs`）、Cats-Team AdRules（`.mrs`）与 Loyalsoldier 共 25 个每日更新规则集合声明 |
-| `groups.yaml` | 23 个纯文字通用策略组定义（17 个可见组含「学术直连」「地区选择」「机场家宽」+ 6 个 `hidden: true` 地区 `url-test` 池；统一采用 `clash-verge-rev` SVG 图标）；仅 8 个底层池（7 个常规测速/地区池 + 1 个 `机场家宽` `fallback` 故障转移池）开启 `include-all` + `exclude-type: Direct`（韩国节点并入 `其他地区`，常规池保留 `免费` 并跳过 `家宽/住宅/落地/residential`；`机场家宽` 专门收录机场家宽节点并默认承接 `scholar.google`） |
+| `groups.yaml` | 23 个纯文字通用策略组定义（17 个可见组含「学术直连」「地区选择」「机场家宽」+ 6 个 `hidden: true` 地区 `url-test` 池；统一采用 `clash-verge-rev` SVG 图标）；仅 8 个底层池（7 个常规测速/地区池 + 1 个 `机场家宽` `fallback` 故障转移池）开启 `include-all` + `exclude-type: Direct`（韩国节点并入 `其他地区`，常规池保留 `免费` 并跳过 `家宽/住宅/落地/residential`；`机场家宽` 专门收录机场家宽节点） |
 | `remove_groups.conf` | 需要从输出配置中移除的低频策略组清单（一行一个） |
 | `rules/direct-core.txt` | 17 条前置核心直连规则（极光推送、内网/CGNAT CIDR、五大银行、iCost、微信公众号流量主/广告后台及微信内置 HTTPDNS 白名单；已剔除被 `tencent`/`private-domain` 覆盖项） |
 | `rules/academic-proxy.txt` | 21 条受限文献检索与学术镜像域名（`Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib`，走 `节点选择`） |

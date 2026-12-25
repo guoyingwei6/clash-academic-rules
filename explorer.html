@@ -1544,10 +1544,10 @@
           title: '前置核心白名单直连',
           why: '排在 AdRules 与 private-domain 之前：放行 RFC1918 + Tailscale CGNAT (100.64.0.0/10)、五大行、极光推送、记账应用、公众号广告后台 (daihuo/e.qq.com/wxs.qq.com) 及微信内置 HTTPDNS (dns.weixin.qq.com)，避免误杀与转圈。'
         },
-        'DOMAIN-KEYWORD,scholar.google,机场家宽': {
+        'DOMAIN-KEYWORD,scholar.google,谷歌服务': {
           tier: 'P2',
           title: 'Google Scholar 前置剥离',
-          why: '上游 scholar-!cn 默认包含 Google Scholar；独立置前指向「机场家宽」（fallback 自动故障转移），既防止「学术直连」设为 DIRECT 时校园网无法打开 Google Scholar，又避免普通机房自建 IP 触发 Scholar 403 封禁。'
+          why: '上游 scholar-!cn 默认包含 Google Scholar；独立置前指向「谷歌服务」，防止「学术直连」设为 DIRECT 时校园网无法打开 Google Scholar。'
         },
         'RULE-SET,car-academic-proxy,节点选择': {
           tier: 'P2',
@@ -1884,7 +1884,7 @@
         '自动选择': { tier: 1, note: '按 300s 周期测速自动择优，「免费」节点正常参与测速，排除官网/流量提示与家宽关键词；混合模式下切为 include-all-providers 防回环。' },
         '学术直连': { tier: 1, note: '默认 DIRECT 保校园网机构全文订阅权限；校外访问受限期刊时一键切换代理，无需改动任何规则。' },
         'AI': { tier: 2, note: '承接 car-ai-domains、ai (.mrs) 与 car-ai-process；启用动态家宽时自动将「家宽」置首位降低风控概率。' },
-        '谷歌服务': { tier: 2, note: '包含 google (.mrs)；支持按需单独切换地区池或示例链式家宽。' },
+        '谷歌服务': { tier: 2, note: '包含前置剥离的 scholar.google 与 google (.mrs)；支持按需单独切换地区池或示例链式家宽。' },
         'YouTube': { tier: 2, note: '视频流量专项组，可单独绑定低延迟机场地区池或走主线「节点选择」。' },
         '电报消息': { tier: 2, note: '同时承接 telegram-domain 与 telegram-ip (no-resolve) 流量。' },
         'TikTok': { tier: 2, note: '短视频专项组，便于单独切换解锁地区或「机场家宽」。' },
@@ -1893,7 +1893,7 @@
         '苹果服务': { tier: 2, note: 'apple-cn 与国内 App Store 下载域已前置直连，本组仅接管 TestFlight 与海外 Apple 服务。' },
         '邮件': { tier: 2, note: '独立承接 gmail.com 与 googlemail.com。' },
         '地区选择': { tier: 3, note: '将 6 个隐藏地区测速池收口为 1 项，避免主面板列表被大量地区条目刷屏。' },
-        '机场家宽': { tier: 3, note: 'fallback 故障转移组，按家宽/住宅/落地/residential 过滤订阅内家宽节点（按列表顺序自动故障转移，不抢高倍率低延迟），默认承载 scholar.google 防机房 IP 403，且与静态家宽隔离。' },
+        '机场家宽': { tier: 3, note: 'fallback 故障转移组，按家宽/住宅/落地/residential 过滤订阅内家宽节点（按列表顺序自动故障转移，不抢高倍率低延迟），不参与常规自动测速池且与静态家宽隔离。' },
         '广告过滤': { tier: 3, note: '默认 REJECT；遇到个别站点误杀可临时一键切 DIRECT 放行。' },
         '全局直连': { tier: 3, note: '国内常规流量总口，默认 DIRECT。' },
         '漏网之鱼': { tier: 3, note: 'MATCH 最终兜底，默认跟随「节点选择」总控（纯机场下仍落回「自动选择」，有自建时统一走「优先自建」）。' },
@@ -2643,7 +2643,7 @@
             badge: '家宽代理',
             tone: 'info',
             attr: '示例多机场订阅家宽节点',
-            note: '按订阅家宽列表顺序自动故障转移（不抢高倍率低延迟），用于承载 scholar.google 等防机房 IP 403 的请求。'
+            note: '按订阅家宽列表顺序自动故障转移（不抢高倍率低延迟），可在业务组或本地自定义规则中按需选用。'
           };
         } else if (stage3.target === '全局直连') {
           chain = ['全局直连', 'DIRECT'];

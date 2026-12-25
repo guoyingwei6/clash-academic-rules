@@ -574,10 +574,10 @@
     },
     {
       "idx": 3,
-      "raw": "DOMAIN-KEYWORD,scholar.google,机场家宽",
+      "raw": "DOMAIN-KEYWORD,scholar.google,谷歌服务",
       "type": "DOMAIN-KEYWORD",
       "value": "scholar.google",
-      "target": "机场家宽",
+      "target": "谷歌服务",
       "noResolve": false,
       "provider": null,
       "kind": "inline"

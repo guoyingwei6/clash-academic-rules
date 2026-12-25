@@ -832,7 +832,7 @@ var BASE_RULE_PROVIDERS = {
 var BASE_RULES = [
   "DOMAIN,msmp.abchina.com.cn,REJECT",
   "RULE-SET,car-direct-core,DIRECT",
-  "DOMAIN-KEYWORD,scholar.google,机场家宽",
+  "DOMAIN-KEYWORD,scholar.google,谷歌服务",
   "RULE-SET,car-academic-proxy,节点选择",
   "RULE-SET,car-academic-extra,学术直连",
   "RULE-SET,scholar-cn,学术直连",

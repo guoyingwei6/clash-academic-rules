@@ -108,7 +108,7 @@ jobs:
           assert "RULE-SET,reject,广告过滤" not in base_cfg["rules"]
           assert not any("RULE-SET,gfw" in r for r in base_cfg["rules"]), "gfw rule references must be removed"
           assert "GEOIP,CN,全局直连,no-resolve" not in base_cfg["rules"], "GEOIP,CN must be removed"
-          assert "DOMAIN-KEYWORD,scholar.google,机场家宽" in base_cfg["rules"], "scholar.google must route to 机场家宽"
+          assert "DOMAIN-KEYWORD,scholar.google,谷歌服务" in base_cfg["rules"], "scholar.google must route to 谷歌服务"
           _ap_grp = next(g for g in base_cfg["proxy-groups"] if g["name"] == "机场家宽")
           assert _ap_grp["type"] == "fallback" and _ap_grp.get("empty-fallback") == "REJECT", "机场家宽 must be fallback with empty-fallback: REJECT"
           assert "cache-algorithm" not in base_cfg["dns"], "cache-algorithm must be removed to retain default lru serve-stale"
@@ -453,7 +453,7 @@ jobs:
           sr_conf = Path("dist/shadowrocket-academic.conf").read_text(encoding="utf-8")
           assert "Loyalsoldier/surge-rules@release/ruleset/reject.txt" not in sr_conf, "duplicate Shadowrocket reject.txt must be removed"
           assert "Cats-Team/AdRules@main/adrules.list" in sr_conf, "Shadowrocket must keep AdRules"
-          assert "DOMAIN-KEYWORD,scholar.google,机场家宽" in sr_conf, "Shadowrocket scholar.google must route to 机场家宽"
+          assert "DOMAIN-KEYWORD,scholar.google,谷歌服务" in sr_conf, "Shadowrocket scholar.google must route to 谷歌服务"
           assert "机场家宽 = fallback," in sr_conf, "Shadowrocket 机场家宽 must be fallback"
           import re as _re
           sr_filters = {}

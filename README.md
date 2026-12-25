@@ -22,7 +22,7 @@
 | 优先级与类别 | 核心覆盖范围 | 命中策略组 | 默认出口（以及按需动态扩展） |
 |---|---|---|---|
 | **P1 防误杀与精准去广告** | 农行 `msmp` 置顶防检测；`AdRules (.mrs)` 去广告、精准拦截海外代理侧 `QUIC (UDP 443)` 置后于核心直连与学术域 | `REJECT` / `广告过滤` | `REJECT`（置于金融、核心直连与学术域之后，不误伤国内应用） |
-| **P2 学术三层分流** | `Google Scholar` + 21 条 `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 代理；22 条生信与开放科研增量域、`scholar-cn`/`scholar-!cn (.mrs)`、4 条 `Zotero`/`EndNote` 进程 | `机场家宽` / `节点选择`<br>`学术直连` | `Google Scholar` 默认走 `机场家宽`（`fallback` 故障转移，防机房 IP 403），受限检索镜像走代理；出版商与文献库进 `学术直连`（默认 `DIRECT`，支持一键切代理或切 `优先自建`） |
+| **P2 学术三层分流** | `Google Scholar` + 21 条 `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 代理；22 条生信与开放科研增量域、`scholar-cn`/`scholar-!cn (.mrs)`、4 条 `Zotero`/`EndNote` 进程 | `谷歌服务` / `节点选择`<br>`学术直连` | 受限检索固定走代理；出版商与文献库进 `学术直连`（默认 `DIRECT`，支持一键切代理或切 `优先自建`） |
 | **P3 AI 全域路由** | 30 条零重叠 AI 增量域（Apple AI / Claude MCP / Antigravity / NotebookLM / Hailuo）、`category-ai-!cn (.mrs)`、`car-ai-process` 14 条桌面 AI 进程（域名与进程拆分托管） | `AI` | 纯机场默认 `节点选择` / `自动选择`（可选 `机场家宽` 故障转移池）；本机含静态家宽时自动将 `家宽` 置为 `AI` 首位 |
 | **P4 国内 CDN 与海外专项** | `tencent`、`chinamobile`、`Apple-CN`、`Microsoft@CN`、`Steam@CN`、`GooglePlay@CN` 与 `WeChat`/`OneDrive` 进程先直连；`Telegram`、`GitHub`、`YouTube`、`TikTok`、`X`、`Google`、`Apple`、`Microsoft`、IP 泄露检测域 | `DIRECT` / `全局直连` 与对应 8 个专项组 | 国内服务与 CDN 直连；`微软服务` 默认 `全局直连 -> 节点选择`，其余专项默认 `节点选择`（可按需置入 `优先自建` / `家宽` / `机场家宽`） |
 | **P5 通用海外与国内域名** | `geolocation-!cn (.mrs)`；`.cn` + `cn-domain (.mrs)` | `节点选择` / `全局直连` | `自动选择`、`地区选择`（6 个隐藏地区测速池）与 `机场家宽`（`fallback`）；`.cn` 走 `全局直连` |
@@ -32,9 +32,9 @@
 
 ## 核心特性
 
-1. **学术三层分流（核心特色）** — 把 `Google Scholar`（走 `机场家宽` `fallback` 防机房 IP 403）+ 21 条 `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 从学术直连集合中前置剥离并走代理（`car-academic-proxy`）；剔除与 MetaCubeX 重合及父子冗余后保留 22 条生信与科研增量域（`car-academic-extra`）+ 每日更新的 `MetaCubeX scholar-cn/!cn` + 4 条 `Zotero` / `EndNote` 进程（`car-academic-process`），全部汇入独立 **`学术直连`** 组，校内默认 `DIRECT` 保机构订阅权限，校外可一键切代理。
+1. **学术三层分流（核心特色）** — 把 `Google Scholar` + 21 条 `Sci-Hub` / `Anna's Archive` / `LibGen` / `Z-Lib` 从学术直连集合中前置剥离并走代理（`car-academic-proxy`）；剔除与 MetaCubeX 重合及父子冗余后保留 22 条生信与科研增量域（`car-academic-extra`）+ 每日更新的 `MetaCubeX scholar-cn/!cn` + 4 条 `Zotero` / `EndNote` 进程（`car-academic-process`），全部汇入独立 **`学术直连`** 组，校内默认 `DIRECT` 保机构订阅权限，校外可一键切代理。
 2. **AI 全域覆盖（核心特色）** — 剔除与 `category-ai-!cn` 重合项及父子冗余后，将 30 条独占 AI / Apple Intelligence / Claude MCP / Antigravity / NotebookLM 增量域名（`car-ai-domains`）与 14 条桌面 AI 进程（`car-ai-process`）拆分为独立规则集（配合 `MetaCubeX category-ai-!cn`），刻意剔除 `sentry` / `datadog` / `stripe` 等宽泛第三方域名，防止普通流量挤占 AI 节点额度；本机配好家宽/链式节点后自动把 `家宽` 置为 `AI` 首选。
-3. **纯分层策略组 + `地区选择` 折叠与 `机场家宽`（`fallback`）** — 公开模板采用纯文字 23 组命名与统一 `clash-verge-rev` SVG 图标（**17 组可见 + 6 个隐藏地区测速池**）：15 个手动 `select` 组（`节点选择`、各专项、`地区选择`、`广告过滤`、`全局直连`、`漏网之鱼`）保持纯分层引用，不平铺机场单节点；业务组内不再铺开各国地区，而是统一收口为 1 项 **`地区选择`**（内含 `香港节点`、`台湾节点`、`日本节点`、`新加坡节点`、`美国节点`、`其他地区` 共 6 个 `hidden: true` 自动测速池，韩国并入 `其他地区`）；仅 8 个底层节点池开启 `include-all: true` + `exclude-type: Direct`（自动排除信息提示、保留 `免费` 与普通 `ISP`/`测试`、跳过 `家宽/住宅/落地/residential`）；`fallback` 故障转移组 **`机场家宽`** 专门收录机场家宽节点并按列表顺序自动故障转移（空池时 `empty-fallback: REJECT` 防误走直连），默认承接 `scholar.google`。
+3. **纯分层策略组 + `地区选择` 折叠与 `机场家宽`（`fallback`）** — 公开模板采用纯文字 23 组命名与统一 `clash-verge-rev` SVG 图标（**17 组可见 + 6 个隐藏地区测速池**）：15 个手动 `select` 组（`节点选择`、各专项、`地区选择`、`广告过滤`、`全局直连`、`漏网之鱼`）保持纯分层引用，不平铺机场单节点；业务组内不再铺开各国地区，而是统一收口为 1 项 **`地区选择`**（内含 `香港节点`、`台湾节点`、`日本节点`、`新加坡节点`、`美国节点`、`其他地区` 共 6 个 `hidden: true` 自动测速池，韩国并入 `其他地区`）；仅 8 个底层节点池开启 `include-all: true` + `exclude-type: Direct`（自动排除信息提示、保留 `免费` 与普通 `ISP`/`测试`、跳过 `家宽/住宅/落地/residential`）；`fallback` 故障转移组 **`机场家宽`** 专门收录机场家宽节点并按列表顺序自动故障转移（空池时 `empty-fallback: REJECT` 防误走直连）。
 4. **多端同源兼容与本机动态组装（零隐私、纯机场零空组）** — 单一数据源 `custom/` 同时编译 **Clash.app (Hako)**（`clash-academic-rules.yaml` + `hako-override.js`）、**Clash Verge Rev / Mihomo Party**（`clash-override.js`）与 **Shadowrocket 小火箭**（`shadowrocket-academic.conf` + `car-*.list`），**FlClash / CMFA** 可通过网页工作台 Tab 2 本地合并生成完整 YAML。无论何种端，均在本机按静态节点动态组装 `优先自建`、`家宽`、`家宽中转`（纯机场保持零私有空组）。
 5. **全量 `RULE-SET` 封装与零重叠校验** — 全面使用每日自动构建的 25 个上游规则集（`MetaCubeX` / `Cats-Team AdRules` `.mrs` 与 `Loyalsoldier`）+ 9 个零重叠自托管分流集（`dist/rulesets/car-*.yaml`，共 34 个 `rule-providers`；Shadowrocket 同步生成 6 个古典 `.list`），23 个公共策略组，将 Clash `rules:` 压缩为 42 条；构建时自动拦截重复、父子域名/通配/CIDR 重叠与孤立策略组。
 6. **分层 DNS（`direct-nameserver`）与 QUIC/TUN 预设** — `fake-ip`（`198.18.0.1/16`、`store-fake-ip`、67 条去重白名单、零 `geosite:` 依赖）+ `direct-nameserver-follow-policy: true`，`rule-set:private-domain` 与 `+.ts.net` 走 `system`，`+.edu.cn` 优先 `system` 并回退国内 DoH（兼容 Apple NE），`rule-set:cn-domain` 走国内 DoH（`223.5.5.5` / `doh.pub#DIRECT`）、海外走境外 DoH（`1.1.1.1` / `8.8.8.8#节点选择`）；Sniffer 支持 HTTP/TLS/QUIC 嗅探（预设内网与高频国内应用白名单旁路）；TUN 默认关闭（按需在客户端开启），已预设旁路 RFC1918 内网及 Tailscale（`100.64.0.0/10` + `ts.net`）。
@@ -125,7 +125,7 @@
 ### 1. 公开分层骨架与零隐私边界
 
 - **纯文字策略组 + 隐藏地区池收口于 `地区选择`**：公共仓库 `dist/clash-academic-rules.yaml` 维护 23 个纯文字策略组（**17 组主列表可见**：`节点选择`、`自动选择`、`学术直连`、`AI`、`谷歌服务`、`YouTube`、`电报消息`、`TikTok`、`X(Twitter)`、`微软服务`、`苹果服务`、`邮件`、`地区选择`、`机场家宽`、`广告过滤`、`全局直连`、`漏网之鱼`；**6 个地区测速池默认 `hidden: true` 隐藏顶层卡片**：`香港节点`、`台湾节点`、`日本节点`、`新加坡节点`、`美国节点`、`其他地区`，其中韩国并入 `其他地区`），并统一配备 `clash-verge-rev` 同源 SVG `icon:`。点开任意业务组可选择 `地区选择`，再到 `地区选择` 中选具体地区；在 Clash.app（Hako）代理页显示设置中可通过 `Type Icons`（`Standard` / `Icon Only` / `None`）一键切换或隐藏 SVG 图标。
-- **手动组不平铺 100+ 机场单节点 + `机场家宽`（`fallback`）隔离**：仅有 8 个底层池开启 `include-all: true` + `exclude-type: Direct`：`自动选择` 与 6 个隐藏地区 `url-test` 池自动排除信息提示并跳过 `家宽/住宅/落地/residential`（避免 3x/6x 高倍率节点消耗测速与常规流量）；**`机场家宽`**（`fallback` 故障转移池）专门匹配 `家宽|住宅|落地|residential`，按订阅列表顺序自动故障转移（不按低延迟抢高倍率），默认承接 `scholar.google` 防机房 IP 403，也可在 `AI` / `节点选择` / `TikTok` 等手动切换，并且当本机有静态 `家宽` 时会与 `机场家宽` 完全隔离。
+- **手动组不平铺 100+ 机场单节点 + `机场家宽`（`fallback`）隔离**：仅有 8 个底层池开启 `include-all: true` + `exclude-type: Direct`：`自动选择` 与 6 个隐藏地区 `url-test` 池自动排除信息提示并跳过 `家宽/住宅/落地/residential`（避免 3x/6x 高倍率节点消耗测速与常规流量）；**`机场家宽`**（`fallback` 故障转移池）专门匹配 `家宽|住宅|落地|residential`，按订阅列表顺序自动故障转移（不按低延迟抢高倍率），可在 `AI` / `节点选择` / `TikTok` 等手动切换（或通过本地自定义规则定向绑定），并且当本机有静态 `家宽` 时会与 `机场家宽` 完全隔离。
 - **总控联动分层速览**（动态组仅在本机存在对应静态节点时按需出现）：
   ```text
   节点选择 (select) ─▶ [优先自建 (fallback，有自建时首位)] ─▶ 仅自建节点间故障切换（绝不回退机场）
@@ -215,7 +215,7 @@ proxies:
    - 确认 `自动选择`、`地区选择`（内含隐藏的 `香港节点`、`台湾节点`、`日本节点`、`新加坡节点`、`美国节点`、`其他地区`，韩国并入 `其他地区`）与 `机场家宽`（`fallback` 故障转移池）能正常加载节点（「免费」节点正常参与测速，官网/流量提示已过滤），主界面精简（纯机场 17 组可见、含 3 个动态组共 20 组可见），手动 `select` 组保持简洁分层不刷屏；
    - **纯机场用户**：确认面板无空组、无多余私有组；
    - **含静态节点用户**：有自建 VPS 时确认 `节点选择` 首位出现 `优先自建`；有家宽/链式节点时确认 `AI` 首位出现 `家宽`，且 `家宽中转` 仅包含机场测速/地区组而不包含家宽节点自身。
-2. **验证学术三层与 AI 路由**：访问 `nature.com` / `ieeexplore.ieee.org` 应命中 `学术直连`（默认 `DIRECT`，可一键切代理或 `优先自建`），访问 `scholar.google.com` 应命中 `机场家宽`（`fallback` 故障转移池）；访问 Claude / ChatGPT / Gemini / Hugging Face 应命中 `AI`。
+2. **验证学术三层与 AI 路由**：访问 `nature.com` / `ieeexplore.ieee.org` 应命中 `学术直连`（默认 `DIRECT`，可一键切代理或 `优先自建`），访问 `scholar.google.com` 应命中 `谷歌服务`；访问 Claude / ChatGPT / Gemini / Hugging Face 应命中 `AI`。
 3. **验证家宽链式出口 IP（如配置）**：在 `AI` 中保持选中 `家宽`（并在 `家宽中转` 保持 `自动选择` 或任选地区），访问 `ipinfo.io` / `ifconfig.me` 核对出口 IP 为家宽落地端，而非直连本机或机场中转 IP。
 
 ---

@@ -6,7 +6,7 @@ DOMAIN,msmp.abchina.com.cn,REJECT
 @ruleset,car-direct-core,direct-core.txt,DIRECT,classical
 
 # 2. 学术三层分流（受限检索代理 → 学术增量/scholar-cn/scholar-!cn → 文献管理进程，统一支持一键切代理）
-DOMAIN-KEYWORD,scholar.google,机场家宽
+DOMAIN-KEYWORD,scholar.google,谷歌服务
 @ruleset,car-academic-proxy,academic-proxy.txt,节点选择,domain
 @ruleset,car-academic-extra,academic-extra.txt,学术直连,domain
 RULE-SET,scholar-cn,学术直连
