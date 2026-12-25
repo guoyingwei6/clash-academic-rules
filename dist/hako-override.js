@@ -528,7 +528,7 @@ function main(config, profileName) {
     }
   }
   if (hasDirectGroup) {
-    transitProxies = insertAfterAnchor(transitProxies, '自动选择', ['优先自建']);
+    transitProxies = prependUnique(transitProxies, ['优先自建']);
   }
 
   var canBuildTransit = hasResGroup && hasUpstream && transitProxies.length > 0;

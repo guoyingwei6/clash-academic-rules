@@ -1,4 +1,4 @@
-# 策略组定义（23 组纯分层规则架构：17 组可见 + 6 个隐藏地区测速池；仅 8 个底层节点池（7 个常规测速/地区池 + 1 个手动机场家宽池）开启 include-all 与 exclude-type: Direct）
+# 策略组定义（23 组纯分层规则架构：17 组可见 + 6 个隐藏地区测速池；仅 8 个底层节点池（7 个常规测速/地区池 + 1 个机场家宽故障转移池）开启 include-all 与 exclude-type: Direct）
 
 constants:
   # 自动过滤中英文机场信息提示、低倍率与非节点条目（供本机动态组装过滤静态节点，保留 免费 / 家宽 / ISP / 测试）
@@ -144,9 +144,10 @@ groups:
       - 其他地区
 
   - name: 机场家宽
-    type: select
+    type: fallback
     include-all: true
     exclude-type: Direct
+    empty-fallback: REJECT
     filter: '(?i)家宽|住宅|落地|residential'
     exclude-filter: $info_exclude_regex
     icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/cloudflare.svg

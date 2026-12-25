@@ -48,7 +48,7 @@ proxies:
       spider-x: /
 
   # 可选：家宽/链式代理落地节点（通过前置中转组出站，动态组装后自动进入「家宽」并置入「AI」首位）
-  # 说明：使用 Hako 配套 hako-override.js 或网页 Tab 2 合并器时，本项会自动生成「家宽中转」select 组（默认「自动选择」，可一键切地区）并自动对齐 dialer-proxy；
+  # 说明：使用 Hako 配套 hako-override.js 或网页 Tab 2 合并器时，本项会自动生成「家宽中转」select 组（有自建时默认「优先自建」，纯机场默认「自动选择」，可一键切地区）并自动对齐 dialer-proxy；
   # 若手工将本文件直接合入原始 dist/clash-academic-rules.yaml 而不走动态组装，请改写为 "自动选择" 或具体地区组名（如 "日本节点"）。
   - name: "My-Chained-Exit"
     type: socks5

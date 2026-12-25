@@ -1181,7 +1181,7 @@
               class="textarea"
               spellcheck="false"
               placeholder="- name: My-Custom-VPS&#10;  type: vless&#10;  server: vps.example.com&#10;  port: 443&#10;&#10;- name: My-Chained-Exit&#10;  type: socks5&#10;  server: exit.example.com&#10;  port: 1080&#10;  dialer-proxy: &quot;家宽中转&quot;"></textarea>
-            <p class="plain-note" id="custom-nodes-status">支持任意节点命名：纯机场保持 23 组零空组（含手动「机场家宽」）；普通自建自动生成「优先自建」并置入「节点选择」首位；带 dialer-proxy 或命中家宽/住宅/落地/residential 关键词的节点自动生成「家宽」与「家宽中转」（自动对齐 dialer-proxy 为 "家宽中转" 并置入「AI」首位，与「机场家宽」完全隔离）。</p>
+            <p class="plain-note" id="custom-nodes-status">支持任意节点命名：纯机场保持 23 组零空组（含「机场家宽」故障转移池）；普通自建自动生成「优先自建」并置入「节点选择」首位；带 dialer-proxy 或命中家宽/住宅/落地/residential 关键词的节点自动生成「家宽」与「家宽中转」（自动对齐 dialer-proxy 为 "家宽中转" 并置入「AI」首位，与「机场家宽」完全隔离）。</p>
           </div>
         </details>
 
@@ -1237,7 +1237,7 @@
       <div class="verify-grid">
         <div class="verify-col">
           <h3>检查节点与测速</h3>
-          <p>导入后确认「自动选择」、「地区选择」（含 5 大地区 + 其他地区共 6 个隐藏自动测速池，韩国并入其他地区）与手动「机场家宽」节点分布正确（「免费」节点正常参与测速，官网/流量提示已过滤）；纯机场用户无多余私有空组。</p>
+          <p>导入后确认「自动选择」、「地区选择」（含 5 大地区 + 其他地区共 6 个隐藏自动测速池，韩国并入其他地区）与「机场家宽」故障转移池节点分布正确（「免费」节点正常参与测速，官网/流量提示已过滤）；纯机场用户无多余私有空组。</p>
         </div>
         <div class="verify-col">
           <h3>核对学术三层与 AI 分流</h3>
@@ -1297,11 +1297,11 @@
         masque: true,
         shadowquic: true
       };
-      var DEFAULT_CUSTOM_NODES_HINT = '支持任意节点命名：纯机场保持 23 组零空组（含手动「机场家宽」）；普通自建自动生成「优先自建」并置入「节点选择」首位；带 dialer-proxy 或命中家宽/住宅/落地/residential 关键词的节点自动生成「家宽」与「家宽中转」（自动对齐 dialer-proxy 为 "家宽中转" 并置入「AI」首位，与「机场家宽」完全隔离）。';
+      var DEFAULT_CUSTOM_NODES_HINT = '支持任意节点命名：纯机场保持 23 组零空组（含「机场家宽」故障转移池）；普通自建自动生成「优先自建」并置入「节点选择」首位；带 dialer-proxy 或命中家宽/住宅/落地/residential 关键词的节点自动生成「家宽」与「家宽中转」（自动对齐 dialer-proxy 为 "家宽中转" 并置入「AI」首位，与「机场家宽」完全隔离）。';
       var CLIENT_NOTES = {
         hako: '本链接仅提供纯规则（不含节点、默认关闭 TUN）：手动 <code>select</code> 策略组采用纯分层引用，不会用 100+ 机场单节点刷屏。<strong>Clash.app（Hako）</strong> 请在「规则库 → 添加规则方案 → 通过链接导入」粘贴上方纯规则链接，到「配置」绑定个人「节点库」，再到「覆写脚本 → 添加脚本 → 链接」填入 Hako 覆写脚本（自动补齐 DNS / QUIC 嗅探，按本机静态节点动态组装「优先自建」「家宽」「家宽中转」，并将「机场家宽」与本机静态节点隔离）；后续更新点「规则库 → 更新」与「覆写脚本 → 全部更新」并重载配置即可。如需隐藏分组 SVG 图标，在代理页显示设置把 Type Icons 设为 None。',
         clash: '<strong>Clash Verge Rev</strong> 请在「订阅」右键订阅配置 → 编辑或设为全局扩展脚本（JavaScript），粘贴上方脚本链接；<strong>Mihomo Party（Clash Party）</strong> 请在「覆写 → 新建远程覆写（JavaScript）」填入上方链接并启用。脚本完整注入 23 组科研/AI 分层策略组、42 条规则、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关；单机场订阅保持零私有空组（绝不误建「优先自建」），有 <code>proxy-providers</code> + 本机静态节点时自动组装「优先自建」「家宽」「家宽中转」。<strong>FlClash / CMFA</strong> 不支持远程 JS 覆写，请点击下方「前往本地合并节点」导出完整 YAML。',
-        shadowrocket: '<strong>Shadowrocket（小火箭）</strong> 请先在首页导入自己的机场或自建节点，再点击上方「导入到 Shadowrocket」或「配置 → + → 从 URL 下载」安装远程配置并切换使用。配置由 <code>custom/</code> 单一源码同源编译，完整复刻 23 组科研直连 / AI / 专项服务 / 手动「机场家宽」分组、「免费」节点参与测速、公共加密 DoH（直连域名自动走系统 DNS）与代理侧 QUIC 阻断，不含任何个人隐私或 CA 证书（<code>[MITM]</code> 默认关闭）。'
+        shadowrocket: '<strong>Shadowrocket（小火箭）</strong> 请先在首页导入自己的机场或自建节点，再点击上方「导入到 Shadowrocket」或「配置 → + → 从 URL 下载」安装远程配置并切换使用。配置由 <code>custom/</code> 单一源码同源编译，完整复刻 23 组科研直连 / AI / 专项服务 / 「机场家宽」故障转移分组、「免费」节点参与测速、公共加密 DoH（直连域名自动走系统 DNS）与代理侧 QUIC 阻断，不含任何个人隐私或 CA 证书（<code>[MITM]</code> 默认关闭）。'
       };
 
       var state = {
@@ -2191,7 +2191,7 @@
 
         var transitMembers = POOL_GROUP_NAMES.filter(function (n) { return existingNames[n]; });
         if (selfGroup) {
-          transitMembers = insertMembersAfter(transitMembers, '自动选择', ['优先自建']);
+          transitMembers = insertMembersFirst(transitMembers, ['优先自建']);
         }
 
         var canBuildTransit = resNames.length > 0 && hasUpstream && transitMembers.length > 0;

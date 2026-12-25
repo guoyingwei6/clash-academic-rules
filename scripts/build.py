@@ -477,7 +477,7 @@ def compile_groups(groups_cfg: dict[str, Any], removed_groups: set[str]) -> list
                 if hk in health_defaults:
                     group[hk] = health_defaults[hk]
 
-        for field in ("include-all", "tolerance", "filter", "exclude-filter", "exclude-type", "icon"):
+        for field in ("include-all", "tolerance", "filter", "exclude-filter", "exclude-type", "empty-fallback", "icon"):
             if field in spec:
                 group[field] = resolve_constant(spec[field], constants)
 
@@ -1106,7 +1106,7 @@ function main(config, profileName) {{
     }}
   }}
   if (hasDirectGroup) {{
-    transitProxies = insertAfterAnchor(transitProxies, '自动选择', ['优先自建']);
+    transitProxies = prependUnique(transitProxies, ['优先自建']);
   }}
 
   var canBuildTransit = hasResGroup && hasUpstream && transitProxies.length > 0;
@@ -1420,7 +1420,7 @@ def render_shadowrocket_conf(
             "# 使用说明：",
             "# 1. 先在小火箭首页添加个人机场/自建节点；",
             "# 2. 打开本链接或点击网页「导入到 Shadowrocket」安装远程配置，首页切换为「配置」模式即可使用；",
-            "# 3. 完整复刻 Clash 23 组科研直连 / AI / 专项服务 / 手动机场家宽分组、公共 DoH 与代理侧 QUIC 阻断。",
+            "# 3. 完整复刻 Clash 23 组科研直连 / AI / 专项服务 / 机场家宽故障转移分组、公共 DoH 与代理侧 QUIC 阻断。",
         ]
     )
 
@@ -1460,6 +1460,14 @@ def render_shadowrocket_conf(
                     f"{name} = url-test,url={url},interval={interval},tolerance={tolerance},"
                     f"timeout={timeout_sec},select=0,policy-regex-filter={sr_regex}"
                 )
+            elif gtype == "fallback":
+                url = str(grp.get("url", "https://www.gstatic.com/generate_204"))
+                interval = int(grp.get("interval", 300))
+                timeout_sec = max(1, round(int(grp.get("timeout", 3000)) / 1000))
+                group_lines.append(
+                    f"{name} = fallback,url={url},interval={interval},"
+                    f"timeout={timeout_sec},select=0,policy-regex-filter={sr_regex}"
+                )
             else:
                 group_lines.append(f"{name} = select,policy-regex-filter={sr_regex}")
         else:
@@ -1484,7 +1492,7 @@ def render_shadowrocket_conf(
         "DOMAIN,msmp.abchina.com.cn,REJECT",
         sr_ruleset("car-direct-core", "DIRECT"),
         "# 2. 学术三层分流（受限检索代理 -> 学术直连）",
-        "DOMAIN-KEYWORD,scholar.google,谷歌服务",
+        "DOMAIN-KEYWORD,scholar.google,机场家宽",
         sr_ruleset("car-academic-proxy", "节点选择"),
         sr_ruleset("car-academic-extra", "学术直连"),
         f"RULE-SET,{jsd}/blackmatrix7/ios_rule_script@master/rule/Shadowrocket/Scholar/Scholar.list,学术直连",
@@ -1620,7 +1628,7 @@ def validate_shadowrocket_conf(conf_text: str, sr_ruleset_names: set[str]) -> No
         else:
             tokens = [t.strip() for t in rhs.split(",") if t.strip()]
 
-        if not tokens or tokens[0] not in {"select", "url-test"}:
+        if not tokens or tokens[0] not in {"select", "url-test", "fallback"}:
             raise SystemExit(f"[build] Shadowrocket 分组 {name!r} 类型不受支持: {rhs!r}")
         for tok in tokens[1:]:
             if "=" in tok:

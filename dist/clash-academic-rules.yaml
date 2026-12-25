@@ -6,7 +6,7 @@
 #
 # 使用说明：
 # 1. 本文件为纯规则与策略组骨架，不包含任何机场订阅 URL 或节点密钥，请勿单独运行。
-# 2. 纯分层策略组架构：23 个公开策略组采用纯文字命名与统一 SVG 图标（17 个可见 + 6 个隐藏地区 url-test 池，通过「地区选择」统一收口）；仅「自动选择」、6 个隐藏地区池与手动「机场家宽」共 8 个底层池开启 include-all 与 exclude-type: Direct（韩国与欧亚等其余地区节点自动汇入「其他地区」）。
+# 2. 纯分层策略组架构：23 个公开策略组采用纯文字命名与统一 SVG 图标（17 个可见 + 6 个隐藏地区 url-test 池，通过「地区选择」统一收口）；仅「自动选择」、6 个隐藏地区池与「机场家宽」（fallback 故障转移）共 8 个底层池开启 include-all 与 exclude-type: Direct（韩国与欧亚等其余地区节点自动汇入「其他地区」）。
 # 3. 本机按需动态组装：个人静态自建节点与链式家宽节点由 Clash.app (Hako) 配套覆写脚本（dist/hako-override.js）或网页 Tab 2 本地合并器在本机按需动态生成「优先自建」「家宽」「家宽中转」并做池隔离，纯机场用户零私有空组。
 # 4. Clash.app (Hako) 用户请复制链接到「规则库 → 添加规则方案 → 通过链接导入规则方案」并绑定个人节点库与覆写脚本；其他客户端可使用在线工作台本地合成后导出。
 #
@@ -318,11 +318,18 @@ proxy-groups:
   - 美国节点
   - 其他地区
 - name: 机场家宽
-  type: select
+  type: fallback
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  timeout: 3000
+  lazy: true
+  max-failed-times: 3
+  expected-status: 204
   include-all: true
   filter: (?i)家宽|住宅|落地|residential
   exclude-filter: (?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|建议|卡顿|(?:^|[^\d.])0\.\d+\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website
   exclude-type: Direct
+  empty-fallback: REJECT
   icon: https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/cloudflare.svg
   hidden: false
 - name: 广告过滤
@@ -681,7 +688,7 @@ rule-providers:
 rules:
 - DOMAIN,msmp.abchina.com.cn,REJECT
 - RULE-SET,car-direct-core,DIRECT
-- DOMAIN-KEYWORD,scholar.google,谷歌服务
+- DOMAIN-KEYWORD,scholar.google,机场家宽
 - RULE-SET,car-academic-proxy,节点选择
 - RULE-SET,car-academic-extra,学术直连
 - RULE-SET,scholar-cn,学术直连

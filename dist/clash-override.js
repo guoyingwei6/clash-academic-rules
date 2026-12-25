@@ -402,11 +402,18 @@ var BASE_PROXY_GROUPS = [
   },
   {
     "name": "机场家宽",
-    "type": "select",
+    "type": "fallback",
+    "url": "https://www.gstatic.com/generate_204",
+    "interval": 300,
+    "timeout": 3000,
+    "lazy": true,
+    "max-failed-times": 3,
+    "expected-status": 204,
     "include-all": true,
     "filter": "(?i)家宽|住宅|落地|residential",
     "exclude-filter": "(?i)官网|套餐|流量|异常|剩余|过期|到期|倍率|重置|订阅说明|交流群|官方群|TG群|电报群|更新时间|节点更新|低倍率|建议|卡顿|(?:^|[^\\d.])0\\.\\d+\\s*(?:x|倍)|traffic|expire|expired|subscription|reset|official|website",
     "exclude-type": "Direct",
+    "empty-fallback": "REJECT",
     "icon": "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/cloudflare.svg",
     "hidden": false
   },
@@ -825,7 +832,7 @@ var BASE_RULE_PROVIDERS = {
 var BASE_RULES = [
   "DOMAIN,msmp.abchina.com.cn,REJECT",
   "RULE-SET,car-direct-core,DIRECT",
-  "DOMAIN-KEYWORD,scholar.google,谷歌服务",
+  "DOMAIN-KEYWORD,scholar.google,机场家宽",
   "RULE-SET,car-academic-proxy,节点选择",
   "RULE-SET,car-academic-extra,学术直连",
   "RULE-SET,scholar-cn,学术直连",
@@ -1166,7 +1173,7 @@ function main(config, profileName) {
     }
   }
   if (hasDirectGroup) {
-    transitProxies = insertAfterAnchor(transitProxies, '自动选择', ['优先自建']);
+    transitProxies = prependUnique(transitProxies, ['优先自建']);
   }
 
   var canBuildTransit = hasResGroup && hasUpstream && transitProxies.length > 0;
