@@ -1589,6 +1589,11 @@
           title: 'AdRules 全局域名去广告 (.mrs)',
           why: '使用二进制 .mrs 替代传统超大 YAML 列表，且刻意排在核心金融/公众号/微信 HTTPDNS 与学术之后以防误杀。'
         },
+        'RULE-SET,awavenue,广告过滤': {
+          tier: 'P1',
+          title: 'AWAvenue 秋风国产移动与大屏去广告 (.mrs)',
+          why: '选用 No.Unwelcome 精简二进制 .mrs（7.5 KiB，仅拦广告与隐私 SDK，保留极光/个推通知与 App 更新），补齐 AdRules 未覆盖的 251 条国产开屏、小程序激励与电视投屏广告域。'
+        },
         'AND,((NETWORK,UDP),(DST-PORT,443),(OR,((RULE-SET,youtube),(RULE-SET,google),(RULE-SET,ai),(RULE-SET,geolocation-not-cn)))),REJECT': {
           tier: 'P1',
           title: '海外代理侧 QUIC (UDP 443) 精准阻断',
@@ -1761,6 +1766,7 @@
         'applications': '常见本地下载器、网盘、联机桌面软件直连进程集。',
         'private-domain': '私有内网域名（localhost、.local、router 域及 *.ts.net）。',
         'adrules': 'AdRules 去广告二进制 .mrs 集合；排在核心金融与学术直连之后防误杀。',
+        'awavenue': 'AWAvenue 秋风广告规则 No.Unwelcome (.mrs，7.5 KiB)：人工精筛国产 App 开屏/摇一摇/小程序激励与大屏投屏广告 SDK，保留推送与更新。',
         'ai': '主流海外 AI 服务集合（OpenAI、Anthropic、Gemini、Perplexity、Hugging Face 等）。',
         'tencent': '腾讯系核心域（微信、QQ、腾讯视频、腾讯云等）。',
         'chinamobile': '中国移动业务域名。',
@@ -1788,6 +1794,7 @@
         'scholar-non-cn': ['nature.com', 'science.org', 'sciencedirect.com', 'ieee.org', 'ieeexplore.ieee.org', 'springer.com', 'wiley.com', 'cell.com', 'thelancet.com', 'nejm.org', 'pubmed.ncbi.nlm.nih.gov', 'ncbi.nlm.nih.gov', 'arxiv.org', 'biorxiv.org', 'medrxiv.org', 'oup.com', 'plos.org', 'pnas.org'],
         'private-domain': ['ts.net', 'localhost', 'lan', 'local'],
         'adrules': ['doubleclick.net', 'googlesyndication.com', 'adservice.google.com', 'pos.baidu.com'],
+        'awavenue': ['ads-vp5.xhscdn.com', 'ad.hpplay.cn', 'ad-cmp.hismarttv.com', 'adreq.vivo.com.cn', 'ad.maoyan.com'],
         'ai': ['openai.com', 'chatgpt.com', 'claude.ai', 'anthropic.com', 'gemini.google.com', 'huggingface.co', 'perplexity.ai', 'cursor.sh', 'poe.com', 'x.ai', 'grok.com', 'mistral.ai'],
         'tencent': ['qq.com', 'weixin.qq.com', 'wechat.com', 'qpic.cn', 'tencent.com'],
         'chinamobile': ['10086.cn', 'chinamobile.com'],
@@ -1909,7 +1916,7 @@
         {
           cat: 'rules',
           title: '卸载全量 GeoDB 与冗余大列表，改用按需二进制 .mrs',
-          metric: '34 规则集 / 零 GeoDB',
+          metric: '35 规则集 / 零 GeoDB',
           before: '依赖体积庞大的 geosite.dat、geoip.metadb、gfw.mrs 与重复的 reject.yaml，既拉长加载耗时又抬高移动端内存峰值。',
           after: '全面采用按需 .mrs 规则集，移除 gfw.mrs 与重复 reject.yaml，将 16 条独有被墙 .cn 域迁入 car-proxy-extra，显著减轻 iOS 50 MiB Jetsam 内存压力。'
         },
@@ -1918,7 +1925,7 @@
           title: '核心白名单置顶与风控探测精准拦截',
           metric: '17 条核心直连防误杀',
           before: '全局去广告规则容易误伤银行风控、微信语音转文字 HTTPDNS、微信公众号广告编辑器及内网/Tailscale CIDR。',
-          after: '将农行 msmp 探测置顶 REJECT，紧接 car-direct-core 排在 AdRules 之前，兼顾去广告拦截率与金融、社交、私网零误杀。'
+          after: '将农行 msmp 探测置顶 REJECT，紧接 car-direct-core 排在 AdRules / AWAvenue 之前，兼顾去广告拦截率与金融、社交、私网零误杀。'
         },
         {
           cat: 'rules',
@@ -1930,7 +1937,7 @@
         {
           cat: 'transport',
           title: '精准限定海外代理侧 QUIC (UDP 443) 阻断',
-          metric: '精准 AND 规则 #12',
+          metric: '精准 AND 规则 #13',
           before: '全局封禁 UDP 443 会误伤国内实时音视频，而放行所有海外 QUIC 又容易在代理封装后发生丢包卡死。',
           after: '通过 AND 复合规则仅对 YouTube / Google / AI / geolocation-not-cn 阻断 UDP 443，让客户端平滑降级到 TCP HTTP/2。'
         },
@@ -3041,7 +3048,7 @@
 
         var protoLabel = { https: 'HTTPS', quic: 'QUIC (UDP 443)', tcp: 'HTTP / TCP', process: '桌面进程' }[state.sim.proto] || state.sim.proto;
         var basisNote = simRes.basis === 'fallback'
-          ? '<p class="stage-note" style="margin:0;">提示：公开数据仅内置 9 个自托管全量集合与代表样例，25 个上游集合未内置完整条目，实际内核运行可能提前命中上游规则。</p>'
+          ? '<p class="stage-note" style="margin:0;">提示：公开数据仅内置 9 个自托管全量集合与代表样例，26 个上游集合未内置完整条目，实际内核运行可能提前命中上游规则。</p>'
           : '';
 
         return '' +

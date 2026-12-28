@@ -102,9 +102,9 @@ jobs:
           assert "tcp-fast-open" not in base_cfg, "dead top-level tcp-fast-open must be removed"
           assert "reject" not in base_cfg["rule-providers"], "duplicate reject provider must be removed"
           assert "gfw" not in base_cfg["rule-providers"], "redundant gfw provider must be removed"
-          assert "applications" in base_cfg["rule-providers"] and "adrules" in base_cfg["rule-providers"]
-          assert len(base_cfg["rule-providers"]) == 34, f"expected 34 rule-providers, got {len(base_cfg['rule-providers'])}"
-          assert len(base_cfg["rules"]) == 42, f"expected 42 rules, got {len(base_cfg['rules'])}"
+          assert "applications" in base_cfg["rule-providers"] and "adrules" in base_cfg["rule-providers"] and "awavenue" in base_cfg["rule-providers"]
+          assert len(base_cfg["rule-providers"]) == 35, f"expected 35 rule-providers, got {len(base_cfg['rule-providers'])}"
+          assert len(base_cfg["rules"]) == 43, f"expected 43 rules, got {len(base_cfg['rules'])}"
           assert "RULE-SET,reject,广告过滤" not in base_cfg["rules"]
           assert not any("RULE-SET,gfw" in r for r in base_cfg["rules"]), "gfw rule references must be removed"
           assert "GEOIP,CN,全局直连,no-resolve" not in base_cfg["rules"], "GEOIP,CN must be removed"
@@ -387,12 +387,12 @@ jobs:
               assert.strictEqual(out['log-level'], 'warning');
               assert.strictEqual(out.dns['cache-algorithm'], undefined);
               assert(!JSON.stringify(out.dns).includes('geosite:'));
-              assert.strictEqual(Object.keys(out['rule-providers']).length, 34);
-              assert.strictEqual(out.rules.length, 42);
+              assert.strictEqual(Object.keys(out['rule-providers']).length, 35);
+              assert.strictEqual(out.rules.length, 43);
               assert(!('reject' in out['rule-providers']));
               assert(!('gfw' in out['rule-providers']));
               assert(!out.rules.some((r) => r.includes('RULE-SET,gfw') || r === 'GEOIP,CN,全局直连,no-resolve'));
-              assert('applications' in out['rule-providers'] && 'adrules' in out['rule-providers']);
+              assert('applications' in out['rule-providers'] && 'adrules' in out['rule-providers'] && 'awavenue' in out['rule-providers']);
               assert.strictEqual(groups.length, 26);
               assert(names.includes('优先自建') && names.includes('家宽') && names.includes('家宽中转'));
               const selfGrp = byName(groups, '优先自建');
@@ -453,6 +453,7 @@ jobs:
           sr_conf = Path("dist/shadowrocket-academic.conf").read_text(encoding="utf-8")
           assert "Loyalsoldier/surge-rules@release/ruleset/reject.txt" not in sr_conf, "duplicate Shadowrocket reject.txt must be removed"
           assert "Cats-Team/AdRules@main/adrules.list" in sr_conf, "Shadowrocket must keep AdRules"
+          assert "TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-No.Unwelcome.list" in sr_conf, "Shadowrocket must include AWAvenue No.Unwelcome"
           assert "DOMAIN-KEYWORD,scholar.google,谷歌服务" in sr_conf, "Shadowrocket scholar.google must route to 谷歌服务"
           assert "机场家宽 = fallback," in sr_conf, "Shadowrocket 机场家宽 must be fallback"
           import re as _re
@@ -634,8 +635,8 @@ jobs:
           explorer_text = explorer_raw.decode("utf-8")
           explorer_data = json.loads(explorer_text)
           ex_stats = explorer_data["stats"]
-          assert ex_stats["rules"] == 42, f"expected explorer stats.rules == 42, got {ex_stats['rules']}"
-          assert ex_stats["providers"] == 34, f"expected explorer stats.providers == 34, got {ex_stats['providers']}"
+          assert ex_stats["rules"] == 43, f"expected explorer stats.rules == 43, got {ex_stats['rules']}"
+          assert ex_stats["providers"] == 35, f"expected explorer stats.providers == 35, got {ex_stats['providers']}"
           assert ex_stats["groups"] == 23, f"expected explorer stats.groups == 23, got {ex_stats['groups']}"
           assert len(explorer_data["dns"]["fake-ip-filter"]) == 67, (
               f"expected 67 fake-ip-filter entries, got {len(explorer_data['dns']['fake-ip-filter'])}"

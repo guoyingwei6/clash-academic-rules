@@ -17,6 +17,7 @@ RULE-SET,scholar-non-cn,学术直连
 RULE-SET,applications,DIRECT
 RULE-SET,private-domain,DIRECT
 RULE-SET,adrules,广告过滤
+RULE-SET,awavenue,广告过滤
 
 # 4. 阻断海外代理侧 QUIC (UDP 443) 握手卡顿，精准限定海外集合避免误伤国内应用
 AND,((NETWORK,UDP),(DST-PORT,443),(OR,((RULE-SET,youtube),(RULE-SET,google),(RULE-SET,ai),(RULE-SET,geolocation-not-cn)))),REJECT

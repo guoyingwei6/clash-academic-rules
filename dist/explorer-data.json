@@ -1,9 +1,9 @@
 {
   "generatedAt": "2026-12-28",
   "stats": {
-    "rules": 42,
-    "providers": 34,
-    "upstreamProviders": 25,
+    "rules": 43,
+    "providers": 35,
+    "upstreamProviders": 26,
     "selfProviders": 9,
     "groups": 23,
     "visibleGroups": 17,
@@ -664,6 +664,16 @@
     },
     {
       "idx": 12,
+      "raw": "RULE-SET,awavenue,广告过滤",
+      "type": "RULE-SET",
+      "value": "awavenue",
+      "target": "广告过滤",
+      "noResolve": false,
+      "provider": "awavenue",
+      "kind": "upstream"
+    },
+    {
+      "idx": 13,
       "raw": "AND,((NETWORK,UDP),(DST-PORT,443),(OR,((RULE-SET,youtube),(RULE-SET,google),(RULE-SET,ai),(RULE-SET,geolocation-not-cn)))),REJECT",
       "type": "AND",
       "value": "((NETWORK,UDP),(DST-PORT,443),(OR,((RULE-SET,youtube),(RULE-SET,google),(RULE-SET,ai),(RULE-SET,geolocation-not-cn))))",
@@ -673,7 +683,7 @@
       "kind": "inline"
     },
     {
-      "idx": 13,
+      "idx": 14,
       "raw": "RULE-SET,car-ai-domains,AI",
       "type": "RULE-SET",
       "value": "car-ai-domains",
@@ -683,7 +693,7 @@
       "kind": "self"
     },
     {
-      "idx": 14,
+      "idx": 15,
       "raw": "RULE-SET,ai,AI",
       "type": "RULE-SET",
       "value": "ai",
@@ -693,7 +703,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 15,
+      "idx": 16,
       "raw": "RULE-SET,car-ai-process,AI",
       "type": "RULE-SET",
       "value": "car-ai-process",
@@ -703,7 +713,7 @@
       "kind": "self"
     },
     {
-      "idx": 16,
+      "idx": 17,
       "raw": "RULE-SET,car-direct-extra,全局直连",
       "type": "RULE-SET",
       "value": "car-direct-extra",
@@ -713,7 +723,7 @@
       "kind": "self"
     },
     {
-      "idx": 17,
+      "idx": 18,
       "raw": "RULE-SET,car-direct-process,全局直连",
       "type": "RULE-SET",
       "value": "car-direct-process",
@@ -723,7 +733,7 @@
       "kind": "self"
     },
     {
-      "idx": 18,
+      "idx": 19,
       "raw": "RULE-SET,tencent,DIRECT",
       "type": "RULE-SET",
       "value": "tencent",
@@ -733,7 +743,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 19,
+      "idx": 20,
       "raw": "RULE-SET,chinamobile,DIRECT",
       "type": "RULE-SET",
       "value": "chinamobile",
@@ -743,7 +753,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 20,
+      "idx": 21,
       "raw": "RULE-SET,apple-cn,DIRECT",
       "type": "RULE-SET",
       "value": "apple-cn",
@@ -753,7 +763,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 21,
+      "idx": 22,
       "raw": "RULE-SET,microsoft-cn,DIRECT",
       "type": "RULE-SET",
       "value": "microsoft-cn",
@@ -763,7 +773,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 22,
+      "idx": 23,
       "raw": "RULE-SET,steam-cn,DIRECT",
       "type": "RULE-SET",
       "value": "steam-cn",
@@ -773,7 +783,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 23,
+      "idx": 24,
       "raw": "RULE-SET,google-play-cn,DIRECT",
       "type": "RULE-SET",
       "value": "google-play-cn",
@@ -783,7 +793,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 24,
+      "idx": 25,
       "raw": "RULE-SET,car-proxy-extra,节点选择",
       "type": "RULE-SET",
       "value": "car-proxy-extra",
@@ -793,7 +803,7 @@
       "kind": "self"
     },
     {
-      "idx": 25,
+      "idx": 26,
       "raw": "DOMAIN-SUFFIX,gmail.com,邮件",
       "type": "DOMAIN-SUFFIX",
       "value": "gmail.com",
@@ -803,7 +813,7 @@
       "kind": "inline"
     },
     {
-      "idx": 26,
+      "idx": 27,
       "raw": "DOMAIN-SUFFIX,googlemail.com,邮件",
       "type": "DOMAIN-SUFFIX",
       "value": "googlemail.com",
@@ -813,7 +823,7 @@
       "kind": "inline"
     },
     {
-      "idx": 27,
+      "idx": 28,
       "raw": "RULE-SET,telegram-domain,电报消息",
       "type": "RULE-SET",
       "value": "telegram-domain",
@@ -823,7 +833,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 28,
+      "idx": 29,
       "raw": "RULE-SET,github,节点选择",
       "type": "RULE-SET",
       "value": "github",
@@ -833,7 +843,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 29,
+      "idx": 30,
       "raw": "RULE-SET,microsoft,微软服务",
       "type": "RULE-SET",
       "value": "microsoft",
@@ -843,7 +853,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 30,
+      "idx": 31,
       "raw": "RULE-SET,apple,苹果服务",
       "type": "RULE-SET",
       "value": "apple",
@@ -853,7 +863,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 31,
+      "idx": 32,
       "raw": "RULE-SET,youtube,YouTube",
       "type": "RULE-SET",
       "value": "youtube",
@@ -863,7 +873,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 32,
+      "idx": 33,
       "raw": "RULE-SET,tiktok,TikTok",
       "type": "RULE-SET",
       "value": "tiktok",
@@ -873,7 +883,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 33,
+      "idx": 34,
       "raw": "RULE-SET,twitter,X(Twitter)",
       "type": "RULE-SET",
       "value": "twitter",
@@ -883,7 +893,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 34,
+      "idx": 35,
       "raw": "RULE-SET,google,谷歌服务",
       "type": "RULE-SET",
       "value": "google",
@@ -893,7 +903,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 35,
+      "idx": 36,
       "raw": "RULE-SET,geolocation-not-cn,节点选择",
       "type": "RULE-SET",
       "value": "geolocation-not-cn",
@@ -903,7 +913,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 36,
+      "idx": 37,
       "raw": "DOMAIN-SUFFIX,cn,全局直连",
       "type": "DOMAIN-SUFFIX",
       "value": "cn",
@@ -913,7 +923,7 @@
       "kind": "inline"
     },
     {
-      "idx": 37,
+      "idx": 38,
       "raw": "RULE-SET,cn-domain,全局直连",
       "type": "RULE-SET",
       "value": "cn-domain",
@@ -923,7 +933,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 38,
+      "idx": 39,
       "raw": "RULE-SET,private-ip,DIRECT,no-resolve",
       "type": "RULE-SET",
       "value": "private-ip",
@@ -933,7 +943,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 39,
+      "idx": 40,
       "raw": "RULE-SET,telegram-ip,电报消息,no-resolve",
       "type": "RULE-SET",
       "value": "telegram-ip",
@@ -943,7 +953,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 40,
+      "idx": 41,
       "raw": "RULE-SET,cn-ip,全局直连,no-resolve",
       "type": "RULE-SET",
       "value": "cn-ip",
@@ -953,7 +963,7 @@
       "kind": "upstream"
     },
     {
-      "idx": 41,
+      "idx": 42,
       "raw": "GEOIP,LAN,DIRECT,no-resolve",
       "type": "GEOIP",
       "value": "LAN",
@@ -963,7 +973,7 @@
       "kind": "inline"
     },
     {
-      "idx": 42,
+      "idx": 43,
       "raw": "MATCH,漏网之鱼",
       "type": "MATCH",
       "value": "",
@@ -981,6 +991,16 @@
       "interval": 86400,
       "url": "https://fastly.jsdelivr.net/gh/Cats-Team/AdRules@main/adrules-mihomo.mrs",
       "path": "./ruleset/adrules/adrules-mihomo.mrs",
+      "entries": null,
+      "count": null
+    },
+    "awavenue": {
+      "kind": "upstream",
+      "format": "mrs",
+      "behavior": "domain",
+      "interval": 86400,
+      "url": "https://fastly.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash-No.Unwelcome.mrs",
+      "path": "./ruleset/awavenue/AWAvenue-Ads-Rule-Clash-No.Unwelcome.mrs",
       "entries": null,
       "count": null
     },

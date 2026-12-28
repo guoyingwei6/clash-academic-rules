@@ -3,7 +3,7 @@
 // 仓库：https://github.com/guoyingwei6/clash-academic-rules
 // 说明：
 // 1. 在 Clash Verge Rev（「订阅」右键 → 编辑/全局扩展脚本）或 Mihomo Party（「覆写」→ 添加远程覆写）引入本脚本；
-//    可完整注入 23 组学术/AI 分层策略组、34 个 rule-providers、42 条规则、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关。
+//    可完整注入 23 组学术/AI 分层策略组、35 个 rule-providers、43 条规则、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关。
 // 2. 自动适配两种常见结构：
 //    - 单机场订阅（无 proxy-providers，所有机场节点都在 proxies）：保持纯分层 23 组零私有空组，绝不误建「优先自建」；仅当节点显式携带 dialer-proxy 时才生成「家宽」与「家宽中转」并隔离底层池。
 //    - 多订阅（proxy-providers）+ 本机静态自建/家宽：按需动态生成「优先自建」「家宽」「家宽中转」，并将 8 个底层订阅池切换为 include-all-providers: true 隔离静态节点。
@@ -563,6 +563,14 @@ var BASE_RULE_PROVIDERS = {
     "url": "https://fastly.jsdelivr.net/gh/Cats-Team/AdRules@main/adrules-mihomo.mrs",
     "path": "./ruleset/adrules/adrules-mihomo.mrs"
   },
+  "awavenue": {
+    "type": "http",
+    "format": "mrs",
+    "interval": 86400,
+    "behavior": "domain",
+    "url": "https://fastly.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash-No.Unwelcome.mrs",
+    "path": "./ruleset/awavenue/AWAvenue-Ads-Rule-Clash-No.Unwelcome.mrs"
+  },
   "applications": {
     "type": "http",
     "format": "yaml",
@@ -841,6 +849,7 @@ var BASE_RULES = [
   "RULE-SET,applications,DIRECT",
   "RULE-SET,private-domain,DIRECT",
   "RULE-SET,adrules,广告过滤",
+  "RULE-SET,awavenue,广告过滤",
   "AND,((NETWORK,UDP),(DST-PORT,443),(OR,((RULE-SET,youtube),(RULE-SET,google),(RULE-SET,ai),(RULE-SET,geolocation-not-cn)))),REJECT",
   "RULE-SET,car-ai-domains,AI",
   "RULE-SET,ai,AI",

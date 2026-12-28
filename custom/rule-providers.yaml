@@ -6,6 +6,13 @@ rule-providers:
     behavior: domain
     url: https://fastly.jsdelivr.net/gh/Cats-Team/AdRules@main/adrules-mihomo.mrs
     path: ./ruleset/adrules/adrules-mihomo.mrs
+  awavenue:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    url: https://fastly.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash-No.Unwelcome.mrs
+    path: ./ruleset/awavenue/AWAvenue-Ads-Rule-Clash-No.Unwelcome.mrs
   applications:
     type: http
     format: yaml

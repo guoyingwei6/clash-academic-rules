@@ -745,7 +745,7 @@ def _render_override_js(
 // 仓库：https://github.com/guoyingwei6/clash-academic-rules
 // 说明：
 // 1. 在 Clash Verge Rev（「订阅」右键 → 编辑/全局扩展脚本）或 Mihomo Party（「覆写」→ 添加远程覆写）引入本脚本；
-//    可完整注入 23 组学术/AI 分层策略组、34 个 rule-providers、42 条规则、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关。
+//    可完整注入 23 组学术/AI 分层策略组、35 个 rule-providers、43 条规则、DNS 与 QUIC 嗅探，保留原有订阅节点与 TUN 开关。
 // 2. 自动适配两种常见结构：
 //    - 单机场订阅（无 proxy-providers，所有机场节点都在 proxies）：保持纯分层 23 组零私有空组，绝不误建「优先自建」；仅当节点显式携带 dialer-proxy 时才生成「家宽」与「家宽中转」并隔离底层池。
 //    - 多订阅（proxy-providers）+ 本机静态自建/家宽：按需动态生成「优先自建」「家宽」「家宽中转」，并将 8 个底层订阅池切换为 include-all-providers: true 隔离静态节点。"""
@@ -1499,6 +1499,7 @@ def render_shadowrocket_conf(
         "# 3. 私有网络与去广告",
         f"RULE-SET,{jsd}/Loyalsoldier/surge-rules@release/ruleset/private.txt,DIRECT",
         f"RULE-SET,{jsd}/Cats-Team/AdRules@main/adrules.list,广告过滤",
+        f"RULE-SET,{jsd}/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET-No.Unwelcome.list,广告过滤",
         "# 4. AI 全域路由",
         sr_ruleset("car-ai-domains", "AI"),
         f"RULE-SET,{jsd}/blackmatrix7/ios_rule_script@master/rule/Shadowrocket/OpenAI/OpenAI.list,AI",
